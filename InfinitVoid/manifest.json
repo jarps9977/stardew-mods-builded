@@ -2,7 +2,7 @@
   "Name": "Infinite Void",
   "Author": "Gego",
   "Version": "1.1.0",
-  "Description": "Kill monsters to charge the gauge, then expand the Infinite Void domain: hand sign, white wave, hyperspace and the void. Frozen monsters die in one hit, stranded ones vanish on their own.",
+  "Description": "Kill monsters to charge the gauge, then expand the Infinite Void domain: hand sign, white wave, hyperspace and the void. Frozen monsters die in one hit, stranded ones vanish on their own. Press N for the 0.2 Seconds Domain Expansion.",
   "UniqueID": "Gego.InfinitVoid",
   "EntryDll": "InfinitVoid.dll",
   "MinimumApiVersion": "4.0.0",

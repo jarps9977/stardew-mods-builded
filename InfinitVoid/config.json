@@ -17,6 +17,9 @@
   "KillStrandedMonsters": true,
   "CastPoseSeconds": 0.8,
   "HandSignPose": true,
+  "CameraFocusCaster": true,
+  "CameraPanSeconds": 0.6,
+  "CameraReturnSeconds": 0.6,
   "RemoveHatDuringDomain": true,
   "VoiceLeadSeconds": 3.0,
   "WindupAuraOpacity": 0.15,
@@ -85,5 +88,5 @@
       "StartAt": 0.0
     }
   },
-  "TestMode": false
+  "TestMode": true
 }
