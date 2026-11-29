@@ -325,7 +325,36 @@ function Test-SameFile([string]$Src, [string]$Dst) {
     return (Get-FileHashBytes $Src) -eq (Get-FileHashBytes $Dst)
 }
 
-# Quiet: only problems are printed; the caller ends with "Done.".
+# Version from the mod's manifest.json (root first, else the first nested one). Regex: manifests may have comments.
+function Get-ModVersion([string]$Dir) {
+    try {
+        $m = [IO.Path]::Combine($Dir, 'manifest.json')
+        if (-not [IO.File]::Exists($m)) {
+            $m = [IO.Directory]::GetFiles($Dir, 'manifest.json', [IO.SearchOption]::AllDirectories) | Select-Object -First 1
+            if (-not $m) { return $null }
+        }
+        $hit = [regex]::Match([IO.File]::ReadAllText($m), '"Version"\s*:\s*"([0-9A-Za-z.+\-]{1,40})"', 'IgnoreCase')
+        if ($hit.Success) { return $hit.Groups[1].Value }
+    } catch { }
+    return $null
+}
+
+# Only new mods and real version changes; file-only changes without a version bump are not listed.
+function Write-ModChanges {
+    if ($script:FirstSync) {
+        Write-Host "Installed $($script:NewMods.Count) mods." -ForegroundColor Green
+        return
+    }
+    if ($script:NewMods.Count -eq 0 -and $script:UpdatedMods.Count -eq 0) {
+        Write-Host 'No new mods or version updates.' -ForegroundColor Cyan
+        return
+    }
+    Write-Step 'Mod changes'
+    foreach ($m in $script:NewMods) { Write-Host "  NEW      $m" -ForegroundColor Green }
+    foreach ($m in $script:UpdatedMods) { Write-Host "  UPDATED  $m" -ForegroundColor Cyan }
+}
+
+# Quiet: only problems and the new / updated mod list are printed; the caller ends with "Done.".
 function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
     $repoMods = @(Get-ChildItem -LiteralPath $SrcRoot -Directory |
         Where-Object { -not $_.Name.StartsWith('.') -and $RootFiles -notcontains $_.Name })
@@ -344,6 +373,10 @@ function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
 
     # Delete only mods this script installed before and the repo no longer has; user-installed mods are kept.
     $listFile = Join-Path (Split-Path -Parent $ModsPath) $ListFileName
+    $script:NewMods = New-Object System.Collections.Generic.List[string]
+    $script:UpdatedMods = New-Object System.Collections.Generic.List[string]
+    # First sync on this PC: every mod is new, so only a count is shown.
+    $script:FirstSync = -not (Test-Path -LiteralPath $listFile)
     if (Test-Path -LiteralPath $listFile) {
         foreach ($name in [IO.File]::ReadAllLines($listFile)) {
             $name = $name.Trim()
@@ -360,6 +393,7 @@ function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
     foreach ($mod in $repoMods) {
         $dest = Join-Path $ModsPath $mod.Name
         $isNew = -not [IO.Directory]::Exists($dest)
+        $oldVersion = if ($isNew) { $null } else { Get-ModVersion $dest }
         if ($isNew) { [void][IO.Directory]::CreateDirectory($dest) }
         $changes = 0
 
@@ -393,6 +427,14 @@ function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
         if ($isNew)       { $created++ }
         elseif ($changes) { $updated++ }
         else              { $unchanged++ }
+
+        $newVersion = Get-ModVersion $mod.FullName
+        $label = if ($newVersion) { "$($mod.Name) $newVersion" } else { $mod.Name }
+        if ($isNew) { $script:NewMods.Add($label) }
+        elseif ($newVersion -and $oldVersion -ne $newVersion) {
+            $from = if ($oldVersion) { $oldVersion } else { '?' }
+            $script:UpdatedMods.Add("$($mod.Name) $from -> $newVersion")
+        }
     }
     $script:Hasher.Dispose()
     [IO.File]::WriteAllLines($listFile, [string[]]@($repoMods | ForEach-Object { $_.Name }))
@@ -682,6 +724,9 @@ try {
         if (-not $srcRoot) { throw 'Downloaded archive is empty.' }
 
         Sync-Mods $srcRoot.FullName $ModsPath
+        Write-ModChanges
+        # Elevated child window closes right after; keep the list readable for a moment.
+        if ($UpdateOnly -and ($script:NewMods.Count -gt 0 -or $script:UpdatedMods.Count -gt 0)) { Start-Sleep -Seconds 5 }
 
         # Keep a local copy for the Steam launch option; same commit and trust level as the mod DLLs.
         $srcScript = Join-Path $srcRoot.FullName $ScriptName
