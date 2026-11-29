@@ -82,7 +82,7 @@
   "QuickFinalImageFadeOutSeconds": 0.65,
   "QuickFinalImageZoomPercent": 2.0,
   "QuickStunSeconds": 7.5,
-  "QuickDebuffSeconds": 5.0,
+  "QuickDebuffSeconds": 10.0,
   "QuickSpeedBonus": 6.0,
   "QuickPantSeconds": 2.0,
   "QuickEnergyCost": 5,
