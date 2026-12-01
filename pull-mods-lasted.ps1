@@ -4,7 +4,9 @@
 
 .DESCRIPTION
     1. Installs or updates SMAPI to the latest release.
-    2. Downloads the repo archive and syncs every mod folder into the Mods folder.
+    2. Syncs every mod folder of the repo into the Mods folder and lists each mod with its status.
+       Only files that differ from the installed ones are downloaded (GitHub file list + raw files);
+       the full repo archive is used instead on a first install, a very large change or any error.
        Repo is the source of truth: all files, including config.json, are overwritten.
        A local config.json is kept when the repo has none for that mod.
        Mods installed by an earlier sync and later removed from the repo, and stale files
@@ -76,7 +78,11 @@ $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $RepoZipUrl = "https://github.com/jarps9977/stardew-mods-builded/archive/refs/heads/$Branch.zip"
-$RepoCommitApi = "https://api.github.com/repos/jarps9977/stardew-mods-builded/commits/$Branch"
+$RepoApi = 'https://api.github.com/repos/jarps9977/stardew-mods-builded'
+$RepoRaw = 'https://raw.githubusercontent.com/jarps9977/stardew-mods-builded'
+$RepoCommitApi = "$RepoApi/commits/$Branch"
+# Above this many changed files one zip download is faster than per-file downloads (first install).
+$MaxPerFileDownloads = 300
 $SmapiReleaseApi = 'https://api.github.com/repos/Pathoschild/SMAPI/releases/latest'
 $ShaFileName = '.pull-mods-sha'
 # Mod folders installed by the last sync; only these may be deleted later.
@@ -363,106 +369,287 @@ function Write-ModList {
     }
 }
 
-# Quiet: only problems are printed; the caller prints the full mod list and ends with "Done.".
-function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
-    $repoMods = @(Get-ChildItem -LiteralPath $SrcRoot -Directory |
-        Where-Object { -not $_.Name.StartsWith('.') -and $RootFiles -notcontains $_.Name })
-    $repoNames = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
-    foreach ($m in $repoMods) { [void]$repoNames.Add($m.Name) }
+# Fills $script:ModList; call once per sync before any status is added.
+function Initialize-ModList {
+    $script:ModList = New-Object System.Collections.Generic.List[object]
+    $script:ModsChanged = $false
+}
 
-    $created = 0; $updated = 0; $unchanged = 0; $removed = 0; $stale = 0; $copied = 0
-    $script:Hasher = [Security.Cryptography.SHA256]::Create()
-
-    # Backups made by older versions of this script.
+# Deletes the old Mods_backup and mods an earlier sync installed that the repo no longer has.
+# User-installed mods are never touched. Returns the removed entries for the mod list.
+function Remove-OldMods($RepoNames, [string]$ModsPath) {
+    $removedList = New-Object System.Collections.Generic.List[object]
     $oldBackup = Join-Path (Split-Path -Parent $ModsPath) 'Mods_backup'
     if (Test-Path -LiteralPath $oldBackup) {
         try { Remove-ModPath $oldBackup }
         catch { Write-Host "Cannot delete ${oldBackup}: $($_.Exception.Message)" -ForegroundColor Yellow }
     }
 
-    # Delete only mods this script installed before and the repo no longer has; user-installed mods are kept.
     $listFile = Join-Path (Split-Path -Parent $ModsPath) $ListFileName
-    $script:ModList = New-Object System.Collections.Generic.List[object]
-    $script:ModsChanged = $false
-    $removedList = New-Object System.Collections.Generic.List[object]
-    if (Test-Path -LiteralPath $listFile) {
-        foreach ($name in [IO.File]::ReadAllLines($listFile)) {
-            $name = $name.Trim()
-            # List file is on disk and editable; reject anything that is not a plain folder name.
-            if (-not $name -or $name.StartsWith('.') -or $name -match '[\\/:*?"<>|]') { continue }
-            if ($ProtectedMods -contains $name -or $repoNames.Contains($name)) { continue }
-            $dir = Join-Path $ModsPath $name
-            if (-not [IO.Directory]::Exists($dir)) { continue }
-            $oldName = Get-ModName $dir $name
-            try {
-                Remove-ModPath $dir; $removed++
-                $script:ModsChanged = $true
-                $removedList.Add([pscustomobject]@{ Name = $oldName; Status = 'removed (no longer in repo)'; Color = 'Red' })
-            }
-            catch { Write-Host "Cannot delete ${dir}: $($_.Exception.Message)" -ForegroundColor Yellow }
+    if (-not (Test-Path -LiteralPath $listFile)) { return , $removedList }
+    foreach ($name in [IO.File]::ReadAllLines($listFile)) {
+        $name = $name.Trim()
+        # List file is on disk and editable; reject anything that is not a plain folder name.
+        if (-not $name -or $name.StartsWith('.') -or $name -match '[\\/:*?"<>|]') { continue }
+        if ($ProtectedMods -contains $name -or $RepoNames.Contains($name)) { continue }
+        $dir = Join-Path $ModsPath $name
+        if (-not [IO.Directory]::Exists($dir)) { continue }
+        $oldName = Get-ModName $dir $name
+        try {
+            Remove-ModPath $dir
+            $script:ModsChanged = $true
+            $removedList.Add([pscustomobject]@{ Name = $oldName; Status = 'removed (no longer in repo)'; Color = 'Red' })
         }
+        catch { Write-Host "Cannot delete ${dir}: $($_.Exception.Message)" -ForegroundColor Yellow }
     }
+    return , $removedList
+}
 
-    foreach ($mod in $repoMods) {
-        $dest = Join-Path $ModsPath $mod.Name
-        $isNew = -not [IO.Directory]::Exists($dest)
-        $oldVersion = if ($isNew) { $null } else { Get-ModVersion $dest }
-        if ($isNew) { [void][IO.Directory]::CreateDirectory($dest) }
-        $changes = 0
+function Save-ModNames([string]$ModsPath, [string[]]$Names) {
+    [IO.File]::WriteAllLines((Join-Path (Split-Path -Parent $ModsPath) $ListFileName), $Names)
+}
 
-        $repoFiles = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
-        foreach ($src in [IO.Directory]::GetFiles($mod.FullName, '*', [IO.SearchOption]::AllDirectories)) {
-            $rel = $src.Substring($mod.FullName.Length).TrimStart('\', '/')
-            [void]$repoFiles.Add($rel)
-            $target = [IO.Path]::Combine($dest, $rel)
-            if (-not $isNew -and (Test-SameFile $src $target)) { continue }
-            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target))
-            # Clear read-only so the overwrite does not fail (Copy-Item -Force did this).
-            if ([IO.File]::Exists($target)) { [IO.File]::SetAttributes($target, [IO.FileAttributes]::Normal) }
-            [IO.File]::Copy($src, $target, $true)
-            $copied++; $changes++
-        }
-
-        # Delete leftover files from older versions.
-        if (-not $isNew) {
-            foreach ($file in [IO.Directory]::GetFiles($dest, '*', [IO.SearchOption]::AllDirectories)) {
-                $rel = $file.Substring($dest.Length).TrimStart('\', '/')
-                if ($repoFiles.Contains($rel)) { continue }
-                $first = ($rel -split '[\\/]')[0]
-                if ($rel -match '[\\/]' -and $KeepSubdirs -contains $first) { continue }
-                # SMAPI creates config.json on first run; keep player settings unless the repo ships one.
-                if ($rel -ieq 'config.json') { continue }
-                Remove-ModPath $file
-                $stale++; $changes++
-            }
-        }
-
-        if ($isNew)       { $created++ }
-        elseif ($changes) { $updated++ }
-        else              { $unchanged++ }
-
-        $newVersion = Get-ModVersion $mod.FullName
-        $name = Get-ModName $mod.FullName $mod.Name
-        if ($isNew) {
-            $status = if ($newVersion) { "new mod $newVersion" } else { 'new mod' }
-            $color = 'Green'
-        } elseif ($newVersion -and $oldVersion -ne $newVersion) {
-            $from = if ($oldVersion) { $oldVersion } else { '?' }
-            $status = "update version $from -> $newVersion"
-            $color = 'Cyan'
-        } elseif ($changes) {
-            $status = "files updated, same version $newVersion".TrimEnd()
-            $color = 'Cyan'
-        } else {
-            $status = 'no update (skip)'
-            $color = 'DarkGray'
-        }
-        if ($isNew -or $changes) { $script:ModsChanged = $true }
-        $script:ModList.Add([pscustomobject]@{ Name = $name; Status = $status; Color = $color })
+# Installed files the repo no longer ships; runtime data folders and the player's config.json are kept.
+function Get-StaleFiles([string]$Dest, $RepoFiles) {
+    $list = New-Object System.Collections.Generic.List[string]
+    foreach ($file in [IO.Directory]::GetFiles($Dest, '*', [IO.SearchOption]::AllDirectories)) {
+        $rel = $file.Substring($Dest.Length).TrimStart('\', '/')
+        if ($RepoFiles.Contains($rel)) { continue }
+        $first = ($rel -split '[\\/]')[0]
+        if ($rel -match '[\\/]' -and $KeepSubdirs -contains $first) { continue }
+        # SMAPI creates config.json on first run; keep player settings unless the repo ships one.
+        if ($rel -ieq 'config.json') { continue }
+        $list.Add($file)
     }
+    return , $list
+}
+
+# Reads the synced folder, so it works the same for the zip and the per-file sync.
+function Add-ModStatus([string]$Dest, [string]$Folder, [bool]$IsNew, $OldVersion, [int]$Changes) {
+    $newVersion = Get-ModVersion $Dest
+    $name = Get-ModName $Dest $Folder
+    if ($IsNew) {
+        $status = if ($newVersion) { "new mod $newVersion" } else { 'new mod' }
+        $color = 'Green'
+    } elseif ($newVersion -and $OldVersion -ne $newVersion) {
+        $from = if ($OldVersion) { $OldVersion } else { '?' }
+        $status = "update version $from -> $newVersion"
+        $color = 'Cyan'
+    } elseif ($Changes) {
+        $status = "files updated, same version $newVersion".TrimEnd()
+        $color = 'Cyan'
+    } else {
+        $status = 'no update (skip)'
+        $color = 'DarkGray'
+    }
+    if ($IsNew -or $Changes) { $script:ModsChanged = $true }
+    $script:ModList.Add([pscustomobject]@{ Name = $name; Status = $status; Color = $color })
+}
+
+# Fallback: full repo zip. Quiet: only problems are printed; the caller prints the mod list.
+function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
+    $repoMods = @(Get-ChildItem -LiteralPath $SrcRoot -Directory |
+        Where-Object { -not $_.Name.StartsWith('.') -and $RootFiles -notcontains $_.Name })
+    $repoNames = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    foreach ($m in $repoMods) { [void]$repoNames.Add($m.Name) }
+
+    Initialize-ModList
+    $removedList = Remove-OldMods $repoNames $ModsPath
+    $script:Hasher = [Security.Cryptography.SHA256]::Create()
+    try {
+        foreach ($mod in $repoMods) {
+            $dest = Join-Path $ModsPath $mod.Name
+            $isNew = -not [IO.Directory]::Exists($dest)
+            $oldVersion = if ($isNew) { $null } else { Get-ModVersion $dest }
+            if ($isNew) { [void][IO.Directory]::CreateDirectory($dest) }
+            $changes = 0
+
+            $repoFiles = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+            foreach ($src in [IO.Directory]::GetFiles($mod.FullName, '*', [IO.SearchOption]::AllDirectories)) {
+                $rel = $src.Substring($mod.FullName.Length).TrimStart('\', '/')
+                [void]$repoFiles.Add($rel)
+                $target = [IO.Path]::Combine($dest, $rel)
+                if (-not $isNew -and (Test-SameFile $src $target)) { continue }
+                Copy-ModFile $src $target
+                $changes++
+            }
+            if (-not $isNew) {
+                foreach ($file in (Get-StaleFiles $dest $repoFiles)) { Remove-ModPath $file; $changes++ }
+            }
+            Add-ModStatus $dest $mod.Name $isNew $oldVersion $changes
+        }
+    } finally { $script:Hasher.Dispose() }
     foreach ($r in $removedList) { $script:ModList.Add($r) }
-    $script:Hasher.Dispose()
-    [IO.File]::WriteAllLines($listFile, [string[]]@($repoMods | ForEach-Object { $_.Name }))
+    Save-ModNames $ModsPath ([string[]]@($repoMods | ForEach-Object { $_.Name }))
+}
+
+function Copy-ModFile([string]$Src, [string]$Target) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Target))
+    # Clear read-only so the overwrite does not fail (Copy-Item -Force did this).
+    if ([IO.File]::Exists($Target)) { [IO.File]::SetAttributes($Target, [IO.FileAttributes]::Normal) }
+    [IO.File]::Copy($Src, $Target, $true)
+}
+
+# ---------- Per-file sync (only changed files are downloaded) ----------
+
+# Repo paths come from the network; only plain relative paths are accepted.
+function Test-SafeRepoPath([string]$Path) {
+    if (-not $Path -or $Path.Length -gt 400) { return $false }
+    foreach ($seg in $Path.Split('/')) {
+        if (-not $seg -or $seg -eq '.' -or $seg -eq '..' -or $seg -match '[\\:*?"<>|\x00-\x1F]' -or $seg.EndsWith('.') -or $seg.EndsWith(' ')) { return $false }
+    }
+    return $true
+}
+
+function Get-RemoteTree([string]$Sha) {
+    $t = Invoke-RestMethod -Uri "$RepoApi/git/trees/$($Sha)?recursive=1" -UseBasicParsing -TimeoutSec 20
+    if ($t.truncated) { throw 'Repo file list is truncated.' }
+    return , @($t.tree)
+}
+
+function Get-RawUrl([string]$Sha, [string]$Path) {
+    $enc = ($Path.Split('/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/'
+    return "$RepoRaw/$Sha/$enc"
+}
+
+function Add-HashBytes($Algo, [byte[]]$Bytes, [int]$Count) {
+    [void]$Algo.TransformBlock($Bytes, 0, $Count, $null, 0)
+}
+
+# Git blob id: SHA1 of "blob <size>\0" + content, same as the ids in the repo tree.
+function Get-GitBlobSha([string]$Path, [switch]$CrlfToLf) {
+    $sha1 = $script:Sha1
+    $sha1.Initialize()
+    if ($CrlfToLf) {
+        # Git working trees with autocrlf hold CRLF text; the blob was stored with LF.
+        # Latin-1 maps every byte to one char and back, so the replace is byte exact.
+        $latin1 = [Text.Encoding]::GetEncoding(28591)
+        $body = $latin1.GetBytes($latin1.GetString([IO.File]::ReadAllBytes($Path)).Replace("`r`n", "`n"))
+        $head = [Text.Encoding]::ASCII.GetBytes("blob $($body.Length)`0")
+        Add-HashBytes $sha1 $head $head.Length
+        [void]$sha1.TransformFinalBlock($body, 0, $body.Length)
+    } else {
+        $len = (New-Object IO.FileInfo $Path).Length
+        $head = [Text.Encoding]::ASCII.GetBytes("blob $len`0")
+        Add-HashBytes $sha1 $head $head.Length
+        $s = [IO.File]::Open($Path, 'Open', 'Read', 'ReadWrite')
+        try {
+            $chunk = New-Object byte[] 81920
+            while (($n = $s.Read($chunk, 0, $chunk.Length)) -gt 0) { Add-HashBytes $sha1 $chunk $n }
+        } finally { $s.Dispose() }
+        [void]$sha1.TransformFinalBlock((New-Object byte[] 0), 0, 0)
+    }
+    return ([BitConverter]::ToString($sha1.Hash) -replace '-', '').ToLowerInvariant()
+}
+
+function Test-SameBlob([string]$Path, $Entry) {
+    $f = New-Object IO.FileInfo $Path
+    if (-not $f.Exists) { return $false }
+    if ($f.Length -eq [long]$Entry.size -and (Get-GitBlobSha $Path) -eq $Entry.sha) { return $true }
+    # Small text file with CRLF line ends (developer's own git checkout).
+    if ($f.Length -gt [long]$Entry.size -and $f.Length -le 4MB) {
+        return (Get-GitBlobSha $Path -CrlfToLf) -eq $Entry.sha
+    }
+    return $false
+}
+
+# Downloads one blob to a temp file, checks its git id, then moves it into place.
+function Get-RepoFile($Wc, [string]$Sha, $Entry, [string]$Target, [string]$TempRoot) {
+    $tmp = Join-Path $TempRoot ([guid]::NewGuid().ToString('N'))
+    try {
+        $Wc.DownloadFile((Get-RawUrl $Sha $Entry.path), $tmp)
+        if ((Get-GitBlobSha $tmp) -ne $Entry.sha) { throw "Downloaded file does not match the repo: $($Entry.path)" }
+        Copy-ModFile $tmp $Target
+    } finally {
+        if ([IO.File]::Exists($tmp)) { [IO.File]::Delete($tmp) }
+    }
+}
+
+# Returns $false (nothing changed on disk) when the zip download should be used instead.
+function Sync-ModsIncremental([string]$Sha, [string]$ModsPath, [string]$GameDir, [string]$TempRoot) {
+    $tree = Get-RemoteTree $Sha
+
+    $byMod = New-Object 'System.Collections.Generic.Dictionary[string, System.Collections.Generic.List[object]]' ([StringComparer]::OrdinalIgnoreCase)
+    $scriptEntry = $null
+    foreach ($e in $tree) {
+        # Plain files only: no folders, symlinks (120000) or submodules.
+        if ($e.type -ne 'blob' -or $e.mode -eq '120000') { continue }
+        $p = [string]$e.path
+        if ([string]$e.sha -notmatch '^[0-9a-f]{40}$') { continue }
+        if (-not (Test-SafeRepoPath $p)) { Write-Host "Skipped unsafe repo path: $p" -ForegroundColor Yellow; continue }
+        $slash = $p.IndexOf('/')
+        if ($slash -lt 0) {
+            if ($p -eq $ScriptName) { $scriptEntry = $e }
+            continue
+        }
+        $mod = $p.Substring(0, $slash)
+        if ($mod.StartsWith('.') -or $RootFiles -contains $mod) { continue }
+        if (-not $byMod.ContainsKey($mod)) { $byMod[$mod] = New-Object System.Collections.Generic.List[object] }
+        $byMod[$mod].Add($e)
+    }
+    if ($byMod.Count -eq 0) { throw 'Repo file list has no mods.' }
+    $modNames = [string[]]@($byMod.Keys | Sort-Object)
+
+    $script:Sha1 = [Security.Cryptography.SHA1]::Create()
+    try {
+        # Plan first; nothing is written until we know the per-file route is worth it.
+        $plans = New-Object System.Collections.Generic.List[object]
+        $fileCount = 0; $bytes = [long]0
+        foreach ($name in $modNames) {
+            $dest = Join-Path $ModsPath $name
+            $destFull = [IO.Path]::GetFullPath($dest).TrimEnd('\') + '\'
+            $isNew = -not [IO.Directory]::Exists($dest)
+            $get = New-Object System.Collections.Generic.List[object]
+            $repoFiles = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+            foreach ($e in $byMod[$name]) {
+                $rel = $e.path.Substring($name.Length + 1).Replace('/', '\')
+                [void]$repoFiles.Add($rel)
+                $target = [IO.Path]::Combine($dest, $rel)
+                if (-not [IO.Path]::GetFullPath($target).StartsWith($destFull, [StringComparison]::OrdinalIgnoreCase)) { continue }
+                if (-not $isNew -and (Test-SameBlob $target $e)) { continue }
+                $get.Add([pscustomobject]@{ Entry = $e; Target = $target })
+                $bytes += [long]$e.size
+            }
+            $staleFiles = if ($isNew) { , (New-Object System.Collections.Generic.List[string]) } else { Get-StaleFiles $dest $repoFiles }
+            $oldVersion = if ($isNew) { $null } else { Get-ModVersion $dest }
+            $plans.Add([pscustomobject]@{ Name = $name; Dest = $dest; IsNew = $isNew; Get = $get; Stale = $staleFiles; OldVersion = $oldVersion })
+            $fileCount += $get.Count
+        }
+        if ($fileCount -gt $MaxPerFileDownloads) {
+            Write-Host "$fileCount files changed; using the full download." -ForegroundColor Yellow
+            return $false
+        }
+
+        $repoNames = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+        foreach ($n in $modNames) { [void]$repoNames.Add($n) }
+        Initialize-ModList
+        $removedList = Remove-OldMods $repoNames $ModsPath
+
+        if ($fileCount) { Write-Host ("Downloading {0} changed files ({1:N1} MB) ..." -f $fileCount, ($bytes / 1MB)) }
+        else { Write-Host 'No changed files to download.' -ForegroundColor Cyan }
+
+        $wc = New-Object System.Net.WebClient
+        $wc.Headers['User-Agent'] = 'pull-mods-lasted'
+        try {
+            foreach ($plan in $plans) {
+                if ($plan.IsNew) { [void][IO.Directory]::CreateDirectory($plan.Dest) }
+                foreach ($g in $plan.Get) { Get-RepoFile $wc $Sha $g.Entry $g.Target $TempRoot }
+                foreach ($file in $plan.Stale) { Remove-ModPath $file }
+                Add-ModStatus $plan.Dest $plan.Name $plan.IsNew $plan.OldVersion ($plan.Get.Count + $plan.Stale.Count)
+            }
+
+            # Keep a local copy for the Steam launch option; same commit and trust level as the mod DLLs.
+            if ($scriptEntry) {
+                $localScript = Join-Path $GameDir $ScriptName
+                try { if (-not (Test-SameBlob $localScript $scriptEntry)) { Get-RepoFile $wc $Sha $scriptEntry $localScript $TempRoot } }
+                catch { Write-Host "Cannot save $ScriptName to game folder: $($_.Exception.Message)" -ForegroundColor Yellow }
+            }
+        } finally { $wc.Dispose() }
+    } finally { $script:Sha1.Dispose() }
+
+    foreach ($r in $removedList) { $script:ModList.Add($r) }
+    Save-ModNames $ModsPath $modNames
+    return $true
 }
 
 # ---------- Steam launch options ----------
@@ -738,27 +925,39 @@ try {
     }
 
     if ($doSync) {
-        # Download the exact commit that was checked so the saved SHA matches the files.
-        $zipUrl = if ($remoteSha) { "https://github.com/jarps9977/stardew-mods-builded/archive/$remoteSha.zip" } else { $RepoZipUrl }
-        Write-Host $(if ($remoteSha) { "Downloading mods ($($remoteSha.Substring(0, 7))) ..." } else { 'Downloading mods ...' })
-        $zipPath = Join-Path $tempRoot 'repo.zip'
-        Save-Url $zipUrl $zipPath
-        $extractDir = Join-Path $tempRoot 'extract'
-        Expand-Zip $zipPath $extractDir
-        $srcRoot = Get-ChildItem -LiteralPath $extractDir -Directory | Select-Object -First 1
-        if (-not $srcRoot) { throw 'Downloaded archive is empty.' }
+        # Per-file first: only changed files are downloaded. Any failure falls back to the full zip,
+        # which also repairs a half-finished per-file update.
+        $synced = $false
+        if ($remoteSha) {
+            Write-Host "Checking mods ($($remoteSha.Substring(0, 7))) ..."
+            try { $synced = Sync-ModsIncremental $remoteSha $ModsPath $gameDir $tempRoot }
+            catch { Write-Host "Per-file update failed: $($_.Exception.Message) Using the full download." -ForegroundColor Yellow }
+        }
 
-        Sync-Mods $srcRoot.FullName $ModsPath
+        if (-not $synced) {
+            # Download the exact commit that was checked so the saved SHA matches the files.
+            $zipUrl = if ($remoteSha) { "https://github.com/jarps9977/stardew-mods-builded/archive/$remoteSha.zip" } else { $RepoZipUrl }
+            Write-Host $(if ($remoteSha) { "Downloading all mods ($($remoteSha.Substring(0, 7))) ..." } else { 'Downloading all mods ...' })
+            $zipPath = Join-Path $tempRoot 'repo.zip'
+            Save-Url $zipUrl $zipPath
+            $extractDir = Join-Path $tempRoot 'extract'
+            Expand-Zip $zipPath $extractDir
+            $srcRoot = Get-ChildItem -LiteralPath $extractDir -Directory | Select-Object -First 1
+            if (-not $srcRoot) { throw 'Downloaded archive is empty.' }
+
+            Sync-Mods $srcRoot.FullName $ModsPath
+
+            # Keep a local copy for the Steam launch option; same commit and trust level as the mod DLLs.
+            $srcScript = Join-Path $srcRoot.FullName $ScriptName
+            if (Test-Path -LiteralPath $srcScript) {
+                try { Copy-Item -LiteralPath $srcScript -Destination (Join-Path $gameDir $ScriptName) -Force }
+                catch { Write-Host "Cannot save $ScriptName to game folder: $($_.Exception.Message)" -ForegroundColor Yellow }
+            }
+        }
+
         Write-ModList
         # Elevated child window closes right after; keep the list readable for a moment.
         if ($UpdateOnly -and $script:ModsChanged) { Start-Sleep -Seconds 5 }
-
-        # Keep a local copy for the Steam launch option; same commit and trust level as the mod DLLs.
-        $srcScript = Join-Path $srcRoot.FullName $ScriptName
-        if (Test-Path -LiteralPath $srcScript) {
-            try { Copy-Item -LiteralPath $srcScript -Destination (Join-Path $gameDir $ScriptName) -Force }
-            catch { Write-Host "Cannot save $ScriptName to game folder: $($_.Exception.Message)" -ForegroundColor Yellow }
-        }
 
         $shaFile = Join-Path $gameDir $ShaFileName
         if ($remoteSha) { [IO.File]::WriteAllText($shaFile, $remoteSha) }
