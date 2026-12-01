@@ -409,21 +409,6 @@ function Save-ModNames([string]$ModsPath, [string[]]$Names) {
     [IO.File]::WriteAllLines((Join-Path (Split-Path -Parent $ModsPath) $ListFileName), $Names)
 }
 
-# Repo already matches: list the mods the last sync installed from their local manifests only (no network, no hashing).
-function Add-InstalledModList([string]$ModsPath) {
-    Initialize-ModList
-    $listFile = Join-Path (Split-Path -Parent $ModsPath) $ListFileName
-    if (-not (Test-Path -LiteralPath $listFile)) { return }
-    foreach ($name in [IO.File]::ReadAllLines($listFile)) {
-        $name = $name.Trim()
-        # List file is on disk and editable; reject anything that is not a plain folder name.
-        if (-not $name -or $name.StartsWith('.') -or $name -match '[\\/:*?"<>|]') { continue }
-        $dir = Join-Path $ModsPath $name
-        if (-not [IO.Directory]::Exists($dir)) { continue }
-        Add-ModStatus $dir $name $false (Get-ModVersion $dir) 0
-    }
-}
-
 # Installed files the repo no longer ships; runtime data folders and the player's config.json are kept.
 function Get-StaleFiles([string]$Dest, $RepoFiles) {
     $list = New-Object System.Collections.Generic.List[string]
@@ -454,9 +439,8 @@ function Add-ModStatus([string]$Dest, [string]$Folder, [bool]$IsNew, $OldVersion
         $status = "files updated, same version $newVersion".TrimEnd()
         $color = 'Cyan'
     } else {
-        $status = 'no update (skip download)'
+        $status = 'no update (skip)'
         $color = 'DarkGray'
-        if ($newVersion) { $name = "$name $newVersion" }
     }
     if ($IsNew -or $Changes) { $script:ModsChanged = $true }
     $script:ModList.Add([pscustomobject]@{ Name = $name; Status = $status; Color = $color })
@@ -937,8 +921,6 @@ try {
         } elseif ($remoteSha -eq (Get-LocalSha $gameDir)) {
             Write-Host "Mods are up to date ($($remoteSha.Substring(0, 7)))." -ForegroundColor Cyan
             $doSync = $false
-            try { Add-InstalledModList $ModsPath; Write-ModList }
-            catch { Write-Host "Cannot list mods: $($_.Exception.Message)" -ForegroundColor Yellow }
         }
     }
 
