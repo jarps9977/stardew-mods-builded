@@ -5,7 +5,5 @@
   "IncludeJunimoHut": true,
   "IncludeShippingBin": true,
   "UndoKey": "LeftControl + Z",
-  "ShowUndoList": true,
-  "PickUpFlooring": true,
-  "PickUpFlooringKey": "MouseRight"
+  "ShowUndoList": true
 }
