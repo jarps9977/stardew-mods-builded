@@ -325,36 +325,45 @@ function Test-SameFile([string]$Src, [string]$Dst) {
     return (Get-FileHashBytes $Src) -eq (Get-FileHashBytes $Dst)
 }
 
-# Version from the mod's manifest.json (root first, else the first nested one). Regex: manifests may have comments.
-function Get-ModVersion([string]$Dir) {
+# Field from the mod's manifest.json (root first, else the first nested one). Regex: manifests may have comments.
+function Get-ManifestField([string]$Dir, [string]$Field, [string]$ValuePattern) {
     try {
         $m = [IO.Path]::Combine($Dir, 'manifest.json')
         if (-not [IO.File]::Exists($m)) {
             $m = [IO.Directory]::GetFiles($Dir, 'manifest.json', [IO.SearchOption]::AllDirectories) | Select-Object -First 1
             if (-not $m) { return $null }
         }
-        $hit = [regex]::Match([IO.File]::ReadAllText($m), '"Version"\s*:\s*"([0-9A-Za-z.+\-]{1,40})"', 'IgnoreCase')
+        $hit = [regex]::Match([IO.File]::ReadAllText($m), '"' + $Field + '"\s*:\s*"(' + $ValuePattern + ')"', 'IgnoreCase')
         if ($hit.Success) { return $hit.Groups[1].Value }
     } catch { }
     return $null
 }
 
-# Only new mods and real version changes; file-only changes without a version bump are not listed.
-function Write-ModChanges {
-    if ($script:FirstSync) {
-        Write-Host "Installed $($script:NewMods.Count) mods." -ForegroundColor Green
-        return
-    }
-    if ($script:NewMods.Count -eq 0 -and $script:UpdatedMods.Count -eq 0) {
-        Write-Host 'No new mods or version updates.' -ForegroundColor Cyan
-        return
-    }
-    Write-Step 'Mod changes'
-    foreach ($m in $script:NewMods) { Write-Host "  NEW      $m" -ForegroundColor Green }
-    foreach ($m in $script:UpdatedMods) { Write-Host "  UPDATED  $m" -ForegroundColor Cyan }
+function Get-ModVersion([string]$Dir) { Get-ManifestField $Dir 'Version' '[0-9A-Za-z.+\-]{1,40}' }
+
+# Display name from the manifest, folder name as fallback; control characters stripped before console output.
+function Get-ModName([string]$Dir, [string]$Fallback) {
+    $n = Get-ManifestField $Dir 'Name' '[^"\r\n]{1,80}'
+    if ($n) { $n = ($n -replace '[\x00-\x1F\x7F]', '').Trim() }
+    if ($n) { return $n }
+    return $Fallback
 }
 
-# Quiet: only problems and the new / updated mod list are printed; the caller ends with "Done.".
+# Every repo mod with its status; only new or changed mods had files copied.
+function Write-ModList {
+    Write-Step 'Mods'
+    if ($script:ModList.Count -eq 0) {
+        Write-Host 'No mods in the repo.' -ForegroundColor Yellow
+        return
+    }
+    $i = 0
+    foreach ($m in $script:ModList) {
+        $i++
+        Write-Host ("{0,3}. {1} [{2}]" -f $i, $m.Name, $m.Status) -ForegroundColor $m.Color
+    }
+}
+
+# Quiet: only problems are printed; the caller prints the full mod list and ends with "Done.".
 function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
     $repoMods = @(Get-ChildItem -LiteralPath $SrcRoot -Directory |
         Where-Object { -not $_.Name.StartsWith('.') -and $RootFiles -notcontains $_.Name })
@@ -373,10 +382,9 @@ function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
 
     # Delete only mods this script installed before and the repo no longer has; user-installed mods are kept.
     $listFile = Join-Path (Split-Path -Parent $ModsPath) $ListFileName
-    $script:NewMods = New-Object System.Collections.Generic.List[string]
-    $script:UpdatedMods = New-Object System.Collections.Generic.List[string]
-    # First sync on this PC: every mod is new, so only a count is shown.
-    $script:FirstSync = -not (Test-Path -LiteralPath $listFile)
+    $script:ModList = New-Object System.Collections.Generic.List[object]
+    $script:ModsChanged = $false
+    $removedList = New-Object System.Collections.Generic.List[object]
     if (Test-Path -LiteralPath $listFile) {
         foreach ($name in [IO.File]::ReadAllLines($listFile)) {
             $name = $name.Trim()
@@ -385,7 +393,12 @@ function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
             if ($ProtectedMods -contains $name -or $repoNames.Contains($name)) { continue }
             $dir = Join-Path $ModsPath $name
             if (-not [IO.Directory]::Exists($dir)) { continue }
-            try { Remove-ModPath $dir; $removed++ }
+            $oldName = Get-ModName $dir $name
+            try {
+                Remove-ModPath $dir; $removed++
+                $script:ModsChanged = $true
+                $removedList.Add([pscustomobject]@{ Name = $oldName; Status = 'removed (no longer in repo)'; Color = 'Red' })
+            }
             catch { Write-Host "Cannot delete ${dir}: $($_.Exception.Message)" -ForegroundColor Yellow }
         }
     }
@@ -429,13 +442,25 @@ function Sync-Mods([string]$SrcRoot, [string]$ModsPath) {
         else              { $unchanged++ }
 
         $newVersion = Get-ModVersion $mod.FullName
-        $label = if ($newVersion) { "$($mod.Name) $newVersion" } else { $mod.Name }
-        if ($isNew) { $script:NewMods.Add($label) }
-        elseif ($newVersion -and $oldVersion -ne $newVersion) {
+        $name = Get-ModName $mod.FullName $mod.Name
+        if ($isNew) {
+            $status = if ($newVersion) { "new mod $newVersion" } else { 'new mod' }
+            $color = 'Green'
+        } elseif ($newVersion -and $oldVersion -ne $newVersion) {
             $from = if ($oldVersion) { $oldVersion } else { '?' }
-            $script:UpdatedMods.Add("$($mod.Name) $from -> $newVersion")
+            $status = "update version $from -> $newVersion"
+            $color = 'Cyan'
+        } elseif ($changes) {
+            $status = "files updated, same version $newVersion".TrimEnd()
+            $color = 'Cyan'
+        } else {
+            $status = 'no update (skip)'
+            $color = 'DarkGray'
         }
+        if ($isNew -or $changes) { $script:ModsChanged = $true }
+        $script:ModList.Add([pscustomobject]@{ Name = $name; Status = $status; Color = $color })
     }
+    foreach ($r in $removedList) { $script:ModList.Add($r) }
     $script:Hasher.Dispose()
     [IO.File]::WriteAllLines($listFile, [string[]]@($repoMods | ForEach-Object { $_.Name }))
 }
@@ -724,9 +749,9 @@ try {
         if (-not $srcRoot) { throw 'Downloaded archive is empty.' }
 
         Sync-Mods $srcRoot.FullName $ModsPath
-        Write-ModChanges
+        Write-ModList
         # Elevated child window closes right after; keep the list readable for a moment.
-        if ($UpdateOnly -and ($script:NewMods.Count -gt 0 -or $script:UpdatedMods.Count -gt 0)) { Start-Sleep -Seconds 5 }
+        if ($UpdateOnly -and $script:ModsChanged) { Start-Sleep -Seconds 5 }
 
         # Keep a local copy for the Steam launch option; same commit and trust level as the mod DLLs.
         $srcScript = Join-Path $srcRoot.FullName $ScriptName
