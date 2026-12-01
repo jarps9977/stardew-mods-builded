@@ -83,7 +83,7 @@
   "QuickFinalImageZoomPercent": 2.0,
   "QuickStunSeconds": 7.5,
   "QuickDebuffSeconds": 10.0,
-  "QuickSpeedBonus": 6.0,
+  "QuickSpeedBonus": 8.0,
   "QuickPantSeconds": 2.0,
   "QuickEnergyCost": 5,
   "QuickContactKill": true,
