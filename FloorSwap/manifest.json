@@ -1,7 +1,7 @@
 {
   "Name": "Floor Swap",
   "Author": "Gego",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Description": "Click placed floors, paths or fences to select the connected area, then pick a replacement from your inventory to swap them in place.",
   "UniqueID": "Gego.FloorSwap",
   "EntryDll": "FloorSwap.dll",

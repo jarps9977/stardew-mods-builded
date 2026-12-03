@@ -1,7 +1,7 @@
 {
   "Name": "One Tile Pet Bowl",
   "Author": "Gego",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Description": "The pet bowl takes 1 tile instead of 2x2.",
   "UniqueID": "Gego.OneTilePetBowl",
   "EntryDll": "OneTilePetBowl.dll",
