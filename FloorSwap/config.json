@@ -3,6 +3,7 @@
   "FloorModeKey": "G",
   "FenceModeKey": "H",
   "RemoveKey": "Delete",
+  "ClickSelectsAllOfType": true,
   "MaxSelectedTiles": 300,
   "RefundOldItems": true,
   "ShowEffects": true,

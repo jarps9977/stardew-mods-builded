@@ -1,0 +1,21 @@
+{
+  "Enabled": true,
+  "IncludeRoommates": false,
+  "CollectAnimalProducts": true,
+  "AnimalChancePercent": 75,
+  "OnlyOwnedBuildings": true,
+  "GreenhouseHarvest": true,
+  "GreenhouseChancePercent": 60,
+  "HarvestCrops": true,
+  "HarvestFruitTrees": true,
+  "HarvestMachines": true,
+  "GreenhouseStartTime": 900,
+  "GreenhouseEndTime": 1700,
+  "MaxStopsPerFloor": 30,
+  "StashEmote": true,
+  "MaxStashStacks": 36,
+  "MoneyFromOuting": true,
+  "MoneyChancePercent": 35,
+  "MoneyMin": 200,
+  "MoneyMax": 1000
+}
