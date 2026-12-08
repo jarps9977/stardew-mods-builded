@@ -7,7 +7,7 @@
           "Target": "Characters/Baby",
           "FromFile": "assets/Baby.png",
       "When": {
-       "Relationship:Satoru": "Married"
+       "Spouse:HostPlayer": "Satoru"
       }
       },
 	  {
@@ -15,7 +15,7 @@
 		  "Target": "Characters/Baby_dark",
 		  "FromFile": "assets/Baby_dark.png",
       "When": {
-       "Relationship:Satoru": "Married"
+       "Spouse:HostPlayer": "Satoru"
      }
 	 },
 	 {
@@ -23,7 +23,7 @@
 		  "Target": "Characters/Toddler",
 		  "FromFile": "assets/Toddler.png",
       "When": {
-       "Relationship:Satoru": "Married"
+       "Spouse:HostPlayer": "Satoru"
      }
 	 },
 
@@ -32,7 +32,7 @@
 		  "Target": "Characters/Toddler_dark",
 		  "FromFile": "assets/Toddler_dark.png",
       "When": {
-       "Relationship:Satoru": "Married"
+       "Spouse:HostPlayer": "Satoru"
      }
 	 },
 	 {
@@ -40,7 +40,7 @@
 		  "Target": "Characters/Toddler_girl",
 		  "FromFile": "assets/Toddler_girl.png",
       "When": {
-       "Relationship:Satoru": "Married"
+       "Spouse:HostPlayer": "Satoru"
      }
 	 },
 	 {
@@ -48,7 +48,7 @@
 		  "Target": "Characters/Toddler_girl_dark",
 		  "FromFile": "assets/Toddler_girl_dark.png",
       "When": {
-       "Relationship:Satoru": "Married"
+       "Spouse:HostPlayer": "Satoru"
      }
 	   }
     ]
