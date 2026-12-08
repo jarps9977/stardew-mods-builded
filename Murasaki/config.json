@@ -1,0 +1,52 @@
+{
+  "Enabled": true,
+  "CastKey": "P",
+  "TestMode": true,
+  "PointsPerHit": 2,
+  "KillWholeFloor": true,
+  "Damage": 300,
+  "AimAtCursor": true,
+  "DiagonalAim": true,
+  "ScreenFlash": true,
+  "TrenchSeconds": 3.0,
+  "OrbRadius": 10.0,
+  "PurpleRadius": 16.0,
+  "BeamWidth": 60.0,
+  "Dust": 2.0,
+  "Twist": 2.0,
+  "Trench": 1.6,
+  "Explosion": 2.0,
+  "ScreenShake": 3.5,
+  "ExplosionAt": 0.25,
+  "ExplosionSweepSeconds": 0.1,
+  "FlashSeconds": 0.59,
+  "WhiteHoldSeconds": 2.15,
+  "WhiteFadeSeconds": 0.15,
+  "ShakeSeconds": 3.0,
+  "Front": {
+    "RedX": -12.0,
+    "RedY": -4.0,
+    "BlueX": 12.0,
+    "BlueY": -3.0,
+    "FireX": -1.0,
+    "FireY": 17.0
+  },
+  "Side": {
+    "RedX": -15.0,
+    "RedY": -4.0,
+    "BlueX": -7.0,
+    "BlueY": -7.0,
+    "FireX": 21.0,
+    "FireY": -3.0
+  },
+  "Back": {
+    "RedX": 12.0,
+    "RedY": -4.0,
+    "BlueX": -13.0,
+    "BlueY": -4.0,
+    "FireX": 0.0,
+    "FireY": -9.0
+  },
+  "DiagonalFireForward": 16.0,
+  "DiagonalFireY": -6.0
+}

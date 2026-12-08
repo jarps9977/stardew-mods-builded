@@ -409,7 +409,7 @@ function Save-ModNames([string]$ModsPath, [string[]]$Names) {
     [IO.File]::WriteAllLines((Join-Path (Split-Path -Parent $ModsPath) $ListFileName), $Names)
 }
 
-# Installed files the repo no longer ships; runtime data folders and the player's config.json are kept.
+# Installed files the repo no longer ships; runtime data folders, *.log files and the player's config.json are kept.
 function Get-StaleFiles([string]$Dest, $RepoFiles) {
     $list = New-Object System.Collections.Generic.List[string]
     foreach ($file in [IO.Directory]::GetFiles($Dest, '*', [IO.SearchOption]::AllDirectories)) {
@@ -419,6 +419,8 @@ function Get-StaleFiles([string]$Dest, $RepoFiles) {
         if ($rel -match '[\\/]' -and $KeepSubdirs -contains $first) { continue }
         # SMAPI creates config.json on first run; keep player settings unless the repo ships one.
         if ($rel -ieq 'config.json') { continue }
+        # Runtime logs written by mods (e.g. FarmVisitors debug.log); *.log is gitignored so the repo never ships them.
+        if ($rel -like '*.log') { continue }
         $list.Add($file)
     }
     return , $list

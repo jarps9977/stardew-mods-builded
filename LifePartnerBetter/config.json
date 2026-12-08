@@ -1,11 +1,13 @@
 {
+  "ConfigVersion": 2,
   "Enabled": true,
   "IncludeRoommates": false,
   "CollectAnimalProducts": true,
-  "AnimalChancePercent": 75,
+  "AnimalChancePercent": 100,
+  "CollectFromAutoGrabbers": true,
   "OnlyOwnedBuildings": true,
   "GreenhouseHarvest": true,
-  "GreenhouseChancePercent": 60,
+  "GreenhouseChancePercent": 90,
   "HarvestCrops": true,
   "HarvestFruitTrees": true,
   "HarvestMachines": true,
@@ -15,7 +17,7 @@
   "StashEmote": true,
   "MaxStashStacks": 36,
   "MoneyFromOuting": true,
-  "MoneyChancePercent": 35,
+  "MoneyChancePercent": 60,
   "MoneyMin": 200,
   "MoneyMax": 1000
 }
