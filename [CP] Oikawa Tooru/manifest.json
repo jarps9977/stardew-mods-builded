@@ -1,0 +1,11 @@
+{
+  "Name": "Oikawa Tooru",
+  "Author": "Gego",
+  "Version": "0.1.0",
+  "Description": "Adds adult volleyball player Tooru Oikawa from Haikyu!! to Pelican Town.",
+  "UniqueID": "Gego.OikawaTooru",
+  "MinimumApiVersion": "4.0.0",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher"
+  }
+}

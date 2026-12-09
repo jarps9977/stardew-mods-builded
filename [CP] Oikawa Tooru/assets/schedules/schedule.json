@@ -1,0 +1,27 @@
+{
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/schedules/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "Mon": "700 JoshHouse 14 20 2/1200 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "Tue": "700 JoshHouse 14 20 2/1200 Town 74 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "Wed": "700 JoshHouse 14 20 2/1200 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:beach.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "Thu": "700 JoshHouse 14 20 2/1200 Forest 86 17 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:forest.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "Fri": "700 JoshHouse 14 20 2/1200 Saloon 21 19 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:saloon.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "Sat": "700 JoshHouse 14 20 2/1200 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:beach.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "Sun": "700 JoshHouse 14 20 2/1200 Town 74 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "spring": "700 JoshHouse 14 20 2/1200 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "rain": "700 JoshHouse 14 20 2/1200 Saloon 21 19 2/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "GreenRain": "700 JoshHouse 14 20 2/1200 Saloon 21 19 2/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/animationDescriptions",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_sleep": "51/51/51"
+      }
+    }
+  ]
+}
