@@ -10,6 +10,9 @@
   "greenhouse.full.1": "I picked {0} things in the greenhouse, but my hands are full. Take some so I can go back later.",
   "greenhouse.full.2": "I couldn't carry any more! {0} things from the greenhouse are waiting for you.",
 
+  "farm": "I walked around the farm and collected {0} things for you, %endearment.$h",
+  "farm.full": "I brought back {0} things, and my bag is full. Come pick them up when you're free.",
+
   "money.fun.1": "I had such a nice time out today. Oh, and I won {0}g in a little contest in town! I put it in our savings.$h",
   "money.fun.2": "I sold a few old things I didn't need while I was out. That's {0}g for us!$h",
   "money.fun.3": "Guess what? Someone paid me {0}g for helping them today. Not bad, right?",

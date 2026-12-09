@@ -1,0 +1,50 @@
+{
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": {
+          "DisplayName": "{{NpcDisplayName}}",
+          "BirthSeason": "Summer",
+          "BirthDay": 20,
+          "HomeRegion": "Town",
+          "Gender": "Male",
+          "Age": "Adult",
+          "Manner": "Polite",
+          "SocialAnxiety": "Outgoing",
+          "Optimism": "Positive",
+          "CanBeRomanced": false,
+          "IntroductionsQuest": true,
+          "Home": [
+            {
+              "Id": "Default",
+              "Location": "Town",
+              "Tile": {
+                "X": 46,
+                "Y": 32
+              },
+              "Direction": "down"
+            }
+          ],
+          "Appearance": [
+            {
+              "Id": "Winter",
+              "Season": "Winter",
+              "Indoors": true,
+              "Outdoors": true,
+              "Portrait": "Portraits/{{ModId}}_{{NpcId}}",
+              "Sprite": "Characters/{{ModId}}_{{NpcId}}_Winter",
+              "IsIslandAttire": false,
+              "Precedence": -100,
+              "Weight": 1
+            }
+          ],
+          "CanSocialize": true,
+          "CanVisitIsland": "TRUE",
+          "WinterStarParticipant": true
+        }
+      }
+    }
+  ]
+}

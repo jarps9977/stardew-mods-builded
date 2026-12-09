@@ -1,0 +1,16 @@
+{
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Strings/schedules/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "town.000": "You made it across the square without getting stopped once. How do you do that? I took three steps and somebody asked me about my coat.$4",
+        "river.000": "Were you about to cross? Walk with me. I wanted to ask if the river's been this high up by your place, too.$0",
+        "beach.000": "Come look at this mark in the sand. That's where I landed. Yours would probably be farther if I left enough room for you to get a running start.$3",
+        "forest.000": "Are you headed deeper in? I've got time to come along. You'll have to tell me when to turn back. All the trees still look related to me.$0",
+        "saloon.000": "Gus knows I mean the bread on the top shelf when I say “the usual.” He always makes me point it out anyway.$6",
+        "home.000": "Which way are you going? I'll take the long route if it means I get to talk to you for another block.$0"
+      }
+    }
+  ]
+}

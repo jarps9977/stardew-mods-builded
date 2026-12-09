@@ -1,0 +1,11 @@
+{
+  "Enabled": "true",
+  "EnableHeartEvents": "true",
+  "EnableRomance": "true",
+  "EnableFestivals": "true",
+  "NpcId": "Oikawa",
+  "NpcDisplayName": "Tooru Oikawa",
+  "SpriteFile": "assets/img/main.png",
+  "PortraitFile": "assets/img/portraits2.png",
+  "EnableCustomContent": "false"
+}

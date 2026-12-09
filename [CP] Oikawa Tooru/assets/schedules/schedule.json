@@ -1,0 +1,20 @@
+{
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/schedules/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "Mon": "700 Town 46 32 2/1200 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "Tue": "700 Town 46 32 2/1200 Town 74 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "Wed": "700 Town 46 32 2/1200 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:beach.000\"/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "Thu": "700 Town 46 32 2/1200 Forest 86 17 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:forest.000\"/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "Fri": "700 Town 46 32 2/1200 Saloon 21 19 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:saloon.000\"/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "Sat": "700 Town 46 32 2/1200 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:beach.000\"/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "Sun": "700 Town 46 32 2/1200 Town 74 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "spring": "700 Town 46 32 2/1200 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "rain": "700 Town 46 32 2/1200 Saloon 21 19 2/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"",
+        "GreenRain": "700 Town 46 32 2/1200 Saloon 21 19 2/1900 Town 46 32 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\""
+      }
+    }
+  ]
+}
