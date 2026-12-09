@@ -20,5 +20,8 @@
   "MoneyFromOuting": true,
   "MoneyChancePercent": 60,
   "MoneyMin": 200,
-  "MoneyMax": 1000
+  "MoneyMax": 1000,
+  "DebugLog": true,
+  "TestMode": true,
+  "TestSpouse": "Abigail"
 }
