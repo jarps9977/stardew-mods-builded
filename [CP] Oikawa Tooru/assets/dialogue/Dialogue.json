@@ -229,7 +229,15 @@
         "Resort_Shore": "Come sit here if you want. I put my bag on the windy corner of the towel. You might have to do the same thing with your shoes.$1",
         "Resort_Bar": "What did you order? Go on, try a sip of mine. ... That was the exact face I made, too.$6",
         "Resort": "Is this where you'd pick to spend the afternoon? I was going to read, but if you've found a better spot, I'm easy to persuade.$2",
-        "MovieInvitation": "A movie? Yeah, I'd like that. Did you have one in mind, or are we going to stand under the posters and talk each other out of all of them?$4"
+        "MovieInvitation": "A movie? Yeah, I'd like that. Did you have one in mind, or are we going to stand under the posters and talk each other out of all of them?$4",
+        "JoshHouse": "Welcome to my training camp headquarters. It's only until the off-season ends, so don't get too used to finding me here. ... Okay, you can get a little used to it.$4",
+        "JoshHouse_Mon": "Alex asked me to rate his throwing form. I said seven out of ten. He looked so crushed I had to add that I only give tens to myself. Iwa-chan would've smacked me for that one.$1",
+        "JoshHouse_Tue": "Evelyn found my knee brace drying on the windowsill and asked if I'm pushing too hard. Everyone in this house sounds like Iwa-chan. I'm starting to think it's a conspiracy.$5",
+        "JoshHouse_Wed": "Alex wants to go pro too. He asked how I knew I was good enough. I told him I didn't. I just kept practicing until nobody could tell me I wasn't.$8",
+        "JoshHouse_Thu": "George watched a UFO documentary with me last night. He was asleep in ten minutes. I stayed up until two. Worth it. Just don't tell my coach I broke camp curfew.$6",
+        "JoshHouse_Fri": "Alex lines his gridball trophies up on the shelf in our room. I counted them. Then I counted mine in my head. I win, but only because I'm older. I told him that part, too.$7",
+        "JoshHouse_Sat": "Dusty barks at me every morning. Alex says it means he likes me. I've decided he's just a very loud fan. Every setter needs at least one.$3",
+        "JoshHouse_Sun": "Rest day. I promised Evelyn I wouldn't touch a ball until dinner. My volleyball's been sitting in the corner staring at me all morning. Talk to me, @. Distract me.$2"
       }
     },
     {
