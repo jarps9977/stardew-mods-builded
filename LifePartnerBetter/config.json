@@ -6,6 +6,7 @@
   "AnimalChancePercent": 100,
   "CollectFromAutoGrabbers": true,
   "OnlyOwnedBuildings": true,
+  "FarmHarvest": true,
   "GreenhouseHarvest": true,
   "GreenhouseChancePercent": 90,
   "HarvestCrops": true,
