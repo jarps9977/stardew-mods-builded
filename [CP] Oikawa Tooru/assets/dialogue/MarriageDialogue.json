@@ -106,13 +106,61 @@
         "Bad_8": "I was short with you earlier, and I'm sorry. Can we sit down after dinner? I want to hear how it felt on your side.$8",
         "Bad_9": "I was short with you earlier, and I'm sorry. Can we sit down after dinner? I want to hear how it felt on your side.$8",
         "OneKid_0": "Did %kid1 give you a rock too? Mine's in my coat pocket. If yours is bigger, please give me a night to come to terms with it.$3",
-        "OneKid_1": "Did %kid1 give you a rock too? Mine's in my coat pocket. If yours is bigger, please give me a night to come to terms with it.$3",
-        "OneKid_2": "Did %kid1 give you a rock too? Mine's in my coat pocket. If yours is bigger, please give me a night to come to terms with it.$3",
-        "OneKid_3": "Did %kid1 give you a rock too? Mine's in my coat pocket. If yours is bigger, please give me a night to come to terms with it.$3",
+        "OneKid_1": "%kid1 tried to copy my serve toss this morning. With a sock. Still better form than Iwa-chan's first year. Don't tell him I said that.$4",
+        "OneKid_2": "I'm on bath duty tonight. If you hear splashing and a lot of negotiating, that's just %kid1 setting the terms.$1",
+        "OneKid_3": "I fell asleep next to %kid1's crib and woke up with a handprint on my face. Best wake-up call I've had all season.$5",
         "TwoKids_0": "%kid1 and %kid2 tried setting to each other with a pair of socks. The lamp survived. I'm waiting to see what they try next.$1",
-        "TwoKids_1": "%kid1 and %kid2 tried setting to each other with a pair of socks. The lamp survived. I'm waiting to see what they try next.$1",
-        "TwoKids_2": "%kid1 and %kid2 tried setting to each other with a pair of socks. The lamp survived. I'm waiting to see what they try next.$1",
-        "TwoKids_3": "%kid1 and %kid2 tried setting to each other with a pair of socks. The lamp survived. I'm waiting to see what they try next.$1"
+        "TwoKids_1": "%kid2 copies everything %kid1 does, so I'm being very careful what %kid1 copies from me. Mostly the good stuff. Mostly.$4",
+        "TwoKids_2": "Two of them, one of me before breakfast. I need a timeout, @. ... Okay, I'm back. Who wants pancakes?$3",
+        "TwoKids_3": "I tucked %kid1 and %kid2 in and told them a story about the best setter in the world. They asked if it was me. I said yes. Don't correct them.$5"
+      }
+    },
+    // Shared baby strings: only edited for the player married to Oikawa.
+    {
+      "LogName": "Oikawa kids: baby question",
+      "Action": "EditData",
+      "Target": "Strings/Events",
+      "Entries": {
+        "HaveBabyQuestion": "Hey, {0}... What would you say to a little one? Someone to teach a toss to. I'd be good at the bedtime part, I think.",
+        "HaveBabyQuestion_Adoption": "Hey, {0}... What if we adopted? There's room in this house for one more, and I've already practised the bedtime voice."
+      },
+      "When": {
+        "EnableRomance": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}"
+      }
+    },
+    {
+      "LogName": "Oikawa kids: waiting and new child",
+      "Action": "EditData",
+      "Target": "Strings/StringsFromCSFiles",
+      "Entries": {
+        "NPC.cs.4439": "I keep picturing the house a little louder. I'm trying not to plan everything. It's not working.$0",
+        "NPC.cs.4440": "{0}, I called the agency again. Just to check. They know my voice now. Is that bad?$1",
+        "NPC.cs.4441": "{0}, the papers are filed. Now we wait, and I pretend I'm patient.$1",
+        "NPC.cs.4446": "Sit down. I'm making breakfast today. And tomorrow. Don't argue, I'm faster than you right now.$1",
+        "NPC.cs.4447": "{0}, we're going to have a baby. I keep saying it out loud to see if it gets less amazing. It doesn't.$1",
+        "NPC.cs.4448": "{0}, how are you feeling? Tell me the truth, not the brave version.$0",
+        "NPC.cs.4449": "I'm staying in for a bit. Parenting is a full match with no timeouts.$3",
+        "NPC.cs.4452": "Can you take the kids for an hour? I love them, but I need to sit somewhere quiet and stare at a wall.$3"
+      },
+      "When": {
+        "EnableRomance": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}"
+      }
+    },
+    {
+      "LogName": "Oikawa kids: after the birth",
+      "Action": "EditData",
+      "Target": "Data/ExtraDialogue",
+      "Entries": {
+        "NewChild_FirstChild": "Little {0} is here. I counted ten fingers twice. I'll probably count again later. You were amazing.$1",
+        "NewChild_Adoption": "Welcome home, little {0}. I made a list of everything I want to show them. It's very long.$1",
+        "NewChild_SecondChild1": "Two of them now. Two! Our team just got bigger, @.$1",
+        "NewChild_SecondChild2": "Look at us. A full house. I never thought I'd be this happy about being outnumbered.$5"
+      },
+      "When": {
+        "EnableRomance": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}"
       }
     },
     {

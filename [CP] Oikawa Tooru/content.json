@@ -30,8 +30,12 @@
       "Default": "assets/img/portraits.png"
     },
     "TestHeartEvent": {
-      "AllowValues": "off, 02, 04, 06, 08, 10, 14",
+      "AllowValues": "off, 02, 04, 06, 08, 10, 14, Kid",
       "Default": "off"
+    },
+    "EnableKidLook": {
+      "AllowValues": "true, false",
+      "Default": "true"
     },
     "EnableCustomContent": {
       "AllowValues": "true, false",
@@ -83,6 +87,18 @@
         "TestHeartEvent": "06"
       }
     },
+    // Beach net and ball stay invisible until beach-props.png exists.
+    {
+      "Name": "BeachPropsColor",
+      "Value": "color White"
+    },
+    {
+      "Name": "BeachPropsColor",
+      "Value": "color Transparent",
+      "When": {
+        "HasFile:assets/img/beach-props.png": "false"
+      }
+    },
     {
       "Name": "EventKey10",
       "Value": "{{ModId}}_{{NpcId}}_Heart10/f {{ModId}}_{{NpcId}} 2500/t 1800 2350/w sunny/e {{ModId}}_{{NpcId}}_Heart08/G PLAYER_NPC_RELATIONSHIP Current {{ModId}}_{{NpcId}} Dating Married"
@@ -114,6 +130,17 @@
       "Value": "{{ModId}}_{{NpcId}}_Heart14_Test/G PLAYER_FARMHOUSE_UPGRADE Current 2",
       "When": {
         "TestHeartEvent": "14"
+      }
+    },
+    {
+      "Name": "EventKeyKid",
+      "Value": "{{ModId}}_{{NpcId}}_HeartKid/O {{ModId}}_{{NpcId}}/t 1900 2400/G PLAYER_HAS_CHILDREN Current 1/G PLAYER_FARMHOUSE_UPGRADE Current 2"
+    },
+    {
+      "Name": "EventKeyKid",
+      "Value": "{{ModId}}_{{NpcId}}_HeartKid_Test/G PLAYER_FARMHOUSE_UPGRADE Current 2",
+      "When": {
+        "TestHeartEvent": "Kid"
       }
     },
     {
@@ -168,6 +195,13 @@
       "When": {
         "TestHeartEvent": "14",
         "FarmhouseUpgrade": "2, 3"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "FarmHouse 33 17",
+      "When": {
+        "TestHeartEvent": "Kid"
       }
     }
   ],
@@ -255,6 +289,43 @@
         "Enabled": "true"
       }
     },
+    // Beach outfit for the 6-heart event; falls back to existing sheets until the new PNGs exist.
+    {
+      "Action": "Load",
+      "Target": "Characters/{{ModId}}_{{NpcId}}_Beach",
+      "FromFile": "assets/img/oikawa-sprite-beach.png",
+      "When": {
+        "Enabled": "true",
+        "HasFile:assets/img/oikawa-sprite-beach.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Characters/{{ModId}}_{{NpcId}}_Beach",
+      "FromFile": "assets/img/oikawa-sprite-volleyball.png",
+      "When": {
+        "Enabled": "true",
+        "HasFile:assets/img/oikawa-sprite-beach.png": "false"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Beach",
+      "FromFile": "assets/img/portraits-beach.png",
+      "When": {
+        "Enabled": "true",
+        "HasFile:assets/img/portraits-beach.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Beach",
+      "FromFile": "{{PortraitFile}}",
+      "When": {
+        "Enabled": "true",
+        "HasFile:assets/img/portraits-beach.png": "false"
+      }
+    },
     {
       "Action": "Load",
       "Target": "Portraits/{{ModId}}_{{NpcId}}",
@@ -340,6 +411,98 @@
         "EnableHeartEvents": "true"
       }
     },
+    // 2x2 painting given at the end of the 6-heart beach event; loaded whenever the pack is on so placed copies keep their texture.
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/OikawaPainting",
+      "FromFile": "assets/img/oikawa-painting.png",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Furniture",
+      "Entries": {
+        "{{ModId}}_OikawaPainting": "{{ModId}}_OikawaPainting/painting/2 2/2 2/1/500/-1/Oikawa Portrait/0/Mods\\{{ModId}}\\OikawaPainting/true"
+      },
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/BeachProps",
+      "FromFile": "assets/img/beach-props.png",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/beach-props.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/BeachProps",
+      "FromFile": "assets/img/cutscene-props.png",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/beach-props.png": "false"
+      }
+    },
+    // Child sheets are shared by every child in the world, so the look follows the local player's spouse; skipped until the PNG exists.
+    {
+      "LogName": "Oikawa kid look: Toddler",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler",
+      "FromFile": "assets/img/oikawa-kid-toddler.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/oikawa-kid-toddler.png": "true"
+      }
+    },
+    {
+      "LogName": "Oikawa kid look: Toddler_dark",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_dark",
+      "FromFile": "assets/img/oikawa-kid-toddler-dark.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/oikawa-kid-toddler-dark.png": "true"
+      }
+    },
+    {
+      "LogName": "Oikawa kid look: Toddler_girl",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_girl",
+      "FromFile": "assets/img/oikawa-kid-toddler-girl.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/oikawa-kid-toddler-girl.png": "true"
+      }
+    },
+    {
+      "LogName": "Oikawa kid look: Toddler_girl_dark",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_girl_dark",
+      "FromFile": "assets/img/oikawa-kid-toddler-girl-dark.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/oikawa-kid-toddler-girl-dark.png": "true"
+      }
+    },
     // Test only: exiting the farm east warps into the selected heart event, replayable.
     {
       "LogName": "Test heart event: farm east exit",
@@ -354,7 +517,7 @@
       "When": {
         "Enabled": "true",
         "EnableHeartEvents": "true",
-        "TestHeartEvent": "02, 04, 06, 08, 10, 14"
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14, Kid"
       }
     },
     {
@@ -369,7 +532,7 @@
       "When": {
         "Enabled": "true",
         "EnableHeartEvents": "true",
-        "TestHeartEvent": "02, 04, 06, 08, 10, 14"
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14, Kid"
       }
     },
     {
@@ -384,7 +547,7 @@
       "When": {
         "Enabled": "true",
         "EnableHeartEvents": "true",
-        "TestHeartEvent": "02, 04, 06, 08, 10, 14"
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14, Kid"
       }
     },
     {
@@ -405,7 +568,7 @@
       "When": {
         "Enabled": "true",
         "EnableHeartEvents": "true",
-        "TestHeartEvent": "02, 04, 06, 08, 10, 14"
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14, Kid"
       }
     }
   ]
