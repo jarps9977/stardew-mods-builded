@@ -5,10 +5,10 @@
   "styleChangeKey": "I",
   "ShowPortraitsAboveBox": false,
   "MaxAbovePortraitPercent": 80,
-  "SideLoadHDPWhenNotInstalled": false,
+  "SideLoadHDPWhenNotInstalled": true,
   "SideLoadHDPWhenInstalled": false,
   "HPDOption": true,
-  "active": "Vanilla",
+  "active": "HDP",
   "presets": {
     "Presets": []
   }
