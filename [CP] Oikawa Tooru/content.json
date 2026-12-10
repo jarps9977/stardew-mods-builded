@@ -126,6 +126,30 @@
         "Enabled": "true"
       }
     },
+    // HD Portraits data, also side-loaded by Portraiture on 1.6: 512 px cells, same 2x6 layout; the 64 px sheet stays as the fallback.
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/PortraitsHD",
+      "FromFile": "assets/img/portraits-hd.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Mods/HDPortraits",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": {
+          "Size": 512,
+          "Portrait": "Mods/{{ModId}}/PortraitsHD"
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture"
+      }
+    },
     {
       "Action": "Load",
       "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}, Characters/schedules/{{ModId}}_{{NpcId}}, Strings/schedules/{{ModId}}_{{NpcId}}, Characters/Dialogue/MarriageDialogue{{ModId}}_{{NpcId}}",
