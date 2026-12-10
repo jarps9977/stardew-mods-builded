@@ -21,7 +21,7 @@
       "Default": "Oikawa"
     },
     "NpcDisplayName": {
-      "Default": "Tooru Oikawa"
+      "Default": "Oikawa"
     },
     "SpriteFile": {
       "Default": "assets/img/oikawa-sprite-main.png"
@@ -29,11 +29,148 @@
     "PortraitFile": {
       "Default": "assets/img/portraits.png"
     },
+    "TestHeartEvent": {
+      "AllowValues": "off, 02, 04, 06, 08, 10, 14",
+      "Default": "off"
+    },
     "EnableCustomContent": {
       "AllowValues": "true, false",
       "Default": "false"
     }
   },
+  "DynamicTokens": [
+    {
+      "Name": "EventKey02",
+      "Value": "{{ModId}}_{{NpcId}}_Heart02/f {{ModId}}_{{NpcId}} 500/t 1400 1850/w sunny"
+    },
+    {
+      "Name": "EventKey02",
+      "Value": "{{ModId}}_{{NpcId}}_Heart02_Test",
+      "When": {
+        "TestHeartEvent": "02"
+      }
+    },
+    {
+      "Name": "EventKey04",
+      "Value": "{{ModId}}_{{NpcId}}_Heart04/f {{ModId}}_{{NpcId}} 1000/t 1000 1700/w sunny/e {{ModId}}_{{NpcId}}_Heart02"
+    },
+    {
+      "Name": "EventKey04",
+      "Value": "{{ModId}}_{{NpcId}}_Heart04_Test",
+      "When": {
+        "TestHeartEvent": "04"
+      }
+    },
+    {
+      "Name": "EventKey08",
+      "Value": "{{ModId}}_{{NpcId}}_Heart08/f {{ModId}}_{{NpcId}} 2000/t 1600 2200/w sunny/e {{ModId}}_{{NpcId}}_Heart06"
+    },
+    {
+      "Name": "EventKey08",
+      "Value": "{{ModId}}_{{NpcId}}_Heart08_Test",
+      "When": {
+        "TestHeartEvent": "08"
+      }
+    },
+    {
+      "Name": "EventKey06",
+      "Value": "{{ModId}}_{{NpcId}}_Heart06/f {{ModId}}_{{NpcId}} 1500/t 1600 2100/w sunny/e {{ModId}}_{{NpcId}}_Heart04"
+    },
+    {
+      "Name": "EventKey06",
+      "Value": "{{ModId}}_{{NpcId}}_Heart06_Test",
+      "When": {
+        "TestHeartEvent": "06"
+      }
+    },
+    {
+      "Name": "EventKey10",
+      "Value": "{{ModId}}_{{NpcId}}_Heart10/f {{ModId}}_{{NpcId}} 2500/t 1800 2350/w sunny/e {{ModId}}_{{NpcId}}_Heart08/G PLAYER_NPC_RELATIONSHIP Current {{ModId}}_{{NpcId}} Dating Married"
+    },
+    {
+      "Name": "EventKey10",
+      "Value": "{{ModId}}_{{NpcId}}_Heart10_Test",
+      "When": {
+        "TestHeartEvent": "10"
+      }
+    },
+    {
+      "Name": "EventKey14A",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14/f {{ModId}}_{{NpcId}} 3500/t 610 1100/e {{ModId}}_{{NpcId}}_Heart10/O {{ModId}}_{{NpcId}}/G PLAYER_FARMHOUSE_UPGRADE Current 1 1"
+    },
+    {
+      "Name": "EventKey14A",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14_Test/G PLAYER_FARMHOUSE_UPGRADE Current 1 1",
+      "When": {
+        "TestHeartEvent": "14"
+      }
+    },
+    {
+      "Name": "EventKey14B",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14/f {{ModId}}_{{NpcId}} 3500/t 610 1100/e {{ModId}}_{{NpcId}}_Heart10/O {{ModId}}_{{NpcId}}/G PLAYER_FARMHOUSE_UPGRADE Current 2"
+    },
+    {
+      "Name": "EventKey14B",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14_Test/G PLAYER_FARMHOUSE_UPGRADE Current 2",
+      "When": {
+        "TestHeartEvent": "14"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 46 34"
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 46 34",
+      "When": {
+        "TestHeartEvent": "02"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 47 72",
+      "When": {
+        "TestHeartEvent": "04"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Beach 27 20",
+      "When": {
+        "TestHeartEvent": "06"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 73 75",
+      "When": {
+        "TestHeartEvent": "08"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 73 74",
+      "When": {
+        "TestHeartEvent": "10"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "FarmHouse 5 5",
+      "When": {
+        "TestHeartEvent": "14"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "FarmHouse 23 24",
+      "When": {
+        "TestHeartEvent": "14",
+        "FarmhouseUpgrade": "2, 3"
+      }
+    }
+  ],
   "Changes": [
     {
       "Action": "Include",
@@ -201,6 +338,74 @@
       "When": {
         "Enabled": "true",
         "EnableHeartEvents": "true"
+      }
+    },
+    // Test only: exiting the farm east warps into the selected heart event, replayable.
+    {
+      "LogName": "Test heart event: farm east exit",
+      "Action": "EditMap",
+      "Target": "Maps/Farm, Maps/Farm_Fishing, Maps/Farm_Foraging, Maps/Farm_Mining, Maps/Farm_Combat, Maps/Farm_FourCorners",
+      "AddWarps": [
+        "80 15 {{TestWarp}}",
+        "80 16 {{TestWarp}}",
+        "80 17 {{TestWarp}}",
+        "80 18 {{TestWarp}}"
+      ],
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14"
+      }
+    },
+    {
+      "LogName": "Test heart event: beach farm east exit",
+      "Action": "EditMap",
+      "Target": "Maps/Farm_Island",
+      "AddWarps": [
+        "81 16 {{TestWarp}}",
+        "81 17 {{TestWarp}}",
+        "81 18 {{TestWarp}}"
+      ],
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14"
+      }
+    },
+    {
+      "LogName": "Test heart event: meadowlands east exit",
+      "Action": "EditMap",
+      "Target": "Maps/Farm_Ranching",
+      "AddWarps": [
+        "100 21 {{TestWarp}}",
+        "100 22 {{TestWarp}}",
+        "100 23 {{TestWarp}}"
+      ],
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14"
+      }
+    },
+    {
+      "LogName": "Test heart event: replay",
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "{{ModId}}_TestHeartEventReset": {
+          "Id": "{{ModId}}_TestHeartEventReset",
+          "Trigger": "LocationChanged",
+          "Condition": "LOCATION_NAME Here Farm",
+          "Actions": [
+            "MarkEventSeen Current {{ModId}}_{{NpcId}}_Heart{{TestHeartEvent}}_Test false"
+          ],
+          "MarkActionApplied": false
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14"
       }
     }
   ]
