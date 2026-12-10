@@ -21,7 +21,7 @@
   "MoneyChancePercent": 60,
   "MoneyMin": 200,
   "MoneyMax": 1000,
-  "DebugLog": true,
-  "TestMode": true,
+  "DebugLog": false,
+  "TestMode": false,
   "TestSpouse": "Abigail"
 }

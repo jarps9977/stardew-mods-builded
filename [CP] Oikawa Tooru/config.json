@@ -7,6 +7,6 @@
   "NpcDisplayName": "Oikawa",
   "SpriteFile": "assets/img/oikawa-sprite-main.png",
   "PortraitFile": "assets/img/portraits.png",
-  "TestHeartEvent": "14",
+  "TestHeartEvent": "off",
   "EnableCustomContent": "false"
 }

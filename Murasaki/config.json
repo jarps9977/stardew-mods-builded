@@ -1,7 +1,7 @@
 {
   "Enabled": true,
   "CastKey": "P",
-  "TestMode": true,
+  "TestMode": false,
   "PointsPerHit": 2,
   "KillWholeFloor": true,
   "Damage": 300,
