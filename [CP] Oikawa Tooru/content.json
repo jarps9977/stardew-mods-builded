@@ -45,7 +45,7 @@
     },
     {
       "Name": "EventKey02",
-      "Value": "{{ModId}}_{{NpcId}}_Heart02_Test",
+      "Value": "{{ModId}}_{{NpcId}}_Heart02_Test/t 600 2600",
       "When": {
         "TestHeartEvent": "02"
       }
@@ -56,7 +56,7 @@
     },
     {
       "Name": "EventKey04",
-      "Value": "{{ModId}}_{{NpcId}}_Heart04_Test",
+      "Value": "{{ModId}}_{{NpcId}}_Heart04_Test/t 600 2600",
       "When": {
         "TestHeartEvent": "04"
       }
@@ -67,7 +67,7 @@
     },
     {
       "Name": "EventKey08",
-      "Value": "{{ModId}}_{{NpcId}}_Heart08_Test",
+      "Value": "{{ModId}}_{{NpcId}}_Heart08_Test/t 600 2600",
       "When": {
         "TestHeartEvent": "08"
       }
@@ -78,7 +78,7 @@
     },
     {
       "Name": "EventKey06",
-      "Value": "{{ModId}}_{{NpcId}}_Heart06_Test",
+      "Value": "{{ModId}}_{{NpcId}}_Heart06_Test/t 600 2600",
       "When": {
         "TestHeartEvent": "06"
       }
@@ -89,7 +89,7 @@
     },
     {
       "Name": "EventKey10",
-      "Value": "{{ModId}}_{{NpcId}}_Heart10_Test",
+      "Value": "{{ModId}}_{{NpcId}}_Heart10_Test/t 600 2600",
       "When": {
         "TestHeartEvent": "10"
       }
