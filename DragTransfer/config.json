@@ -3,6 +3,7 @@
   "MaxTransfersPerTick": 3,
   "IncludeMiniShippingBin": false,
   "IncludeJunimoHut": true,
+  "IncludeAutoGrabber": true,
   "IncludeShippingBin": true,
   "UndoKey": "LeftControl + Z",
   "ShowUndoList": true
