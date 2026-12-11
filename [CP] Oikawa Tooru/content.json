@@ -33,6 +33,10 @@
       "AllowValues": "off, 02, 04, 06, 08, 10, 14, Kid",
       "Default": "off"
     },
+    "TestSpecialOrder": {
+      "AllowValues": "off, 1, 2, 3",
+      "Default": "off"
+    },
     "TestWinter": {
       "AllowValues": "true, false",
       "Default": "false"
@@ -243,6 +247,32 @@
       "FromFile": "assets/gifts/GiftTastes.json",
       "When": {
         "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/specialorders/SpecialOrders.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    // Test only: adds the chosen board order on the next day start, skipping its friendship or event condition. Applies once per order per save.
+    {
+      "LogName": "Test special order",
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "{{ModId}}_TestSpecialOrder{{TestSpecialOrder}}": {
+          "Id": "{{ModId}}_TestSpecialOrder{{TestSpecialOrder}}",
+          "Trigger": "DayStarted",
+          "Actions": [
+            "AddSpecialOrder {{ModId}}_{{NpcId}}_Order{{TestSpecialOrder}}"
+          ]
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "TestSpecialOrder": "1, 2, 3"
       }
     },
     {

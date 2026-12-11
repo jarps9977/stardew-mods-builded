@@ -1,0 +1,179 @@
+{
+  "Changes": [
+    // Lewis board orders. Deliver objectives finish by giving the items to Oikawa, so no map drop box is needed.
+    {
+      "Action": "EditData",
+      "Target": "Data/SpecialOrders",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Order1": {
+          "Name": "[{{ModId}}_Order1_Name]",
+          "Requester": "{{ModId}}_{{NpcId}}",
+          "Duration": "Week",
+          "Repeatable": false,
+          "RequiredTags": "",
+          "Condition": "PLAYER_FRIENDSHIP_POINTS Any {{ModId}}_{{NpcId}} 500",
+          "OrderType": "",
+          "SpecialRule": "",
+          "Text": "[{{ModId}}_Order1_Text]",
+          "ItemToRemoveOnEnd": null,
+          "MailToRemoveOnEnd": null,
+          "RandomizedElements": null,
+          "Objectives": [
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order1_Objective_0_Text]",
+              "RequiredCount": "10",
+              "Data": {
+                "AcceptedContextTags": "item_bread",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order1_Objective_0_Message]"
+              }
+            },
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order1_Objective_1_Text]",
+              "RequiredCount": "10",
+              "Data": {
+                "AcceptedContextTags": "item_milk, item_large_milk",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order1_Objective_1_Message]"
+              }
+            }
+          ],
+          "Rewards": [
+            {
+              "Type": "Money",
+              "Data": {
+                "Amount": "1500"
+              }
+            },
+            {
+              "Type": "Friendship",
+              "Data": {}
+            }
+          ],
+          "CustomFields": null
+        },
+        "{{ModId}}_{{NpcId}}_Order2": {
+          "Name": "[{{ModId}}_Order2_Name]",
+          "Requester": "{{ModId}}_{{NpcId}}",
+          "Duration": "TwoWeeks",
+          "Repeatable": false,
+          "RequiredTags": "!season_winter",
+          "Condition": "PLAYER_FRIENDSHIP_POINTS Any {{ModId}}_{{NpcId}} 1000",
+          "OrderType": "",
+          "SpecialRule": "",
+          "Text": "[{{ModId}}_Order2_Text]",
+          "ItemToRemoveOnEnd": null,
+          "MailToRemoveOnEnd": null,
+          "RandomizedElements": null,
+          "Objectives": [
+            {
+              "Type": "Fish",
+              "Text": "[{{ModId}}_Order2_Objective_0_Text]",
+              "RequiredCount": "15",
+              "Data": {
+                "AcceptedContextTags": "fish_ocean"
+              }
+            },
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order2_Objective_1_Text]",
+              "RequiredCount": "5",
+              "Data": {
+                "AcceptedContextTags": "fish_ocean",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order2_Objective_1_Message]"
+              }
+            }
+          ],
+          "Rewards": [
+            {
+              "Type": "Money",
+              "Data": {
+                "Amount": "2500"
+              }
+            },
+            {
+              "Type": "Friendship",
+              "Data": {}
+            }
+          ],
+          "CustomFields": null
+        },
+        "{{ModId}}_{{NpcId}}_Order3": {
+          "Name": "[{{ModId}}_Order3_Name]",
+          "Requester": "{{ModId}}_{{NpcId}}",
+          "Duration": "TwoWeeks",
+          "Repeatable": false,
+          "RequiredTags": "",
+          "Condition": "PLAYER_HAS_SEEN_EVENT Any {{ModId}}_{{NpcId}}_Heart06",
+          "OrderType": "",
+          "SpecialRule": "",
+          "Text": "[{{ModId}}_Order3_Text]",
+          "ItemToRemoveOnEnd": null,
+          "MailToRemoveOnEnd": null,
+          "RandomizedElements": null,
+          "Objectives": [
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order3_Objective_0_Text]",
+              "RequiredCount": "50",
+              "Data": {
+                "AcceptedContextTags": "item_hardwood",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order3_Objective_0_Message]"
+              }
+            },
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order3_Objective_1_Text]",
+              "RequiredCount": "5",
+              "Data": {
+                "AcceptedContextTags": "item_cloth",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order3_Objective_1_Message]"
+              }
+            }
+          ],
+          "Rewards": [
+            {
+              "Type": "Money",
+              "Data": {
+                "Amount": "4000"
+              }
+            },
+            {
+              "Type": "Friendship",
+              "Data": {}
+            }
+          ],
+          "CustomFields": null
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Strings/SpecialOrderStrings",
+      "Entries": {
+        "{{ModId}}_Order1_Name": "Post-Practice Snacks",
+        "{{ModId}}_Order1_Text": "Training camp has me hungry at very inconvenient hours. I need bread and milk for the week, and I'm told the farm is where milk actually comes from. Bring them to me directly. I'll be the one stretching somewhere obvious.      -Tooru",
+        "{{ModId}}_Order1_Objective_0_Text": "Give 10 Bread to Oikawa",
+        "{{ModId}}_Order1_Objective_0_Message": "Still warm? No? Doesn't matter. I'll pretend. Thanks, @. This is going straight into my bag before Alex finds it.$1",
+        "{{ModId}}_Order1_Objective_1_Text": "Give 10 Milk to Oikawa",
+        "{{ModId}}_Order1_Objective_1_Message": "Real milk from a real cow. Iwa-chan said I'd never last a week out here without a convenience store. I'm sending him a picture of this.$8",
+        "{{ModId}}_Order2_Name": "Beach Barbecue",
+        "{{ModId}}_Order2_Text": "I promised the town a barbecue after practice and then realized I don't know how to fish. Anyone who can catch ocean fish, please help. I'll handle the grill. I'm better at the grill.      -Tooru",
+        "{{ModId}}_Order2_Objective_0_Text": "Catch 15 ocean fish",
+        "{{ModId}}_Order2_Objective_1_Text": "Give 5 ocean fish to Oikawa",
+        "{{ModId}}_Order2_Objective_1_Message": "These are huge. Did you catch all of them yourself? ... Okay, I believe you. Come early. I'm saving you the first plate.$0",
+        "{{ModId}}_Order3_Name": "A Real Court",
+        "{{ModId}}_Order3_Text": "The beach net keeps tipping over. I want proper posts and a new top tape so anyone in town can play, not just me and the one person kind enough to stand on the other side.      -Tooru",
+        "{{ModId}}_Order3_Objective_0_Text": "Give 50 Hardwood to Oikawa",
+        "{{ModId}}_Order3_Objective_0_Message": "That's a lot of wood. Robin said she'd help me set the posts if I brought enough. I think this counts as enough.$1",
+        "{{ModId}}_Order3_Objective_1_Text": "Give 5 Cloth to Oikawa",
+        "{{ModId}}_Order3_Objective_1_Message": "For the tape. I'll sew it myself. Badly. ... Thank you, @. When it's done, you get the first serve.$9"
+      }
+    }
+  ]
+}

@@ -48,7 +48,7 @@
       "Action": "EditData",
       "Target": "Strings/StringsFromCSFiles",
       "Entries": {
-        "{{ModId}}_{{NpcId}}_Engaged": "Yes. ... Are you smiling? Oh, thank goodness. I'm going to say yes again. Come here.$0"
+        "{{ModId}}_{{NpcId}}_Engaged": "Yes. ... Are you smiling? Oh, thank goodness. I'm going to say yes again. Come here.$9"
       }
     },
     {
@@ -138,7 +138,7 @@
         "NPC.cs.4440": "{0}, I called the agency again. Just to check. They know my voice now. Is that bad?$9",
         "NPC.cs.4441": "{0}, the papers are filed. Now we wait, and I pretend I'm patient.$3",
         "NPC.cs.4446": "Sit down. I'm making breakfast today. And tomorrow. Don't argue, I'm faster than you right now.$8",
-        "NPC.cs.4447": "{0}, we're going to have a baby. I keep saying it out loud to see if it gets less amazing. It doesn't.$0",
+        "NPC.cs.4447": "{0}, we're going to have a baby. I keep saying it out loud to see if it gets less amazing. It doesn't.$9",
         "NPC.cs.4448": "{0}, how are you feeling? Tell me the truth, not the brave version.$2",
         "NPC.cs.4449": "I'm staying in for a bit. Parenting is a full match with no timeouts.$1",
         "NPC.cs.4452": "Can you take the kids for an hour? I love them, but I need to sit somewhere quiet and stare at a wall.$7"
@@ -153,7 +153,7 @@
       "Action": "EditData",
       "Target": "Data/ExtraDialogue",
       "Entries": {
-        "NewChild_FirstChild": "Little {0} is here. I counted ten fingers twice. I'll probably count again later. You were amazing.$0",
+        "NewChild_FirstChild": "Little {0} is here. I counted ten fingers twice. I'll probably count again later. You were amazing.$9",
         "NewChild_Adoption": "Welcome home, little {0}. I made a list of everything I want to show them. It's very long.$1",
         "NewChild_SecondChild1": "Two of them now. Two! Our team just got bigger, @.$10",
         "NewChild_SecondChild2": "Look at us. A full house. I never thought I'd be this happy about being outnumbered.$5"
