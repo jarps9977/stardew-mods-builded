@@ -7,7 +7,7 @@
   "NpcDisplayName": "Megumi",
   "SpriteFile": "assets/img/megumi-sprite-main.png",
   "PortraitFile": "assets/img/portraits.png",
-  "TestHeartEvent": "06",
+  "TestHeartEvent": "08",
   "EnableKidLook": "true",
   "EnableCustomContent": "false"
 }
