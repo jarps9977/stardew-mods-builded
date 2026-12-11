@@ -1,0 +1,220 @@
+{
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/spring13",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "An egg hunt. ...I could have the dogs sniff them out in a minute. That'd be cheating. I'm just watching.$0"
+      },
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 28 55 2",
+          "Delimiter": "/"
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters_y2"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 28 55 2",
+          "Delimiter": "/"
+        }
+      ]
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/spring24",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "I don't dance. Gojo-sensei would pay money to see me try. That's reason enough not to.$9"
+      },
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 20 22 2",
+          "Delimiter": "/"
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters_y2"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 20 22 2",
+          "Delimiter": "/"
+        }
+      ]
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/summer11",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "I put ginger in the soup. A lot of ginger. If the governor makes a face, you didn't see me.$1"
+      },
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 16 8 2",
+          "Delimiter": "/"
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters_y2"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 16 8 2",
+          "Delimiter": "/"
+        }
+      ]
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/summer28",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "They glow without any cursed energy at all. ...It's nice, seeing something like that just be what it is.$11"
+      },
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 9 7 2",
+          "Delimiter": "/"
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters_y2"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 9 7 2",
+          "Delimiter": "/"
+        }
+      ]
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/fall16",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "That's your display, @? It's good. ...I mean it. I don't say things I don't mean.$0"
+      },
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 25 35 2",
+          "Delimiter": "/"
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters_y2"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 25 35 2",
+          "Delimiter": "/"
+        }
+      ]
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/fall27",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "Fake ghosts and paper skeletons. After what I've seen, this is almost relaxing.$1"
+      },
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 35 21 2",
+          "Delimiter": "/"
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters_y2"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 35 21 2",
+          "Delimiter": "/"
+        }
+      ]
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/winter8",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "Ice fishing is just waiting in the cold. I'm good at waiting. The cold, less so.$0"
+      },
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 69 15 2",
+          "Delimiter": "/"
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters_y2"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 69 15 2",
+          "Delimiter": "/"
+        }
+      ]
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/winter25",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "Sensei sent a gift. It's a mug with his face on it. ...I'm keeping it. Don't ask why.$7"
+      },
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 30 57 2",
+          "Delimiter": "/"
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Set-Up_additionalCharacters_y2"
+          ],
+          "Value": "{{ModId}}_{{NpcId}} 30 57 2",
+          "Delimiter": "/"
+        }
+      ]
+    }
+  ]
+}

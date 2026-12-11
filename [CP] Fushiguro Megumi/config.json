@@ -1,0 +1,13 @@
+{
+  "Enabled": "true",
+  "EnableHeartEvents": "true",
+  "EnableRomance": "true",
+  "EnableFestivals": "true",
+  "NpcId": "Megumi",
+  "NpcDisplayName": "Megumi",
+  "SpriteFile": "assets/img/megumi-sprite-main.png",
+  "PortraitFile": "assets/img/portraits.png",
+  "TestHeartEvent": "02",
+  "EnableKidLook": "true",
+  "EnableCustomContent": "false"
+}

@@ -1,0 +1,591 @@
+{
+  "Format": "2.3.0",
+  "ConfigSchema": {
+    "Enabled": {
+      "AllowValues": "true, false",
+      "Default": "true"
+    },
+    "EnableHeartEvents": {
+      "AllowValues": "true, false",
+      "Default": "true"
+    },
+    "EnableRomance": {
+      "AllowValues": "true, false",
+      "Default": "true"
+    },
+    "EnableFestivals": {
+      "AllowValues": "true, false",
+      "Default": "true"
+    },
+    "NpcId": {
+      "Default": "Megumi"
+    },
+    "NpcDisplayName": {
+      "Default": "Megumi"
+    },
+    "SpriteFile": {
+      "Default": "assets/img/megumi-sprite-main.png"
+    },
+    "PortraitFile": {
+      "Default": "assets/img/portraits.png"
+    },
+    "TestHeartEvent": {
+      "AllowValues": "off, 02, 04, 06, 08, 10, 14, Kid, Kid2",
+      "Default": "off"
+    },
+    "EnableKidLook": {
+      "AllowValues": "true, false",
+      "Default": "true"
+    },
+    "EnableCustomContent": {
+      "AllowValues": "true, false",
+      "Default": "false"
+    }
+  },
+  "DynamicTokens": [
+    {
+      "Name": "EventKey02",
+      "Value": "{{ModId}}_{{NpcId}}_Heart02/f {{ModId}}_{{NpcId}} 500/t 1400 1850/w sunny"
+    },
+    {
+      "Name": "EventKey02",
+      "Value": "{{ModId}}_{{NpcId}}_Heart02_Test/t 600 2600",
+      "When": {
+        "TestHeartEvent": "02"
+      }
+    },
+    {
+      "Name": "EventKey04",
+      "Value": "{{ModId}}_{{NpcId}}_Heart04/f {{ModId}}_{{NpcId}} 1000/t 1000 1700/w sunny/e {{ModId}}_{{NpcId}}_Heart02"
+    },
+    {
+      "Name": "EventKey04",
+      "Value": "{{ModId}}_{{NpcId}}_Heart04_Test/t 600 2600",
+      "When": {
+        "TestHeartEvent": "04"
+      }
+    },
+    {
+      "Name": "EventKey08",
+      "Value": "{{ModId}}_{{NpcId}}_Heart08/f {{ModId}}_{{NpcId}} 2000/t 1600 2200/w sunny/e {{ModId}}_{{NpcId}}_Heart06"
+    },
+    {
+      "Name": "EventKey08",
+      "Value": "{{ModId}}_{{NpcId}}_Heart08_Test/t 600 2600",
+      "When": {
+        "TestHeartEvent": "08"
+      }
+    },
+    {
+      "Name": "EventKey06",
+      "Value": "{{ModId}}_{{NpcId}}_Heart06/f {{ModId}}_{{NpcId}} 1500/t 1600 2100/w sunny/e {{ModId}}_{{NpcId}}_Heart04"
+    },
+    {
+      "Name": "EventKey06",
+      "Value": "{{ModId}}_{{NpcId}}_Heart06_Test/t 600 2600",
+      "When": {
+        "TestHeartEvent": "06"
+      }
+    },
+    // 8-heart ride: vanilla dog3 and the critter owl stand in for Divine Dog and Nue until the pack's own PNGs exist.
+    {
+      "Name": "DivineDogSprite",
+      "Value": "dog3"
+    },
+    {
+      "Name": "DivineDogSprite",
+      "Value": "{{ModId}}_DivineDog",
+      "When": {
+        "HasFile:assets/img/divine-dog.png": "true"
+      }
+    },
+    {
+      "Name": "DivineDogWhiteSprite",
+      "Value": "dog"
+    },
+    {
+      "Name": "DivineDogWhiteSprite",
+      "Value": "{{ModId}}_DivineDogWhite",
+      "When": {
+        "HasFile:assets/img/divine-dog-white.png": "true"
+      }
+    },
+    {
+      "Name": "NueTexture",
+      "Value": "TileSheets\\critters"
+    },
+    {
+      "Name": "NueTexture",
+      "Value": "Mods\\{{ModId}}\\Nue",
+      "When": {
+        "HasFile:assets/img/nue.png": "true"
+      }
+    },
+    {
+      "Name": "NueRect",
+      "Value": "96 256 32 32"
+    },
+    {
+      "Name": "NueRect",
+      "Value": "0 0 32 32",
+      "When": {
+        "HasFile:assets/img/nue.png": "true"
+      }
+    },
+    {
+      "Name": "EventKey10",
+      "Value": "{{ModId}}_{{NpcId}}_Heart10/f {{ModId}}_{{NpcId}} 2500/t 1800 2350/w sunny/e {{ModId}}_{{NpcId}}_Heart08/G PLAYER_NPC_RELATIONSHIP Current {{ModId}}_{{NpcId}} Dating Married"
+    },
+    {
+      "Name": "EventKey10",
+      "Value": "{{ModId}}_{{NpcId}}_Heart10_Test/t 600 2600",
+      "When": {
+        "TestHeartEvent": "10"
+      }
+    },
+    {
+      "Name": "EventKey14A",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14/f {{ModId}}_{{NpcId}} 3500/t 610 1100/e {{ModId}}_{{NpcId}}_Heart10/O {{ModId}}_{{NpcId}}/G PLAYER_FARMHOUSE_UPGRADE Current 1 1"
+    },
+    {
+      "Name": "EventKey14A",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14_Test/G PLAYER_FARMHOUSE_UPGRADE Current 1 1",
+      "When": {
+        "TestHeartEvent": "14"
+      }
+    },
+    {
+      "Name": "EventKey14B",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14/f {{ModId}}_{{NpcId}} 3500/t 610 1100/e {{ModId}}_{{NpcId}}_Heart10/O {{ModId}}_{{NpcId}}/G PLAYER_FARMHOUSE_UPGRADE Current 2"
+    },
+    {
+      "Name": "EventKey14B",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14_Test/G PLAYER_FARMHOUSE_UPGRADE Current 2",
+      "When": {
+        "TestHeartEvent": "14"
+      }
+    },
+    {
+      "Name": "EventKeyKid",
+      "Value": "{{ModId}}_{{NpcId}}_HeartKid/O {{ModId}}_{{NpcId}}/t 1900 2400/G PLAYER_HAS_CHILDREN Current 1/G PLAYER_FARMHOUSE_UPGRADE Current 2"
+    },
+    {
+      "Name": "EventKeyKid",
+      "Value": "{{ModId}}_{{NpcId}}_HeartKid_Test/G PLAYER_FARMHOUSE_UPGRADE Current 2",
+      "When": {
+        "TestHeartEvent": "Kid"
+      }
+    },
+    {
+      "Name": "EventKeyKid2",
+      "Value": "{{ModId}}_{{NpcId}}_HeartKid2/O {{ModId}}_{{NpcId}}/t 1900 2400/e {{ModId}}_{{NpcId}}_HeartKid/G PLAYER_HAS_CHILDREN Current 1/G PLAYER_FARMHOUSE_UPGRADE Current 2"
+    },
+    {
+      "Name": "EventKeyKid2",
+      "Value": "{{ModId}}_{{NpcId}}_HeartKid2_Test/G PLAYER_FARMHOUSE_UPGRADE Current 2",
+      "When": {
+        "TestHeartEvent": "Kid2"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 46 34"
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 46 34",
+      "When": {
+        "TestHeartEvent": "02"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 47 72",
+      "When": {
+        "TestHeartEvent": "04"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Forest 86 17",
+      "When": {
+        "TestHeartEvent": "06"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Beach 24 19",
+      "When": {
+        "TestHeartEvent": "08"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "Town 73 74",
+      "When": {
+        "TestHeartEvent": "10"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "FarmHouse 5 5",
+      "When": {
+        "TestHeartEvent": "14"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "FarmHouse 23 24",
+      "When": {
+        "TestHeartEvent": "14",
+        "FarmhouseUpgrade": "2, 3"
+      }
+    },
+    {
+      "Name": "TestWarp",
+      "Value": "FarmHouse 33 17",
+      "When": {
+        "TestHeartEvent": "Kid, Kid2"
+      }
+    }
+  ],
+  "Changes": [
+    {
+      "Action": "Include",
+      "FromFile": "assets/disposition/Disposition.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/dialogue/Dialogue.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/schedules/schedule.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/schedules/scheduleDialogue.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/gifts/GiftTastes.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/events/events.json",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/dialogue/MarriageDialogue.json",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/Festivals/festivals.json",
+      "When": {
+        "Enabled": "true",
+        "EnableFestivals": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Characters/{{ModId}}_{{NpcId}}",
+      "FromFile": "{{SpriteFile}}",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Characters/{{ModId}}_{{NpcId}}_Winter",
+      "FromFile": "assets/img/megumi-sprite-winter.png",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}",
+      "FromFile": "{{PortraitFile}}",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    // HD Portraits data, also side-loaded by Portraiture on 1.6: 512 px cells, same 2x6 layout; the 64 px sheet stays as the fallback.
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/PortraitsHD",
+      "FromFile": "assets/img/portraits-hd.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Mods/HDPortraits",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": {
+          "Size": 512,
+          "Portrait": "Mods/{{ModId}}/PortraitsHD"
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}, Characters/schedules/{{ModId}}_{{NpcId}}, Strings/schedules/{{ModId}}_{{NpcId}}, Characters/Dialogue/MarriageDialogue{{ModId}}_{{NpcId}}",
+      "FromFile": "assets/blank.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/custom/content.json",
+      "When": {
+        "Enabled": "true",
+        "EnableCustomContent": "true"
+      }
+    },
+    {
+      "Action": "EditImage",
+      "Target": "Characters/{{ModId}}_{{NpcId}}, Characters/{{ModId}}_{{NpcId}}_Winter",
+      "FromFile": "assets/img/map-marker-game.png",
+      "ToArea": {
+        "X": 0,
+        "Y": 416,
+        "Width": 16,
+        "Height": 15
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "Bouhm.NPCMapLocations"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Mods/Bouhm.NPCMapLocations/NPCs",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": {
+          "MarkerCropOffset": 416
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "Bouhm.NPCMapLocations"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/CutsceneProps",
+      "FromFile": "assets/img/cutscene-props.png",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Animals/{{ModId}}_DivineDog",
+      "FromFile": "assets/img/divine-dog.png",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/divine-dog.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Animals/{{ModId}}_DivineDogWhite",
+      "FromFile": "assets/img/divine-dog-white.png",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/divine-dog-white.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/Nue",
+      "FromFile": "assets/img/nue.png",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/nue.png": "true"
+      }
+    },
+    // Child sheets are shared by every child in the world, so the look follows the local player's spouse; skipped until the PNG exists.
+    {
+      "LogName": "Megumi kid look: Baby",
+      "Action": "EditImage",
+      "Target": "Characters/Baby",
+      "FromFile": "assets/img/megumi-kid-baby.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/megumi-kid-baby.png": "true"
+      }
+    },
+    {
+      "LogName": "Megumi kid look: Baby_dark",
+      "Action": "EditImage",
+      "Target": "Characters/Baby_dark",
+      "FromFile": "assets/img/megumi-kid-baby-dark.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/megumi-kid-baby-dark.png": "true"
+      }
+    },
+    {
+      "LogName": "Megumi kid look: Toddler",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler",
+      "FromFile": "assets/img/megumi-kid-toddler.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/megumi-kid-toddler.png": "true"
+      }
+    },
+    {
+      "LogName": "Megumi kid look: Toddler_dark",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_dark",
+      "FromFile": "assets/img/megumi-kid-toddler-dark.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/megumi-kid-toddler-dark.png": "true"
+      }
+    },
+    {
+      "LogName": "Megumi kid look: Toddler_girl",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_girl",
+      "FromFile": "assets/img/megumi-kid-toddler-girl.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/megumi-kid-toddler-girl.png": "true"
+      }
+    },
+    {
+      "LogName": "Megumi kid look: Toddler_girl_dark",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_girl_dark",
+      "FromFile": "assets/img/megumi-kid-toddler-girl-dark.png",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
+        "HasFile:assets/img/megumi-kid-toddler-girl-dark.png": "true"
+      }
+    },
+    // Test only: exiting the farm east warps into the selected heart event, replayable.
+    {
+      "LogName": "Test heart event: farm east exit",
+      "Action": "EditMap",
+      "Target": "Maps/Farm, Maps/Farm_Fishing, Maps/Farm_Foraging, Maps/Farm_Mining, Maps/Farm_Combat, Maps/Farm_FourCorners",
+      "AddWarps": [
+        "80 15 {{TestWarp}}",
+        "80 16 {{TestWarp}}",
+        "80 17 {{TestWarp}}",
+        "80 18 {{TestWarp}}"
+      ],
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14, Kid, Kid2"
+      }
+    },
+    {
+      "LogName": "Test heart event: beach farm east exit",
+      "Action": "EditMap",
+      "Target": "Maps/Farm_Island",
+      "AddWarps": [
+        "81 16 {{TestWarp}}",
+        "81 17 {{TestWarp}}",
+        "81 18 {{TestWarp}}"
+      ],
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14, Kid, Kid2"
+      }
+    },
+    {
+      "LogName": "Test heart event: meadowlands east exit",
+      "Action": "EditMap",
+      "Target": "Maps/Farm_Ranching",
+      "AddWarps": [
+        "100 21 {{TestWarp}}",
+        "100 22 {{TestWarp}}",
+        "100 23 {{TestWarp}}"
+      ],
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14, Kid, Kid2"
+      }
+    },
+    {
+      "LogName": "Test heart event: replay",
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "{{ModId}}_TestHeartEventReset": {
+          "Id": "{{ModId}}_TestHeartEventReset",
+          "Trigger": "LocationChanged",
+          "Condition": "LOCATION_NAME Here Farm",
+          "Actions": [
+            "MarkEventSeen Current {{ModId}}_{{NpcId}}_Heart{{TestHeartEvent}}_Test false"
+          ],
+          "MarkActionApplied": false
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "TestHeartEvent": "02, 04, 06, 08, 10, 14, Kid, Kid2"
+      }
+    }
+  ]
+}

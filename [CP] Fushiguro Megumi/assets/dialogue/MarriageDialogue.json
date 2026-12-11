@@ -1,0 +1,177 @@
+{
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Fields": {
+        "{{ModId}}_{{NpcId}}": {
+          "CanBeRomanced": true,
+          "KissSpriteIndex": 16,
+          "KissSpriteFacingRight": true
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "AcceptBouquet": "...For me? I'm not good at this. Give me a second. ...Yes. I want that too, @.$5",
+        "FlowerDance_Accept": "You actually want to dance with me? ...Fine. Don't laugh if I step on your foot.$7",
+        "FlowerDance_Reject": "Not today. I'll be at the edge of the clearing if you want to talk instead.$0",
+        "breakUp": "...I understand. I won't make this harder for you. Take care of yourself, @.$2",
+        "divorced": "I'm fine. You don't need to check on me. ...Really.$2"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "spring_1_*": "Gojo-sensei found out we're seeing each other. He sent forty messages. I read none of them. ...Fine. I read one.$7",
+        "summer_1_*": "Gojo-sensei found out we're seeing each other. He sent forty messages. I read none of them. ...Fine. I read one.$7",
+        "fall_1_*": "Gojo-sensei found out we're seeing each other. He sent forty messages. I read none of them. ...Fine. I read one.$7",
+        "winter_1_*": "Gojo-sensei found out we're seeing each other. He sent forty messages. I read none of them. ...Fine. I read one.$7"
+      },
+      "When": {
+        "Hearts:{{ModId}}_{{NpcId}}": "8, 9",
+        "Relationship:{{ModId}}_{{NpcId}}": "Dating"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/EngagementDialogue",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}0": "I told Tsumiki. I sat by her bed and said it out loud. ...It felt like she heard me.$11",
+        "{{ModId}}_{{NpcId}}1": "Sensei offered to plan the wedding. I said no. He's planning it anyway. I'm sorry in advance.$9"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Strings/StringsFromCSFiles",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Engaged": "...You're serious. ...Yes. Of course yes. Don't make me say it a third time.$5"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/MarriageDialogue{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "Indoor_Day_0": "Morning. Rice is on the stove. I put ginger in yours. You'll get used to it.$0",
+        "Indoor_Day_1": "I fed the animals already. The dogs helped. Mostly they helped themselves.$1",
+        "Indoor_Day_2": "I'm heading to the forest after breakfast. The domain held for three minutes yesterday. I want four.$3",
+        "Indoor_Day_3": "You're leaving already? ...Eat something first. I'll wait.$10",
+        "Indoor_Day_4": "Sensei called at six in the morning. To say good morning. I hung up. ...Good morning, @.$9",
+        "Indoor_Night_0": "You're back. Sit down. I'll heat something up.$0",
+        "Indoor_Night_1": "I practiced late too. We're both tired. Let's not do anything tonight.$11",
+        "Indoor_Night_2": "I had the black dog keep watch over the field today. Nothing came near. You can sleep easy.$10",
+        "Indoor_Night_3": "Your hands are cold. Here. ...Don't make a big deal out of it.$5",
+        "Indoor_Night_4": "I used to come home to an empty room. I don't miss it.$5",
+        "Rainy_Day_0": "No training today. Shadows go soft in the rain. I'll stay in and read, if that's all right.$0",
+        "Rainy_Day_1": "Take an umbrella. I'm not drying your boots again. ...I'll dry them again.$9",
+        "Rainy_Day_2": "Tsumiki liked rainy days. She'd make tea and talk the whole afternoon. I'll make the tea.$11",
+        "Rainy_Day_3": "I put the dogs out in the barn. They're keeping the animals calm. And themselves dry.$1",
+        "Rainy_Day_4": "Stay in a little longer. The crops can wait an hour.$5",
+        "Rainy_Night_0": "Listen to that rain. ...It's peaceful. Don't tell anyone I said so.$11",
+        "Rainy_Night_1": "Lightning earlier. I checked the house twice. Old habit.$8",
+        "Rainy_Night_2": "Come here. The blanket's big enough for two.$5",
+        "Rainy_Night_3": "I can't sleep. Talk to me for a while. About anything.$2",
+        "Rainy_Night_4": "You fell asleep on the couch last time it rained. I didn't wake you. You looked peaceful.$5",
+        "Outdoor_0": "The farm's quiet this morning. I like it like this.$11",
+        "Outdoor_1": "Nue's been circling the fields. Crows stay away now. You're welcome.$1",
+        "Outdoor_2": "I fixed the fence by the gate. It was leaning. It was bothering me.$0",
+        "Outdoor_3": "Want me to carry something? I'm already outside.$10",
+        "Outdoor_4": "The shadows under the trees are long this time of day. Good spot to practice without leaving home.$3",
+        "Good_0": "You've been in a good mood lately. It's contagious. Annoying, but contagious.$1",
+        "Good_1": "I'm glad I came to this valley. ...I'm glad you were here when I did.$5",
+        "Good_2": "Sensei asked if I'm happy. I said yes without thinking. He went quiet for once.$5",
+        "Good_3": "I made dinner. Ginger pork. Don't look so surprised, I can cook.$1",
+        "Good_4": "You don't have to do everything alone. I'm here. Use me.$10",
+        "Good_5": "The domain held perfectly today. Barrier closed, no gaps. ...I wanted to tell you first.$1",
+        "Good_6": "I'm not going to say it often, so listen. I love you, @.$5",
+        "Good_7": "If you're tired, rest. I'll handle the rest of the chores.$0",
+        "Good_8": "I used to think I'd save people unequally my whole life. You're the one I'd choose every time.$5",
+        "Good_9": "I don't need anything else. This is enough.$11",
+        "Neutral_0": "Welcome back. Dinner's almost done.$0",
+        "Neutral_1": "Long day? ...Me too. Sit.$0",
+        "Neutral_2": "I'm going to bed early. Training tomorrow.$0",
+        "Neutral_3": "Did you eat lunch? Be honest.$9",
+        "Neutral_4": "The house is quiet tonight. That's fine.$11",
+        "Bad_0": "...You've been distant lately. If something's wrong, say it. I can't read minds.$9",
+        "Bad_1": "I waited up. You didn't come back until late. ...Never mind.$2",
+        "Bad_2": "I'm not angry. I'm just tired of guessing.$9",
+        "Bad_3": "We should talk. Not now. When you're ready.$2",
+        "Bad_4": "I'm going to the forest. I need to clear my head.$9",
+        "Bad_5": "You forgot again. It's fine. ...It's not fine.$2",
+        "Bad_6": "I'm not good at fixing things with words. But I want to fix this.$8",
+        "Bad_7": "Don't push yourself so hard you forget to come home.$8",
+        "Bad_8": "Sometimes I think I'm easier to live with as a shadow. ...Forget I said that.$2",
+        "Bad_9": "I'm still here, @. That hasn't changed.$2",
+        "OneKid_0": "%kid1 tried to make a dog with their hands today. It looked like a potato. I told them it was perfect.$1",
+        "OneKid_1": "%kid1 isn't scared of the shadows. They chased one across the floor and laughed. ...That's good.$5",
+        "OneKid_2": "I'm on bath duty tonight. If you hear a dog barking in there, I didn't summon it. Probably.$1",
+        "OneKid_3": "I fell asleep next to %kid1's crib. Woke up with a tiny hand on my face. Best morning in a while.$5",
+        "TwoKids_0": "%kid1 and %kid2 asked for a shadow story at bedtime. I told them about a garden made of shadows. They want to see it. Not yet.$1",
+        "TwoKids_1": "%kid2 copies everything %kid1 does. I'm being careful what %kid1 copies from me.$10",
+        "TwoKids_2": "Two of them before breakfast. I need a minute. ...Okay. Who wants rice?$9",
+        "TwoKids_3": "Sensei visited and the kids climbed all over him. He loved it. I took a picture for blackmail.$1"
+      }
+    },
+    // Shared baby strings: only edited for the player married to Megumi.
+    {
+      "LogName": "Megumi kids: baby question",
+      "Action": "EditData",
+      "Target": "Strings/Events",
+      "Entries": {
+        "HaveBabyQuestion": "{0}... I've been thinking. What would you say to a child? Someone to protect. I'd do it right this time.",
+        "HaveBabyQuestion_Adoption": "{0}... What if we adopted? I know what it's like to need someone. I'd want to be that for a kid."
+      },
+      "When": {
+        "EnableRomance": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}"
+      }
+    },
+    {
+      "LogName": "Megumi kids: waiting and new child",
+      "Action": "EditData",
+      "Target": "Strings/StringsFromCSFiles",
+      "Entries": {
+        "NPC.cs.4439": "I keep checking the spare room. There's nothing to check yet. I know.$7",
+        "NPC.cs.4440": "{0}, I called the agency again. Just to confirm. ...They sounded tired of me.$7",
+        "NPC.cs.4441": "{0}, the papers are filed. Now we wait. I'm bad at waiting for things I care about.$2",
+        "NPC.cs.4446": "Sit down. I'll do the chores today. And tomorrow. Don't argue.$10",
+        "NPC.cs.4447": "{0}, we're having a baby. ...I need to sit down for a second.$4",
+        "NPC.cs.4448": "{0}, how are you feeling? The real answer, not the polite one.$10",
+        "NPC.cs.4449": "I'm staying in today. Someone has to keep an eye on the little one.$0",
+        "NPC.cs.4452": "Can you watch the kids for an hour? I need to sit somewhere quiet. Just an hour.$9"
+      },
+      "When": {
+        "EnableRomance": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}"
+      }
+    },
+    {
+      "LogName": "Megumi kids: after the birth",
+      "Action": "EditData",
+      "Target": "Data/ExtraDialogue",
+      "Entries": {
+        "NewChild_FirstChild": "{0}. ...Ten fingers. I counted twice. You did so well, @.$5",
+        "NewChild_Adoption": "Welcome home, {0}. You're safe here. I'll make sure of it.$5",
+        "NewChild_SecondChild1": "Two now. ...I'm going to need more patience. And more rice.$1",
+        "NewChild_SecondChild2": "A full house. I never thought I'd have a family like this.$5"
+      },
+      "When": {
+        "EnableRomance": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Weddings",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "sweet/27 63/farmer 27 63 2 {{ModId}}_{{NpcId}} 28 63 2 Lewis 27 64 0 [SetupContextualWeddingAttendees]/changeLocation Town/specificTemporarySprite wedding/viewport 27 64 true/pause 800/faceDirection farmer 1/faceDirection {{ModId}}_{{NpcId}} 3/playSound dwop/speak {{ModId}}_{{NpcId}} \"I'm not good with speeches. So just this. ...I'll protect this life with everything I have, @.$5\"/pause 750/faceDirection farmer 2/faceDirection {{ModId}}_{{NpcId}} 2/[ContextualWeddingCelebrations]pause 1500/globalFade/waitForOtherPlayers weddingEnd[FarmerUniqueId]/end wedding"
+      },
+      "TargetField": [
+        "EventScript"
+      ]
+    }
+  ]
+}

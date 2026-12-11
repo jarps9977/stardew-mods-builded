@@ -1,0 +1,11 @@
+{
+  "Name": "Fushiguro Megumi",
+  "Author": "Gego",
+  "Version": "0.1.0",
+  "Description": "Adds Megumi Fushiguro from Jujutsu Kaisen to Pelican Town.",
+  "UniqueID": "Gego.FushiguroMegumi",
+  "MinimumApiVersion": "4.0.0",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher"
+  }
+}
