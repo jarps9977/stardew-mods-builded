@@ -87,6 +87,41 @@
         "TestHeartEvent": "06"
       }
     },
+    {
+      "Name": "DomainRise",
+      "Value": "pause 1"
+    },
+    {
+      "Name": "DomainRise",
+      "Value": "temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 0 0 384 216 125 10 1 67 7 false false 1 0 6 0 0 0",
+      "When": {
+        "HasFile:assets/img/domain/domain-scene.png": "true"
+      }
+    },
+    {
+      "Name": "DomainSway",
+      "Value": "pause 1"
+    },
+    {
+      "Name": "DomainSway",
+      "Value": "temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 0 216 384 216 100 10 9999 67 7 false false 1 0 6 0 0 0",
+      "When": {
+        "HasFile:assets/img/domain/domain-scene.png": "true"
+      }
+    },
+    {
+      "Name": "DomainSecondCast",
+      "Value": "playSound wand/screenFlash 0.8/{{DomainRise}}/pause 800/playSound shadowpeep/pause 450/removeTemporarySprites/{{DomainSway}}/pause 450/playSound dog_bark/pause 900"
+    },
+    // Altar, floor, and lightning follow the cue's transients at 2.34s, 2.74s, and 5.12s.
+    {
+      "Name": "DomainSecondCast",
+      "Value": "playSound {{ModId}}_DomainCast/pause 2340/screenFlash 0.35/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 384 0 384 216 130 3 1 67 7 false false 1 0 6 0 0 0/pause 390/removeTemporarySprites/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 1536 0 384 216 145 3 1 67 7 false false 1 0 6 0 0 0/pause 435/removeTemporarySprites/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 2304 0 384 216 2000 1 1 67 7 false false 1 0 6 0 0 0/pause 1955/removeTemporarySprites/screenFlash 0.45/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 2688 0 384 216 150 3 1 67 7 false false 1 0 6 0 0 0/pause 450/removeTemporarySprites/{{DomainSway}}/pause 3170",
+      "When": {
+        "HasFile:assets/img/domain/domain-scene.png": "true",
+        "HasFile:assets/img/domain/domain-sound.ogg": "true"
+      }
+    },
     // 8-heart ride: vanilla dog3 and the critter owl stand in for Divine Dog and Nue until the pack's own PNGs exist.
     {
       "Name": "DivineDogSprite",
@@ -389,6 +424,34 @@
       "When": {
         "Enabled": "true",
         "EnableHeartEvents": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/DomainScene",
+      "FromFile": "assets/img/domain/domain-scene.png",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/domain/domain-scene.png": "true"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/AudioChanges",
+      "Entries": {
+        "{{ModId}}_DomainCast": {
+          "Id": "{{ModId}}_DomainCast",
+          "FilePaths": [ "{{AbsoluteFilePath: assets/img/domain/domain-sound.ogg}}" ],
+          "Category": "Sound",
+          "Looped": false,
+          "StreamedVorbis": false
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/domain/domain-sound.ogg": "true"
       }
     },
     {
