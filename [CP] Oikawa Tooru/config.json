@@ -7,7 +7,9 @@
   "NpcDisplayName": "Oikawa",
   "SpriteFile": "assets/img/oikawa-sprite-main.png",
   "PortraitFile": "assets/img/portraits.png",
-  "TestHeartEvent": "off",
+  "TestHeartEvent": "06",
+  "TestSpecialOrder": "off",
+  "TestWinter": "false",
   "EnableKidLook": "true",
   "EnableCustomContent": "false"
 }

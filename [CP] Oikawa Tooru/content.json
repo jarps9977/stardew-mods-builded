@@ -360,6 +360,32 @@
         "HasFile:assets/img/portraits-beach.png": "false"
       }
     },
+    // Event-only actor for the 6-heart beach scene. Portraiture picks HD files by NPC name, so a separate name is the only way to show the shirtless HD sheet in this scene alone.
+    {
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_BeachEvent": {
+          "DisplayName": "{{NpcDisplayName}}",
+          "Gender": "Male",
+          "Age": "Adult",
+          "SpawnIfMissing": false,
+          "CanSocialize": "FALSE",
+          "CanReceiveGifts": false,
+          "CanBeRomanced": false,
+          "IntroductionsQuest": false,
+          "PerfectionScore": false,
+          "EndSlideShow": "Hidden",
+          "CanVisitIsland": "FALSE",
+          "FlowerDanceCanDance": false,
+          "WinterStarParticipant": "FALSE",
+          "SocialTab": "AlwaysHidden"
+        }
+      },
+      "When": {
+        "Enabled": "true"
+      }
+    },
     {
       "Action": "Load",
       "Target": "Portraits/{{ModId}}_{{NpcId}}",

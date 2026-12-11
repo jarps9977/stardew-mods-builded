@@ -8,6 +8,8 @@
   "SpriteFile": "assets/img/megumi-sprite-main.png",
   "PortraitFile": "assets/img/portraits.png",
   "TestHeartEvent": "off",
+  "TestSpecialOrder": "off",
+  "TestWinter": "false",
   "EnableKidLook": "true",
   "EnableCustomContent": "false"
 }
