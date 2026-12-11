@@ -1,6 +1,6 @@
 {
   "Enabled": true,
   "CabinCollision": true,
-  "TestMode": true,
+  "TestMode": false,
   "MenuKey": "F9"
 }
