@@ -11,8 +11,14 @@
   "active": "Oikawa HD",
   "presets": {
     "Presets": [
-      { "Character": "Gego.FushiguroMegumi_Megumi", "Portraits": "Megumi HD" },
-      { "Character": "Gego.OikawaTooru_Oikawa", "Portraits": "Oikawa HD" }
+      {
+        "Character": "Gego.FushiguroMegumi_Megumi",
+        "Portraits": "Megumi HD"
+      },
+      {
+        "Character": "Gego.OikawaTooru_Oikawa",
+        "Portraits": "Oikawa HD"
+      }
     ]
   }
 }
