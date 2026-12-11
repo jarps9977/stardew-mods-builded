@@ -33,6 +33,10 @@
       "AllowValues": "off, 02, 04, 06, 08, 10, 14, Kid",
       "Default": "off"
     },
+    "TestWinter": {
+      "AllowValues": "true, false",
+      "Default": "false"
+    },
     "EnableKidLook": {
       "AllowValues": "true, false",
       "Default": "true"
@@ -289,10 +293,10 @@
         "Enabled": "true"
       }
     },
-    // Beach outfit for the 6-heart event; falls back to existing sheets until the new PNGs exist.
+    // Shirtless outfit for the 6-heart event only. Not named _Beach so the game never auto-applies it on beach or island visits.
     {
       "Action": "Load",
-      "Target": "Characters/{{ModId}}_{{NpcId}}_Beach",
+      "Target": "Characters/{{ModId}}_{{NpcId}}_BeachEvent",
       "FromFile": "assets/img/oikawa-sprite-beach.png",
       "When": {
         "Enabled": "true",
@@ -301,7 +305,7 @@
     },
     {
       "Action": "Load",
-      "Target": "Characters/{{ModId}}_{{NpcId}}_Beach",
+      "Target": "Characters/{{ModId}}_{{NpcId}}_BeachEvent",
       "FromFile": "assets/img/oikawa-sprite-volleyball.png",
       "When": {
         "Enabled": "true",
@@ -310,7 +314,7 @@
     },
     {
       "Action": "Load",
-      "Target": "Portraits/{{ModId}}_{{NpcId}}_Beach",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_BeachEvent",
       "FromFile": "assets/img/portraits-beach.png",
       "When": {
         "Enabled": "true",
@@ -319,7 +323,7 @@
     },
     {
       "Action": "Load",
-      "Target": "Portraits/{{ModId}}_{{NpcId}}_Beach",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_BeachEvent",
       "FromFile": "{{PortraitFile}}",
       "When": {
         "Enabled": "true",
@@ -334,7 +338,26 @@
         "Enabled": "true"
       }
     },
-    // HD Portraits data, also side-loaded by Portraiture on 1.6: 512 px cells, same 2x6 layout; the 64 px sheet stays as the fallback.
+    // Winter coat portraits, same 2x6 order as portraits.png; used by the Winter appearance in Disposition.json.
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Winter",
+      "FromFile": "assets/img/portraits-winter.png",
+      "When": {
+        "Enabled": "true",
+        "HasFile:assets/img/portraits-winter.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Winter",
+      "FromFile": "{{PortraitFile}}",
+      "When": {
+        "Enabled": "true",
+        "HasFile:assets/img/portraits-winter.png": "false"
+      }
+    },
+    // HD Portraits data, also side-loaded by Portraiture on 1.6: same 2x6 layout; the 64 px sheets stay as the fallback.
     {
       "Action": "Load",
       "Target": "Mods/{{ModId}}/PortraitsHD",
@@ -345,17 +368,68 @@
       }
     },
     {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/PortraitsHD_Winter",
+      "FromFile": "assets/img/portraits-winter-hd.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/portraits-winter-hd.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/PortraitsHD_BeachEvent",
+      "FromFile": "assets/img/portraits-hd-beach.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/portraits-hd-beach.png": "true"
+      }
+    },
+    // Size is the cell width: portraits-hd / portraits-winter-hd are 512 x 1536 (256 px), portraits-hd-beach is 1024 x 3072 (512 px).
+    {
       "Action": "EditData",
       "Target": "Mods/HDPortraits",
       "Entries": {
         "{{ModId}}_{{NpcId}}": {
-          "Size": 512,
+          "Size": 256,
           "Portrait": "Mods/{{ModId}}/PortraitsHD"
         }
       },
       "When": {
         "Enabled": "true",
         "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Mods/HDPortraits",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Winter": {
+          "Size": 256,
+          "Portrait": "Mods/{{ModId}}/PortraitsHD_Winter"
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/portraits-winter-hd.png": "true"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Mods/HDPortraits",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_BeachEvent": {
+          "Size": 512,
+          "Portrait": "Mods/{{ModId}}/PortraitsHD_BeachEvent"
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/portraits-hd-beach.png": "true"
       }
     },
     {

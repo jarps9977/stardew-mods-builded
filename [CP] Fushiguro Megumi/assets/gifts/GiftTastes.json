@@ -5,7 +5,7 @@
       "Action": "EditData",
       "Target": "Data/NPCGiftTastes",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "...Ginger. You remembered. I didn't think anyone was paying that much attention. Thanks, @.$5/829 903 212 614/This is good. I'll use it. ...Thanks.$0/423 227 228 395 575 769/It's sweet, isn't it. I don't really eat sweets. ...I'll give it to someone who does.$9/220 221 223 232 233 245 611 724/...No. Take it back. Even the dogs are growling at it. Are you doing this on purpose?$9/260 215 168 172/Thanks. I'll find a use for it.$0/194 390/"
+        "{{ModId}}_{{NpcId}}": "...Ginger. You remembered. I didn't think anyone was paying that much attention. Thanks, @.$5/829 903 212 614/This is good. I'll use it. ...Thanks.$0/423 227 228 395 575 769/It's sweet, isn't it. I don't really eat sweets. ...I'll give it to someone who does.$1/220 221 223 232 233 245 611 724/...No. Take it back. Even the dogs are growling at it. Are you doing this on purpose?$11/260 215 168 172/Thanks. I'll find a use for it.$0/194 390/"
       }
     }
   ]

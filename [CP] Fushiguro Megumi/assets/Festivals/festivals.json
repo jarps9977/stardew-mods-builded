@@ -58,7 +58,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/summer11",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "I put ginger in the soup. A lot of ginger. If the governor makes a face, you didn't see me.$1"
+        "{{ModId}}_{{NpcId}}": "I put ginger in the soup. A lot of ginger. If the governor makes a face, you didn't see me.$9"
       },
       "TextOperations": [
         {
@@ -85,7 +85,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/summer28",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "They glow without any cursed energy at all. ...It's nice, seeing something like that just be what it is.$11"
+        "{{ModId}}_{{NpcId}}": "They glow without any cursed energy at all. ...It's nice, seeing something like that just be what it is.$4"
       },
       "TextOperations": [
         {
@@ -112,7 +112,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/fall16",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "That's your display, @? It's good. ...I mean it. I don't say things I don't mean.$0"
+        "{{ModId}}_{{NpcId}}": "That's your display, @? It's good. ...I mean it. I don't say things I don't mean.$4"
       },
       "TextOperations": [
         {
@@ -139,7 +139,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/fall27",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Fake ghosts and paper skeletons. After what I've seen, this is almost relaxing.$1"
+        "{{ModId}}_{{NpcId}}": "Fake ghosts and paper skeletons. After what I've seen, this is almost relaxing.$4"
       },
       "TextOperations": [
         {
@@ -166,7 +166,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/winter8",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Ice fishing is just waiting in the cold. I'm good at waiting. The cold, less so.$0"
+        "{{ModId}}_{{NpcId}}": "Ice fishing is just waiting in the cold. I'm good at waiting. The cold, less so.$9"
       },
       "TextOperations": [
         {
@@ -193,7 +193,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/winter25",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Sensei sent a gift. It's a mug with his face on it. ...I'm keeping it. Don't ask why.$7"
+        "{{ModId}}_{{NpcId}}": "Sensei sent a gift. It's a mug with his face on it. ...I'm keeping it. Don't ask why.$5"
       },
       "TextOperations": [
         {

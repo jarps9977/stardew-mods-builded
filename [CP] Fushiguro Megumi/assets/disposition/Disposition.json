@@ -33,7 +33,7 @@
               "Season": "Winter",
               "Indoors": true,
               "Outdoors": true,
-              "Portrait": "Portraits/{{ModId}}_{{NpcId}}",
+              "Portrait": "Portraits/{{ModId}}_{{NpcId}}_Winter",
               "Sprite": "Characters/{{ModId}}_{{NpcId}}_Winter",
               "IsIslandAttire": false,
               "Precedence": -100,
@@ -44,6 +44,28 @@
           "CanVisitIsland": "TRUE",
           "WinterStarParticipant": true
         }
+      }
+    },
+    // Test only: winter outfit and portraits in any season. Appearance is picked at day start, so reload the save after changing it.
+    {
+      "LogName": "Test winter appearance",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "TargetField": [ "{{ModId}}_{{NpcId}}", "Appearance" ],
+      "Entries": {
+        "WinterTest": {
+          "Id": "WinterTest",
+          "Indoors": true,
+          "Outdoors": true,
+          "Portrait": "Portraits/{{ModId}}_{{NpcId}}_Winter",
+          "Sprite": "Characters/{{ModId}}_{{NpcId}}_Winter",
+          "IsIslandAttire": false,
+          "Precedence": -200,
+          "Weight": 1
+        }
+      },
+      "When": {
+        "TestWinter": "true"
       }
     }
   ]

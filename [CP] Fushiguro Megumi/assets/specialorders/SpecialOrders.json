@@ -1,0 +1,181 @@
+{
+  "Changes": [
+    // Lewis board orders. Deliver objectives finish by giving the items to Megumi, so no map drop box is needed.
+    {
+      "Action": "EditData",
+      "Target": "Data/SpecialOrders",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Order1": {
+          "Name": "[{{ModId}}_Order1_Name]",
+          "Requester": "{{ModId}}_{{NpcId}}",
+          "Duration": "Week",
+          "Repeatable": false,
+          "RequiredTags": "",
+          "Condition": "PLAYER_FRIENDSHIP_POINTS Any {{ModId}}_{{NpcId}} 500",
+          "OrderType": "",
+          "SpecialRule": "",
+          "Text": "[{{ModId}}_Order1_Text]",
+          "ItemToRemoveOnEnd": null,
+          "MailToRemoveOnEnd": null,
+          "RandomizedElements": null,
+          "Objectives": [
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order1_Objective_0_Text]",
+              "RequiredCount": "10",
+              "Data": {
+                "AcceptedContextTags": "item_rice",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order1_Objective_0_Message]"
+              }
+            },
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order1_Objective_1_Text]",
+              "RequiredCount": "5",
+              "Data": {
+                "AcceptedContextTags": "fish_river",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order1_Objective_1_Message]"
+              }
+            }
+          ],
+          "Rewards": [
+            {
+              "Type": "Money",
+              "Data": {
+                "Amount": "1500"
+              }
+            },
+            {
+              "Type": "Friendship",
+              "Data": {}
+            }
+          ],
+          "CustomFields": null
+        },
+        "{{ModId}}_{{NpcId}}_Order2": {
+          "Name": "[{{ModId}}_Order2_Name]",
+          "Requester": "{{ModId}}_{{NpcId}}",
+          "Duration": "TwoWeeks",
+          "Repeatable": false,
+          "RequiredTags": "",
+          "Condition": "PLAYER_FRIENDSHIP_POINTS Any {{ModId}}_{{NpcId}} 1000",
+          "OrderType": "",
+          "SpecialRule": "",
+          "Text": "[{{ModId}}_Order2_Text]",
+          "ItemToRemoveOnEnd": null,
+          "MailToRemoveOnEnd": null,
+          "RandomizedElements": null,
+          "Objectives": [
+            {
+              // Matches Shadow Brute, Shadow Shaman, Shadow Sniper (SlayObjective uses Name.Contains).
+              "Type": "Slay",
+              "Text": "[{{ModId}}_Order2_Objective_0_Text]",
+              "RequiredCount": "30",
+              "Data": {
+                "TargetName": "Shadow"
+              }
+            },
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order2_Objective_1_Text]",
+              "RequiredCount": "5",
+              "Data": {
+                "AcceptedContextTags": "item_void_essence",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order2_Objective_1_Message]"
+              }
+            }
+          ],
+          "Rewards": [
+            {
+              "Type": "Money",
+              "Data": {
+                "Amount": "3000"
+              }
+            },
+            {
+              "Type": "Friendship",
+              "Data": {}
+            }
+          ],
+          "CustomFields": null
+        },
+        "{{ModId}}_{{NpcId}}_Order3": {
+          "Name": "[{{ModId}}_Order3_Name]",
+          "Requester": "{{ModId}}_{{NpcId}}",
+          "Duration": "TwoWeeks",
+          "Repeatable": false,
+          "RequiredTags": "",
+          "Condition": "PLAYER_HAS_SEEN_EVENT Any {{ModId}}_{{NpcId}}_Heart06",
+          "OrderType": "",
+          "SpecialRule": "",
+          "Text": "[{{ModId}}_Order3_Text]",
+          "ItemToRemoveOnEnd": null,
+          "MailToRemoveOnEnd": null,
+          "RandomizedElements": null,
+          "Objectives": [
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order3_Objective_0_Text]",
+              "RequiredCount": "5",
+              "Data": {
+                "AcceptedContextTags": "item_obsidian",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order3_Objective_0_Message]"
+              }
+            },
+            {
+              "Type": "Deliver",
+              "Text": "[{{ModId}}_Order3_Objective_1_Text]",
+              "RequiredCount": "1",
+              "Data": {
+                "AcceptedContextTags": "item_salmon_dinner",
+                "TargetName": "{{ModId}}_{{NpcId}}",
+                "Message": "[{{ModId}}_Order3_Objective_1_Message]"
+              }
+            }
+          ],
+          "Rewards": [
+            {
+              "Type": "Money",
+              "Data": {
+                "Amount": "4000"
+              }
+            },
+            {
+              "Type": "Friendship",
+              "Data": {}
+            }
+          ],
+          "CustomFields": null
+        }
+      }
+    },
+    // Portrait tags follow the 2x6 sheet: 0 aloof, 1 dry glance, 3 serious, 4 calm, 5 blush, 8 shadowed.
+    {
+      "Action": "EditData",
+      "Target": "Strings/SpecialOrderStrings",
+      "Entries": {
+        "{{ModId}}_Order1_Name": "Rations for the Tower",
+        "{{ModId}}_Order1_Text": "Rasmodius doesn't keep food in the tower. Only things that bubble. I need rice and some river fish for the week. Bring them to me directly. I'm usually in the forest or upstairs in the tower.      -Fushiguro",
+        "{{ModId}}_Order1_Objective_0_Text": "Give 10 Rice to Megumi",
+        "{{ModId}}_Order1_Objective_0_Message": "That's enough rice for a week. Maybe two, if the dogs stop stealing it. ...Thanks, @.$4",
+        "{{ModId}}_Order1_Objective_1_Text": "Give 5 river fish to Megumi",
+        "{{ModId}}_Order1_Objective_1_Message": "Fresh. I'll grill them with ginger. ...You can stay for dinner. If you want.$5",
+        "{{ModId}}_Order2_Name": "Shadows in the Mines",
+        "{{ModId}}_Order2_Text": "Something down past the frozen floors of the mine is feeding on the dark. Shadow-shaped things. They're not curses, but they move like them. Thin them out. Bring me what's left of them so I can check.      -Fushiguro",
+        "{{ModId}}_Order2_Objective_0_Text": "Slay 30 Shadow monsters",
+        "{{ModId}}_Order2_Objective_1_Text": "Give 5 Void Essence to Megumi",
+        "{{ModId}}_Order2_Objective_1_Message": "This is what they leave behind? ...It's not cursed energy. Close, though. Too close to leave alone. Good work.$3",
+        "{{ModId}}_Order3_Name": "Anchor Stones",
+        "{{ModId}}_Order3_Text": "My domain closes now, but it needs something solid to hold onto. Black volcanic stone works best. And... I'd like one proper meal after I finish. Salmon. I'll owe you.      -Fushiguro",
+        "{{ModId}}_Order3_Objective_0_Text": "Give 5 Obsidian to Megumi",
+        "{{ModId}}_Order3_Objective_0_Message": "These will do. Heavy, cold, and they don't sink into the shadows. Perfect anchors.$8",
+        "{{ModId}}_Order3_Objective_1_Text": "Give 1 Salmon Dinner to Megumi",
+        "{{ModId}}_Order3_Objective_1_Message": "You made this? ...Sit down. We're eating it together. I'm not taking no for an answer.$5"
+      }
+    }
+  ]
+}

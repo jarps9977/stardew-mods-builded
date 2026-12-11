@@ -4,7 +4,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/spring13",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Are you entering? I need to know now whether we can share tips or whether I have to pretend I haven't been looking behind the barrels.$3"
+        "{{ModId}}_{{NpcId}}": "Are you entering? I need to know now whether we can share tips or whether I have to pretend I haven't been looking behind the barrels.$8"
       },
       "TextOperations": [
         {
@@ -31,7 +31,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/spring24",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Do you know who's leading? I spent ten minutes watching everyone's feet and I'm fairly sure half of us learned a different dance.$4"
+        "{{ModId}}_{{NpcId}}": "Do you know who's leading? I spent ten minutes watching everyone's feet and I'm fairly sure half of us learned a different dance.$6"
       },
       "TextOperations": [
         {
@@ -58,7 +58,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/summer11",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "What did you bring for the soup? You don't have to tell me. I was going to ask if I could guess. Can I?$7"
+        "{{ModId}}_{{NpcId}}": "What did you bring for the soup? You don't have to tell me. I was going to ask if I could guess. Can I?$4"
       },
       "TextOperations": [
         {
@@ -85,7 +85,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/summer28",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Can you see from there? Take my spot. ... There, by the end of the dock. Did you see it move?$2"
+        "{{ModId}}_{{NpcId}}": "Can you see from there? Take my spot. ... There, by the end of the dock. Did you see it move?$10"
       },
       "TextOperations": [
         {
@@ -112,7 +112,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/fall16",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Is that your display, @? Show me what you're proudest of. I want to hear what went into it before I go waste my tokens at the slingshot.$6"
+        "{{ModId}}_{{NpcId}}": "Is that your display, @? Show me what you're proudest of. I want to hear what went into it before I go waste my tokens at the slingshot.$1"
       },
       "TextOperations": [
         {
@@ -139,7 +139,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/fall27",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "You coming into the maze? If we get lost, we can each insist it was the other person's turn to choose.$1"
+        "{{ModId}}_{{NpcId}}": "You coming into the maze? If we get lost, we can each insist it was the other person's turn to choose.$8"
       },
       "TextOperations": [
         {
@@ -166,7 +166,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/winter8",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Have you done this before? My line keeps catching on the edge of the hole. Show me where you're standing. I promise to only copy the useful parts.$7"
+        "{{ModId}}_{{NpcId}}": "Have you done this before? My line keeps catching on the edge of the hole. Show me where you're standing. I promise to only copy the useful parts.$2"
       },
       "TextOperations": [
         {
@@ -193,7 +193,7 @@
       "Action": "EditData",
       "Target": "Data/Festivals/winter25",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Did you get anything good? I won't ask who it was from. I do want to see your face when you tell me.$4"
+        "{{ModId}}_{{NpcId}}": "Did you get anything good? I won't ask who it was from. I do want to see your face when you tell me.$1"
       },
       "TextOperations": [
         {

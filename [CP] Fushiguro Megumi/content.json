@@ -33,6 +33,14 @@
       "AllowValues": "off, 02, 04, 06, 08, 10, 14, Kid, Kid2",
       "Default": "off"
     },
+    "TestSpecialOrder": {
+      "AllowValues": "off, 1, 2, 3",
+      "Default": "off"
+    },
+    "TestWinter": {
+      "AllowValues": "true, false",
+      "Default": "false"
+    },
     "EnableKidLook": {
       "AllowValues": "true, false",
       "Default": "true"
@@ -341,6 +349,32 @@
     },
     {
       "Action": "Include",
+      "FromFile": "assets/specialorders/SpecialOrders.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    // Test only: adds the chosen board order on the next day start, skipping its friendship or event condition. Applies once per order per save.
+    {
+      "LogName": "Test special order",
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "{{ModId}}_TestSpecialOrder{{TestSpecialOrder}}": {
+          "Id": "{{ModId}}_TestSpecialOrder{{TestSpecialOrder}}",
+          "Trigger": "DayStarted",
+          "Actions": [
+            "AddSpecialOrder {{ModId}}_{{NpcId}}_Order{{TestSpecialOrder}}"
+          ]
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "TestSpecialOrder": "1, 2, 3"
+      }
+    },
+    {
+      "Action": "Include",
       "FromFile": "assets/events/events.json",
       "When": {
         "Enabled": "true",
@@ -387,7 +421,26 @@
         "Enabled": "true"
       }
     },
-    // HD Portraits data, also side-loaded by Portraiture on 1.6: 512 px cells, same 2x6 layout; the 64 px sheet stays as the fallback.
+    // Winter scarf portraits, same 2x6 order as portraits.png (frame 9 is breath on hands); used by the Winter appearance in Disposition.json.
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Winter",
+      "FromFile": "assets/img/portraits-winter.png",
+      "When": {
+        "Enabled": "true",
+        "HasFile:assets/img/portraits-winter.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Winter",
+      "FromFile": "{{PortraitFile}}",
+      "When": {
+        "Enabled": "true",
+        "HasFile:assets/img/portraits-winter.png": "false"
+      }
+    },
+    // HD Portraits data, also side-loaded by Portraiture on 1.6: same 2x6 layout; the 64 px sheets stay as the fallback.
     {
       "Action": "Load",
       "Target": "Mods/{{ModId}}/PortraitsHD",
@@ -398,17 +451,43 @@
       }
     },
     {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/PortraitsHD_Winter",
+      "FromFile": "assets/img/portraits-winter-hd.png",
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/portraits-winter-hd.png": "true"
+      }
+    },
+    // Size is the cell width: portraits-hd / portraits-winter-hd are 512 x 1536 (256 px cells).
+    {
       "Action": "EditData",
       "Target": "Mods/HDPortraits",
       "Entries": {
         "{{ModId}}_{{NpcId}}": {
-          "Size": 512,
+          "Size": 256,
           "Portrait": "Mods/{{ModId}}/PortraitsHD"
         }
       },
       "When": {
         "Enabled": "true",
         "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Mods/HDPortraits",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Winter": {
+          "Size": 256,
+          "Portrait": "Mods/{{ModId}}/PortraitsHD_Winter"
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/portraits-winter-hd.png": "true"
       }
     },
     {
