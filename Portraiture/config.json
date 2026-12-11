@@ -10,6 +10,9 @@
   "HPDOption": true,
   "active": "Oikawa HD",
   "presets": {
-    "Presets": []
+    "Presets": [
+      { "Character": "Gego.FushiguroMegumi_Megumi", "Portraits": "Megumi HD" },
+      { "Character": "Gego.OikawaTooru_Oikawa", "Portraits": "Oikawa HD" }
+    ]
   }
 }
