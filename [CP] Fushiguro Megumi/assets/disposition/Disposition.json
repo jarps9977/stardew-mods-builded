@@ -19,10 +19,10 @@
           "Home": [
             {
               "Id": "Default",
-              "Location": "JoshHouse",
+              "Location": "WizardHouse",
               "Tile": {
-                "X": 14,
-                "Y": 20
+                "X": 9,
+                "Y": 14
               },
               "Direction": "down"
             }
@@ -45,26 +45,6 @@
           "WinterStarParticipant": true
         }
       }
-    },
-    {
-      // Replace the bookshelf in Alex's room with a copy of Alex's bed (Maps/JoshHouse 20-21, 2-5).
-      "Action": "EditMap",
-      "Target": "Maps/JoshHouse",
-      "MapTiles": [
-        { "Position": { "X": 12, "Y": 2 }, "Layer": "Front", "SetTilesheet": "1", "SetIndex": "324" },
-        { "Position": { "X": 13, "Y": 2 }, "Layer": "Front", "SetTilesheet": "1", "SetIndex": "325" },
-        { "Position": { "X": 12, "Y": 3 }, "Layer": "Buildings", "SetTilesheet": "1", "SetIndex": "356" },
-        { "Position": { "X": 13, "Y": 3 }, "Layer": "Buildings", "SetTilesheet": "1", "SetIndex": "357" },
-        { "Position": { "X": 12, "Y": 3 }, "Layer": "Front", "SetTilesheet": "1", "SetIndex": "352" },
-        { "Position": { "X": 13, "Y": 3 }, "Layer": "Front", "SetTilesheet": "1", "SetIndex": "353" },
-        { "Position": { "X": 12, "Y": 4 }, "Layer": "Buildings", "Remove": true },
-        { "Position": { "X": 13, "Y": 4 }, "Layer": "Buildings", "Remove": true },
-        { "Position": { "X": 12, "Y": 4 }, "Layer": "Front", "SetTilesheet": "1", "SetIndex": "384" },
-        { "Position": { "X": 13, "Y": 4 }, "Layer": "Front", "SetTilesheet": "1", "SetIndex": "385" },
-        { "Position": { "X": 12, "Y": 5 }, "Layer": "Buildings", "SetTilesheet": "1", "SetIndex": "320" },
-        // Footboard on Front so the NPC can reach the bed tile from below.
-        { "Position": { "X": 13, "Y": 5 }, "Layer": "Front", "SetTilesheet": "1", "SetIndex": "321" }
-      ]
     }
   ]
 }

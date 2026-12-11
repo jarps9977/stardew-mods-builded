@@ -230,14 +230,14 @@
         "Resort_Bar": "Do they have ginger ale? ...Then water's fine.$0",
         "Resort": "Don't expect me to swim. I'm only here because you asked.$7",
         "MovieInvitation": "A movie? ...Sure. Nothing too loud.$5",
-        "JoshHouse": "Evelyn insisted I stay here until I find my own place. It's hard to say no to her.$7",
-        "JoshHouse_Mon": "Alex wants to spar. I told him I don't hold back with shikigami. He's still thinking about it.$1",
-        "JoshHouse_Tue": "Evelyn packed me lunch. There was ginger in it. I never told her I like ginger.$4",
-        "JoshHouse_Wed": "George asked if the big dog is mine. I said no. It's technically not a dog.$0",
-        "JoshHouse_Thu": "I practice hand signs in my room. Alex thinks I'm doing shadow puppets.$9",
-        "JoshHouse_Fri": "Alex asked how I train. Until I can't, then once more.$3",
-        "JoshHouse_Sat": "Dusty growls at my shadow. Smart dog.$1",
-        "JoshHouse_Sun": "Rest day. Evelyn made me promise. I'm reading. Talk if you want.$0"
+        "WizardHouse": "The school arranged for me to stay with Rasmodius. He knows what curses are. That's rare out here.$0",
+        "WizardHouse_Mon": "Rasmodius asked to study my shadow. I said no. He asked again in what I think was Junimo.$9",
+        "WizardHouse_Tue": "There's a circle of candles on the floor. I was told never to step inside it. I haven't. The dogs have.$7",
+        "WizardHouse_Wed": "He brews something green every morning. It smells like the mines. I make my own tea.$0",
+        "WizardHouse_Thu": "I practice hand signs upstairs, between the bookshelves. The pages turn on their own. I think they're watching.$3",
+        "WizardHouse_Fri": "Rasmodius called my technique \"old shadow magic.\" He's not wrong. He's still not invited to watch.$1",
+        "WizardHouse_Sat": "Something in the walls whispers at night. The white dog sleeps facing it. I sleep fine.$10",
+        "WizardHouse_Sun": "Rest day. The tower is quiet if you ignore the cauldron. I'm reading. Talk if you want.$0"
       }
     },
     {

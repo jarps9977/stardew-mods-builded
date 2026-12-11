@@ -144,23 +144,12 @@
       }
     },
     {
-      "Name": "EventKey14A",
-      "Value": "{{ModId}}_{{NpcId}}_Heart14/f {{ModId}}_{{NpcId}} 3500/t 610 1100/e {{ModId}}_{{NpcId}}_Heart10/O {{ModId}}_{{NpcId}}/G PLAYER_FARMHOUSE_UPGRADE Current 1 1"
+      "Name": "EventKey14",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14/f {{ModId}}_{{NpcId}} 3500/t 610 1100/e {{ModId}}_{{NpcId}}_Heart10/O {{ModId}}_{{NpcId}}"
     },
     {
-      "Name": "EventKey14A",
-      "Value": "{{ModId}}_{{NpcId}}_Heart14_Test/G PLAYER_FARMHOUSE_UPGRADE Current 1 1",
-      "When": {
-        "TestHeartEvent": "14"
-      }
-    },
-    {
-      "Name": "EventKey14B",
-      "Value": "{{ModId}}_{{NpcId}}_Heart14/f {{ModId}}_{{NpcId}} 3500/t 610 1100/e {{ModId}}_{{NpcId}}_Heart10/O {{ModId}}_{{NpcId}}/G PLAYER_FARMHOUSE_UPGRADE Current 2"
-    },
-    {
-      "Name": "EventKey14B",
-      "Value": "{{ModId}}_{{NpcId}}_Heart14_Test/G PLAYER_FARMHOUSE_UPGRADE Current 2",
+      "Name": "EventKey14",
+      "Value": "{{ModId}}_{{NpcId}}_Heart14_Test/t 600 2600",
       "When": {
         "TestHeartEvent": "14"
       }
@@ -189,18 +178,18 @@
     },
     {
       "Name": "TestWarp",
-      "Value": "Town 46 34"
+      "Value": "BusStop 22 15"
     },
     {
       "Name": "TestWarp",
-      "Value": "Town 46 34",
+      "Value": "BusStop 22 15",
       "When": {
         "TestHeartEvent": "02"
       }
     },
     {
       "Name": "TestWarp",
-      "Value": "Town 47 72",
+      "Value": "WizardHouse 6 17",
       "When": {
         "TestHeartEvent": "04"
       }
@@ -214,31 +203,23 @@
     },
     {
       "Name": "TestWarp",
-      "Value": "Beach 24 19",
+      "Value": "Railroad 21 45",
       "When": {
         "TestHeartEvent": "08"
       }
     },
     {
       "Name": "TestWarp",
-      "Value": "Town 73 74",
+      "Value": "Mountain 44 26",
       "When": {
         "TestHeartEvent": "10"
       }
     },
     {
       "Name": "TestWarp",
-      "Value": "FarmHouse 5 5",
+      "Value": "Farm 64 16",
       "When": {
         "TestHeartEvent": "14"
-      }
-    },
-    {
-      "Name": "TestWarp",
-      "Value": "FarmHouse 23 24",
-      "When": {
-        "TestHeartEvent": "14",
-        "FarmhouseUpgrade": "2, 3"
       }
     },
     {
