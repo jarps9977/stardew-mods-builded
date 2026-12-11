@@ -379,7 +379,7 @@
           "CanVisitIsland": "FALSE",
           "FlowerDanceCanDance": false,
           "WinterStarParticipant": "FALSE",
-          "SocialTab": "AlwaysHidden"
+          "SocialTab": "HiddenAlways"
         }
       },
       "When": {
