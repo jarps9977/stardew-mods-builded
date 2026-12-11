@@ -93,7 +93,7 @@
     },
     {
       "Name": "DomainRise",
-      "Value": "temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 0 0 384 216 125 10 1 67 7 false false 1 0 6 0 0 0",
+      "Value": "temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 0 0 384 216 125 10 1 1 67 false false 80 0 6 0 0 0",
       "When": {
         "HasFile:assets/img/domain/domain-scene.png": "true"
       }
@@ -104,22 +104,44 @@
     },
     {
       "Name": "DomainSway",
-      "Value": "temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 0 216 384 216 100 10 9999 67 7 false false 1 0 6 0 0 0",
+      "Value": "temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 0 216 384 216 100 10 9999 1 67 false false 80 0 6 0 0 0",
       "When": {
         "HasFile:assets/img/domain/domain-scene.png": "true"
       }
     },
     {
       "Name": "DomainSecondCast",
-      "Value": "playSound wand/screenFlash 0.8/{{DomainRise}}/pause 800/playSound shadowpeep/pause 450/removeTemporarySprites/{{DomainSway}}/pause 450/playSound dog_bark/pause 900"
+      "Value": "playSound wand/screenFlash 0.8/{{DomainRise}}/viewport move 12 6 16/pause 17/viewport move -12 -6 16/pause 17/viewport move -12 6 16/pause 17/viewport move 12 -6 16/pause 17/viewport move 12 -6 16/pause 17/viewport move -12 6 16/pause 17/viewport move -12 -6 16/pause 17/viewport move 12 6 16/pause 17/viewport move 12 6 16/pause 17/viewport move -12 -6 16/pause 17/viewport move -11 5 16/pause 17/viewport move 11 -5 16/pause 17/viewport move 11 -5 16/pause 17/viewport move -11 5 16/pause 17/viewport move -11 -5 16/pause 17/viewport move 11 5 16/pause 17/viewport move 11 5 16/pause 17/viewport move -11 -5 16/pause 17/viewport move -10 5 16/pause 17/viewport move 10 -5 16/pause 17/viewport move 10 -5 16/pause 17/viewport move -10 5 16/pause 17/viewport move -10 -5 16/pause 17/viewport move 10 5 16/pause 17/viewport move 10 5 16/pause 17/viewport move -10 -5 16/pause 17/viewport move -9 4 16/pause 17/viewport move 9 -4 16/pause 17/viewport move 9 -4 16/pause 17/viewport move -9 4 16/pause 17/viewport move -9 -4 16/pause 17/viewport move 9 4 16/pause 17/viewport move 9 4 16/pause 17/viewport move -9 -4 16/pause 17/viewport move -8 4 16/pause 17/viewport move 8 -4 16/pause 17/viewport move 8 -4 16/pause 17/viewport move -8 4 16/pause 17/viewport move -8 -4 16/pause 17/viewport move 8 4 16/pause 17/viewport move 8 4 16/pause 17/viewport move -8 -4 16/pause 17/viewport move -7 3 16/pause 17/viewport move 7 -3 16/pause 17/viewport move 7 -3 16/pause 17/viewport move -7 3 16/pause 17/viewport move -7 -3 16/pause 17/viewport move 7 3 16/pause 1/playSound shadowpeep/pause 16/viewport move 7 3 16/pause 17/viewport move -7 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move -6 -3 16/pause 17/viewport move 6 3 16/pause 17/viewport move 6 3 16/pause 17/viewport move -6 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move 5 -2 16/pause 17/viewport move -5 2 16/pause 17/viewport move -5 -2 16/pause 17/viewport move 5 2 16/pause 17/viewport move 5 2 16/pause 17/viewport move -5 -2 16/pause 17/viewport move -5 2 16/pause 17/viewport move 5 -2 16/pause 17/viewport move 4 -2 16/pause 17/viewport move -4 2 16/pause 17/viewport move -4 -2 16/pause 17/viewport move 4 2 16/pause 17/viewport move 4 2 16/pause 17/viewport move -4 -2 16/pause 9/removeTemporarySprites/{{DomainSway}}/pause 8/viewport move -4 2 16/pause 17/viewport move 4 -2 16/pause 17/viewport move 3 -1 16/pause 17/viewport move -3 1 16/pause 17/viewport move -3 -1 16/pause 17/viewport move 3 1 16/pause 17/viewport move 3 1 16/pause 17/viewport move -3 -1 16/pause 17/viewport move -3 1 16/pause 17/viewport move 3 -1 16/pause 17/viewport move 2 -1 16/pause 17/viewport move -2 1 16/pause 17/viewport move -2 -1 16/pause 17/viewport move 2 1 16/pause 17/viewport move 2 1 16/pause 17/viewport move -2 -1 16/pause 17/viewport move -2 1 16/pause 17/viewport move 2 -1 16/pause 17/viewport move 1 -1 16/pause 17/viewport move -1 1 16/pause 17/viewport move -1 -1 16/pause 17/viewport move 1 1 16/pause 17/viewport move 1 1 16/pause 17/viewport move -1 -1 16/pause 17/viewport move -1 1 16/pause 17/viewport move 1 -1 16/pause 17/playSound dog_bark/pause 900"
     },
-    // Altar, floor, and lightning follow the cue's transients at 2.34s, 2.74s, and 5.12s.
+    // Altar, floor, and lightning follow the cue's transients at 2.34s, 2.74s, and 5.12s; the screen shakes (34 ms viewport move pairs, 1 tick out and back, decaying from 12 px/tick, net pan zero) from 2.34s to about 5.5s.
     {
       "Name": "DomainSecondCast",
-      "Value": "playSound {{ModId}}_DomainCast/pause 2340/screenFlash 0.35/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 384 0 384 216 130 3 1 67 7 false false 1 0 6 0 0 0/pause 390/removeTemporarySprites/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 1536 0 384 216 145 3 1 67 7 false false 1 0 6 0 0 0/pause 435/removeTemporarySprites/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 2304 0 384 216 2000 1 1 67 7 false false 1 0 6 0 0 0/pause 1955/removeTemporarySprites/screenFlash 0.45/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 2688 0 384 216 150 3 1 67 7 false false 1 0 6 0 0 0/pause 450/removeTemporarySprites/{{DomainSway}}/pause 3170",
+      "Value": "playSound {{ModId}}_DomainCast/pause 2340/screenFlash 0.35/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 384 0 384 216 130 3 1 1 67 false false 80 0 6 0 0 0/viewport move 12 6 16/pause 17/viewport move -12 -6 16/pause 17/viewport move -12 6 16/pause 17/viewport move 12 -6 16/pause 17/viewport move 12 -6 16/pause 17/viewport move -12 6 16/pause 17/viewport move -12 -6 16/pause 17/viewport move 12 6 16/pause 17/viewport move 12 6 16/pause 17/viewport move -12 -6 16/pause 17/viewport move -12 6 16/pause 17/viewport move 12 -6 16/pause 17/viewport move 12 -6 16/pause 17/viewport move -12 6 16/pause 17/viewport move -12 -6 16/pause 17/viewport move 12 6 16/pause 17/viewport move 11 5 16/pause 17/viewport move -11 -5 16/pause 17/viewport move -11 5 16/pause 17/viewport move 11 -5 16/pause 17/viewport move 11 -5 16/pause 17/viewport move -11 5 16/pause 17/viewport move -11 -5 16/pause 16/removeTemporarySprites/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 1536 0 384 216 145 3 1 1 67 false false 80 0 6 0 0 0/pause 1/viewport move 11 5 16/pause 17/viewport move 11 5 16/pause 17/viewport move -11 -5 16/pause 17/viewport move -11 5 16/pause 17/viewport move 11 -5 16/pause 17/viewport move 11 -5 16/pause 17/viewport move -11 5 16/pause 17/viewport move -11 -5 16/pause 17/viewport move 11 5 16/pause 17/viewport move 10 5 16/pause 17/viewport move -10 -5 16/pause 17/viewport move -10 5 16/pause 17/viewport move 10 -5 16/pause 17/viewport move 10 -5 16/pause 17/viewport move -10 5 16/pause 17/viewport move -10 -5 16/pause 17/viewport move 10 5 16/pause 17/viewport move 10 5 16/pause 17/viewport move -10 -5 16/pause 17/viewport move -10 5 16/pause 17/viewport move 10 -5 16/pause 17/viewport move 10 -5 16/pause 17/viewport move -10 5 16/pause 17/viewport move -10 -5 16/pause 17/viewport move 10 5 16/pause 17/viewport move 9 4 16/pause 9/removeTemporarySprites/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 2304 0 384 216 2000 1 1 1 67 false false 80 0 6 0 0 0/pause 8/viewport move -9 -4 16/pause 17/viewport move -9 4 16/pause 17/viewport move 9 -4 16/pause 17/viewport move 9 -4 16/pause 17/viewport move -9 4 16/pause 17/viewport move -9 -4 16/pause 17/viewport move 9 4 16/pause 17/viewport move 9 4 16/pause 17/viewport move -9 -4 16/pause 17/viewport move -9 4 16/pause 17/viewport move 9 -4 16/pause 17/viewport move 9 -4 16/pause 17/viewport move -9 4 16/pause 17/viewport move -9 -4 16/pause 17/viewport move 9 4 16/pause 17/viewport move 8 4 16/pause 17/viewport move -8 -4 16/pause 17/viewport move -8 4 16/pause 17/viewport move 8 -4 16/pause 17/viewport move 8 -4 16/pause 17/viewport move -8 4 16/pause 17/viewport move -8 -4 16/pause 17/viewport move 8 4 16/pause 17/viewport move 8 4 16/pause 17/viewport move -8 -4 16/pause 17/viewport move -8 4 16/pause 17/viewport move 8 -4 16/pause 17/viewport move 8 -4 16/pause 17/viewport move -8 4 16/pause 17/viewport move -8 -4 16/pause 17/viewport move 8 4 16/pause 17/viewport move 7 3 16/pause 17/viewport move -7 -3 16/pause 17/viewport move -7 3 16/pause 17/viewport move 7 -3 16/pause 17/viewport move 7 -3 16/pause 17/viewport move -7 3 16/pause 17/viewport move -7 -3 16/pause 17/viewport move 7 3 16/pause 17/viewport move 7 3 16/pause 17/viewport move -7 -3 16/pause 17/viewport move -7 3 16/pause 17/viewport move 7 -3 16/pause 17/viewport move 7 -3 16/pause 17/viewport move -7 3 16/pause 17/viewport move -6 -3 16/pause 17/viewport move 6 3 16/pause 17/viewport move 6 3 16/pause 17/viewport move -6 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move -6 -3 16/pause 17/viewport move 6 3 16/pause 17/viewport move 6 3 16/pause 17/viewport move -6 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move -5 -2 16/pause 17/viewport move 5 2 16/pause 17/viewport move 5 2 16/pause 17/viewport move -5 -2 16/pause 17/viewport move -5 2 16/pause 17/viewport move 5 -2 16/pause 17/viewport move 5 -2 16/pause 17/viewport move -5 2 16/pause 17/viewport move -5 -2 16/pause 17/viewport move 5 2 16/pause 17/viewport move 5 2 16/pause 17/viewport move -5 -2 16/pause 17/viewport move -5 2 16/pause 17/viewport move 5 -2 16/pause 17/viewport move 5 -2 16/pause 17/viewport move -5 2 16/pause 17/viewport move -4 -2 16/pause 17/viewport move 4 2 16/pause 17/viewport move 4 2 16/pause 17/viewport move -4 -2 16/pause 17/viewport move -4 2 16/pause 17/viewport move 4 -2 16/pause 17/viewport move 4 -2 16/pause 17/viewport move -4 2 16/pause 17/viewport move -4 -2 16/pause 17/viewport move 4 2 16/pause 17/viewport move 4 2 16/pause 17/viewport move -4 -2 16/pause 17/viewport move -4 2 16/pause 17/viewport move 4 -2 16/pause 17/viewport move 4 -2 16/pause 17/viewport move -4 2 16/pause 17/viewport move -3 -1 16/pause 17/viewport move 3 1 16/pause 17/viewport move 3 1 16/pause 17/viewport move -3 -1 16/pause 17/viewport move -3 1 16/pause 17/viewport move 3 -1 16/pause 17/viewport move 3 -1 16/pause 17/viewport move -3 1 16/pause 17/viewport move -3 -1 16/pause 17/viewport move 3 1 16/pause 17/viewport move 3 1 16/pause 17/viewport move -3 -1 16/pause 17/viewport move -3 1 16/pause 17/viewport move 3 -1 16/pause 17/viewport move 3 -1 16/pause 17/viewport move -3 1 16/pause 17/viewport move -2 -1 16/pause 17/viewport move 2 1 16/pause 17/viewport move 2 1 16/pause 17/viewport move -2 -1 16/pause 17/viewport move -2 1 16/pause 17/viewport move 2 -1 16/pause 9/removeTemporarySprites/screenFlash 0.45/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainScene 2688 0 384 216 150 3 1 1 67 false false 80 0 6 0 0 0/pause 8/viewport move 2 -1 16/pause 17/viewport move -2 1 16/pause 17/viewport move -2 -1 16/pause 17/viewport move 2 1 16/pause 17/viewport move 2 1 16/pause 17/viewport move -2 -1 16/pause 17/viewport move -2 1 16/pause 17/viewport move 2 -1 16/pause 17/viewport move 2 -1 16/pause 17/viewport move -2 1 16/pause 17/viewport move -1 -1 16/pause 17/viewport move 1 1 16/pause 17/viewport move 1 1 16/pause 17/viewport move -1 -1 16/pause 17/viewport move -1 1 16/pause 17/viewport move 1 -1 16/pause 17/viewport move 1 -1 16/pause 17/viewport move -1 1 16/pause 17/viewport move -1 -1 16/pause 17/viewport move 1 1 16/pause 17/viewport move 1 1 16/pause 17/viewport move -1 -1 16/pause 17/viewport move -1 1 16/pause 17/viewport move 1 -1 16/pause 51/removeTemporarySprites/{{DomainSway}}/pause 3170",
       "When": {
         "HasFile:assets/img/domain/domain-scene.png": "true",
         "HasFile:assets/img/domain/domain-sound.ogg": "true"
+      }
+    },
+    // Failed first cast: stacked vanilla shadows spread as shadow mud under Megumi (18,81), then split and fade. Remnant scale matches the spread after 90 ticks.
+    {
+      "Name": "MudSpread",
+      "Value": "temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 9999 1 0 18 81 false false 79 0 1 0.2 0 0/temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 9999 1 0 18 81 false false 79 0 1 0.15 0 0/temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 9999 1 0 18 81 false false 79 0 1 0.1 0 0"
+    },
+    {
+      "Name": "MudBreak",
+      "Value": "temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 3000 1 0 18 81 false false 79 0.012 19 -0.05 0 0/temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 3000 1 0 18 81 false false 79 0.016 14 -0.05 0 0/temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 3000 1 0 18 81 false false 79 0.02 6 -0.02 0 0 motion 3 1/temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 3000 1 0 18 81 false false 79 0.02 6 -0.02 0 0 motion -3 1/temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 3000 1 0 18 81 false false 79 0.024 5 -0.02 0 0 motion 2 -1/temporaryAnimatedSprite LooseSprites\\shadow 0 0 12 7 3000 1 0 18 81 false false 79 0.024 5 -0.02 0 0 motion -2 -1"
+    },
+    // Failed first cast. With the failed sheet + cue: mud grows over 3.2s, churns (screen shake, same 34 ms pairs as the second cast) until the 5.57s cue starts fading at 4.3s, then breaks and fades (0.02/tick). Vanilla SFX: stoneCrack x2 at 3.7s/4.05s, breakingGlass + shadowDie + debuffHit at 4.3s, slimedead at 4.7s. Otherwise vanilla shadow mud + blue sheet.
+    {
+      "Name": "DomainFirstCast",
+      "Value": "playSound shadowpeep/{{MudSpread}}/shake {{ModId}}_{{NpcId}} 1500/pause 1500/screenFlash 0.6/{{DomainRise}}/pause 900/playSound thunder_small/shake {{ModId}}_{{NpcId}} 1400/pause 350/removeTemporarySprites/{{DomainSway}}/pause 850/removeTemporarySprites/playSound breakingGlass/stopGlowing/screenFlash 0.4/{{MudBreak}}"
+    },
+    {
+      "Name": "DomainFirstCast",
+      "Value": "playSound {{ModId}}_DomainFail/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainFailScene 0 0 384 216 200 10 1 1 67 false false 80 0 6 0 0 0/pause 2000/removeTemporarySprites/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainFailScene 0 216 384 216 240 5 1 1 67 false false 80 0 6 0 0 0/pause 1200/removeTemporarySprites/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainFailScene 1920 216 384 216 110 5 9999 1 67 false false 80 0 6 0 0 0/viewport move 12 6 16/pause 17/viewport move -12 -6 16/pause 17/viewport move -12 6 16/pause 17/viewport move 12 -6 16/pause 17/viewport move 12 -6 16/pause 17/viewport move -12 6 16/pause 17/viewport move -11 -5 16/pause 17/viewport move 11 5 16/pause 17/viewport move 11 5 16/pause 17/viewport move -11 -5 16/pause 17/viewport move -11 5 16/pause 17/viewport move 11 -5 16/pause 17/viewport move 10 -5 16/pause 17/viewport move -10 5 16/pause 17/viewport move -10 -5 16/pause 17/viewport move 10 5 16/pause 17/viewport move 9 4 16/pause 17/viewport move -9 -4 16/pause 17/viewport move -9 4 16/pause 17/viewport move 9 -4 16/pause 17/viewport move 9 -4 16/pause 17/viewport move -9 4 16/pause 17/viewport move -8 -4 16/pause 17/viewport move 8 4 16/pause 17/viewport move 8 4 16/pause 17/viewport move -8 -4 16/pause 17/viewport move -8 4 16/pause 17/viewport move 8 -4 16/pause 17/viewport move 7 -3 16/pause 17/viewport move -7 3 16/pause 7/playSound stoneCrack/pause 10/viewport move -7 -3 16/pause 17/viewport move 7 3 16/pause 17/viewport move 6 3 16/pause 17/viewport move -6 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move 6 -3 16/pause 17/viewport move -6 3 16/pause 17/viewport move -5 -2 16/pause 17/viewport move 5 2 16/pause 17/viewport move 5 2 16/pause 17/viewport move -5 -2 16/pause 17/viewport move -5 2 16/pause 17/viewport move 5 -2 16/pause 17/viewport move 4 -2 16/pause 17/viewport move -4 2 16/pause 17/viewport move -4 -2 16/pause 17/viewport move 4 2 16/pause 17/viewport move 3 1 16/pause 17/viewport move -3 -1 16/pause 17/playSound stoneCrack/viewport move -3 1 16/pause 17/viewport move 3 -1 16/pause 17/viewport move 3 -1 16/pause 17/viewport move -3 1 16/pause 17/viewport move -2 -1 16/pause 17/viewport move 2 1 16/pause 17/viewport move 2 1 16/pause 17/viewport move -2 -1 16/pause 17/viewport move -2 1 16/pause 17/viewport move 2 -1 16/pause 17/viewport move 1 -1 16/pause 17/viewport move -1 1 16/pause 17/viewport move -1 -1 16/pause 17/viewport move 1 1 16/pause 29/removeTemporarySprites/playSound breakingGlass/playSound shadowDie/playSound debuffHit/stopGlowing/screenFlash 0.4/temporaryAnimatedSprite Mods\\{{ModId}}\\DomainFailScene 3456 216 384 216 3000 1 1 1 67 false false 80 0.02 6 0 0 0/pause 400/playSound slimedead",
+      "When": {
+        "HasFile:assets/img/domain/domain-failed-scene.png": "true",
+        "HasFile:assets/img/domain/domain-notcomplete.ogg": "true"
       }
     },
     // 8-heart ride: vanilla dog3 and the critter owl stand in for Divine Dog and Nue until the pack's own PNGs exist.
@@ -231,7 +253,7 @@
     },
     {
       "Name": "TestWarp",
-      "Value": "Forest 86 17",
+      "Value": "Forest 16 80",
       "When": {
         "TestHeartEvent": "06"
       }
@@ -437,6 +459,16 @@
       }
     },
     {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/DomainFailScene",
+      "FromFile": "assets/img/domain/domain-failed-scene.png",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/domain/domain-failed-scene.png": "true"
+      }
+    },
+    {
       "Action": "EditData",
       "Target": "Data/AudioChanges",
       "Entries": {
@@ -452,6 +484,24 @@
         "Enabled": "true",
         "EnableHeartEvents": "true",
         "HasFile:assets/img/domain/domain-sound.ogg": "true"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/AudioChanges",
+      "Entries": {
+        "{{ModId}}_DomainFail": {
+          "Id": "{{ModId}}_DomainFail",
+          "FilePaths": [ "{{AbsoluteFilePath: assets/img/domain/domain-notcomplete.ogg}}" ],
+          "Category": "Sound",
+          "Looped": false,
+          "StreamedVorbis": false
+        }
+      },
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "HasFile:assets/img/domain/domain-notcomplete.ogg": "true"
       }
     },
     {
