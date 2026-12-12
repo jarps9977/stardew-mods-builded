@@ -1,0 +1,108 @@
+{
+  "Changes": [
+    // Spouse room: Alex's vanilla room (sports gear) until assets/maps/spouse-room.tmx exists.
+    {
+      "LogName": "Oikawa spouse room (vanilla fallback)",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Fields": {
+        "{{ModId}}_{{NpcId}}": {
+          "SpouseRoom": {
+            "MapAsset": "spouseRooms",
+            "MapSourceRect": { "X": 6, "Y": 9, "Width": 6, "Height": 9 }
+          }
+        }
+      },
+      "When": {
+        "HasFile:assets/maps/spouse-room.tmx": "false"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_SpouseRoom",
+      "FromFile": "assets/maps/spouse-room.tmx",
+      "When": {
+        "HasFile:assets/maps/spouse-room.tmx": "true"
+      }
+    },
+    {
+      "LogName": "Oikawa spouse room (custom map)",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Fields": {
+        "{{ModId}}_{{NpcId}}": {
+          "SpouseRoom": {
+            "MapAsset": "{{ModId}}_SpouseRoom",
+            "MapSourceRect": { "X": 0, "Y": 0, "Width": 6, "Height": 9 }
+          }
+        }
+      },
+      "When": {
+        "HasFile:assets/maps/spouse-room.tmx": "true"
+      }
+    },
+    // Patio needs its own map; without it the game keeps the base patio and Oikawa just stands on the patio spot on Saturdays.
+    {
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_SpousePatio",
+      "FromFile": "assets/maps/spouse-patio.tmx",
+      "When": {
+        "HasFile:assets/maps/spouse-patio.tmx": "true"
+      }
+    },
+    {
+      "LogName": "Oikawa spouse patio",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Fields": {
+        "{{ModId}}_{{NpcId}}": {
+          "SpousePatio": {
+            "MapAsset": "{{ModId}}_SpousePatio",
+            "MapSourceRect": { "X": 0, "Y": 0, "Width": 4, "Height": 4 },
+            // Frames: 18 holding the ball, 19 setting it overhead, 0 idle.
+            "SpriteAnimationFrames": [ [ 18, 1200 ], [ 19, 500 ], [ 18, 900 ], [ 19, 500 ], [ 18, 900 ], [ 19, 500 ], [ 0, 3000 ] ],
+            "SpriteAnimationPixelOffset": { "X": 0, "Y": 0 }
+          }
+        }
+      },
+      "When": {
+        "HasFile:assets/maps/spouse-patio.tmx": "true"
+      }
+    },
+    // Outings on dry Wed / Fri. marriage_<day> is skipped in rain; Saturday stays free for the patio.
+    {
+      "Action": "EditData",
+      "Target": "Characters/schedules/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "marriage_Wed": "830 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:marriage_Wed.000\"/1700 bed",
+        "marriage_Fri": "830 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:marriage_Fri.000\"/1500 Saloon 21 19 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:marriage_Fri.001\"/2100 bed",
+        "marriage_DesertFestival": "830 Desert 31 46 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:desert.marriage\"/2400 bed",
+        "marriage_TroutDerby": "830 Forest 89 39 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:derby.marriage\"/1800 bed",
+        "marriage_SquidFest": "900 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:squid.marriage\"/1800 bed"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Strings/schedules/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "marriage_Wed.000": "Sand training. It's awful for your legs, which is exactly the point. Come run a lap with me?$1",
+        "marriage_Fri.000": "I'm just walking off breakfast. And checking if anyone in town wants a pickup game. Nobody ever does.$3",
+        "marriage_Fri.001": "Gus put my bread on the top shelf again. I think he does it so I have to say hi.$4",
+        "desert.marriage": "It's so hot my sweat is sweating. Stay in my shade? I'm taller, I'm basically a parasol.$4",
+        "derby.marriage": "I'm going to catch a trout bigger than yours. ...Okay, a trout. Any trout.$8",
+        "squid.marriage": "Squid have amazing reflexes. I respect them as athletes. I still want to win.$8"
+      }
+    },
+    // The game calls these keys by NPC name: patio_ on Saturdays, spouseRoom_ in the room, funLeave_ / funReturn_ around marriage_<day>.
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/MarriageDialogue{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "patio_{{ModId}}_{{NpcId}}": "Toss count: one hundred and twelve without dropping it. Stand there and receive one for me. Just one!$1",
+        "spouseRoom_{{ModId}}_{{NpcId}}": "Don't judge the knee braces on the shelf. They're a display. They're memories. They're... also still in use.$4",
+        "funLeave_{{ModId}}_{{NpcId}}": "I'm heading out for a bit. If I'm late, I found someone who wanted to play.$1",
+        "funReturn_{{ModId}}_{{NpcId}}": "I'm home! Tell me about your day first. Mine was mostly sand.$0"
+      }
+    }
+  ]
+}

@@ -4,16 +4,20 @@
       "Action": "EditData",
       "Target": "Characters/schedules/{{ModId}}_{{NpcId}}",
       "Entries": {
-        "Mon": "700 WizardHouse 9 14 2/800 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "Tue": "700 WizardHouse 9 14 2/800 Town 74 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "Wed": "700 WizardHouse 9 14 2/800 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:beach.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "Thu": "700 WizardHouse 9 14 2/800 Forest 86 17 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:forest.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "Fri": "700 WizardHouse 9 14 2/800 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1200 Saloon 21 19 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:saloon.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "Sat": "700 WizardHouse 9 14 2/800 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:beach.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "Sun": "700 WizardHouse 9 14 2/800 Town 74 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "spring": "700 WizardHouse 9 14 2/800 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "rain": "700 WizardHouse 9 14 2/800 ArchaeologyHouse 12 9 0/1200 Saloon 21 19 2/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
-        "GreenRain": "700 WizardHouse 9 14 2/800 ArchaeologyHouse 12 9 0/1200 Saloon 21 19 2/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep"
+        "Mon": "700 WizardHouse 9 14 2/800 Town 49 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "Tue": "700 WizardHouse 9 14 2/800 Town 72 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "Wed": "700 WizardHouse 9 14 2/800 Beach 30 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:beach.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "Thu": "700 WizardHouse 9 14 2/800 Forest 88 17 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:forest.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "Fri": "700 WizardHouse 9 14 2/800 Town 49 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1200 Saloon 23 19 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:saloon.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "Sat": "700 WizardHouse 9 14 2/800 Beach 30 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:beach.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "Sun": "700 WizardHouse 9 14 2/800 Town 72 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "spring": "700 WizardHouse 9 14 2/800 Town 49 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "rain": "700 WizardHouse 9 14 2/800 ArchaeologyHouse 13 9 0/1200 Saloon 23 19 2/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "GreenRain": "700 WizardHouse 9 14 2/800 ArchaeologyHouse 13 9 0/1200 Saloon 23 19 2/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        // Passive festivals (checked before day keys). Night Market swaps the Beach map, so it only gets dialogue.
+        "DesertFestival": "700 WizardHouse 9 14 2/900 Desert 15 39 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:desert.000\"/2400 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "TroutDerby": "700 WizardHouse 9 14 2/900 Forest 88 17 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:derby.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep",
+        "SquidFest": "700 WizardHouse 9 14 2/1000 Beach 30 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:squid.000\"/1900 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 WizardHouse 5 6 2 {{ModId}}_{{NpcId}}_sleep"
       }
     },
     {

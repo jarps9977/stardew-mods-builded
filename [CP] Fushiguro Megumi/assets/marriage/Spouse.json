@@ -1,0 +1,108 @@
+{
+  "Changes": [
+    // Spouse room: Elliott's vanilla room (books, desk) until assets/maps/spouse-room.tmx exists.
+    {
+      "LogName": "Megumi spouse room (vanilla fallback)",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Fields": {
+        "{{ModId}}_{{NpcId}}": {
+          "SpouseRoom": {
+            "MapAsset": "spouseRooms",
+            "MapSourceRect": { "X": 18, "Y": 9, "Width": 6, "Height": 9 }
+          }
+        }
+      },
+      "When": {
+        "HasFile:assets/maps/spouse-room.tmx": "false"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_SpouseRoom",
+      "FromFile": "assets/maps/spouse-room.tmx",
+      "When": {
+        "HasFile:assets/maps/spouse-room.tmx": "true"
+      }
+    },
+    {
+      "LogName": "Megumi spouse room (custom map)",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Fields": {
+        "{{ModId}}_{{NpcId}}": {
+          "SpouseRoom": {
+            "MapAsset": "{{ModId}}_SpouseRoom",
+            "MapSourceRect": { "X": 0, "Y": 0, "Width": 6, "Height": 9 }
+          }
+        }
+      },
+      "When": {
+        "HasFile:assets/maps/spouse-room.tmx": "true"
+      }
+    },
+    // Patio needs its own map; without it the game keeps the base patio and Megumi just stands on the patio spot on Saturdays.
+    {
+      "Action": "Load",
+      "Target": "Maps/{{ModId}}_SpousePatio",
+      "FromFile": "assets/maps/spouse-patio.tmx",
+      "When": {
+        "HasFile:assets/maps/spouse-patio.tmx": "true"
+      }
+    },
+    {
+      "LogName": "Megumi spouse patio",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "Fields": {
+        "{{ModId}}_{{NpcId}}": {
+          "SpousePatio": {
+            "MapAsset": "{{ModId}}_SpousePatio",
+            "MapSourceRect": { "X": 0, "Y": 0, "Width": 4, "Height": 4 },
+            // Frames: 0 idle, 18 dog hand sign, 19 summon.
+            "SpriteAnimationFrames": [ [ 0, 2500 ], [ 18, 1500 ], [ 19, 2500 ], [ 18, 800 ], [ 0, 3000 ], [ 18, 1200 ], [ 19, 1800 ] ],
+            "SpriteAnimationPixelOffset": { "X": 0, "Y": 0 }
+          }
+        }
+      },
+      "When": {
+        "HasFile:assets/maps/spouse-patio.tmx": "true"
+      }
+    },
+    // Outings on dry Tue / Thu. marriage_<day> is skipped in rain; Saturday stays free for the patio.
+    {
+      "Action": "EditData",
+      "Target": "Characters/schedules/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "marriage_Tue": "830 Forest 88 17 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:marriage_Tue.000\"/1700 bed",
+        "marriage_Thu": "830 WizardHouse 9 14 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:marriage_Thu.000\"/1300 Town 72 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:marriage_Thu.001\"/1800 bed",
+        "marriage_DesertFestival": "830 Desert 15 39 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:desert.marriage\"/2400 bed",
+        "marriage_TroutDerby": "830 Forest 88 17 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:derby.marriage\"/1800 bed",
+        "marriage_SquidFest": "900 Beach 30 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:squid.marriage\"/1800 bed"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Strings/schedules/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "marriage_Tue.000": "Training day. I'll be back before dinner. ...You can watch if you're quiet.$3",
+        "marriage_Thu.000": "I'm checking in with Rasmodius. He still has half my books. And my good teacup.$1",
+        "marriage_Thu.001": "The river's high this week. I'm making sure nothing's settled in it. Then I'm coming home.$0",
+        "desert.marriage": "It's too bright here. Stay close so I have some shade. ...That's the only reason.$5",
+        "derby.marriage": "I'm not here for the fish. I'm here so you don't fall in the river again.$1",
+        "squid.marriage": "I'm watching the water. Something with that many arms deserves respect.$3"
+      }
+    },
+    // The game calls these keys by NPC name: patio_ on Saturdays, spouseRoom_ in the room, funLeave_ / funReturn_ around marriage_<day>.
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/MarriageDialogue{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "patio_{{ModId}}_{{NpcId}}": "I'm practicing out here. If a dog runs through the crops, it's mine. It won't step on anything. ...Probably.$3",
+        "spouseRoom_{{ModId}}_{{NpcId}}": "This corner's mine now. Books, a lamp, quiet. ...You can come in. You don't have to knock.$4",
+        "funLeave_{{ModId}}_{{NpcId}}": "I'm heading out for a while. Don't wait on me for lunch.$0",
+        "funReturn_{{ModId}}_{{NpcId}}": "I'm back. Nothing followed me home. ...What's for dinner?$4"
+      }
+    }
+  ]
+}

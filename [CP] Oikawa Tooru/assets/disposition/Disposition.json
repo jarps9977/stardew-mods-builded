@@ -46,6 +46,80 @@
         }
       }
     },
+    // Ginger Island outfit. Named _Island (not _Beach / _BeachEvent) so only this appearance entry applies it; skipped until the sprite exists.
+    {
+      "Action": "Load",
+      "Target": "Characters/{{ModId}}_{{NpcId}}_Island",
+      "FromFile": "assets/img/oikawa-sprite-island.png",
+      "When": {
+        "HasFile:assets/img/oikawa-sprite-island.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Island",
+      "FromFile": "assets/img/portraits-island.png",
+      "When": {
+        "HasFile:assets/img/oikawa-sprite-island.png": "true",
+        "HasFile:assets/img/portraits-island.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Island",
+      "FromFile": "{{PortraitFile}}",
+      "When": {
+        "HasFile:assets/img/oikawa-sprite-island.png": "true",
+        "HasFile:assets/img/portraits-island.png": "false"
+      }
+    },
+    {
+      "LogName": "Oikawa island appearance",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "TargetField": [ "{{ModId}}_{{NpcId}}", "Appearance" ],
+      "Entries": {
+        "Island": {
+          "Id": "Island",
+          "Indoors": true,
+          "Outdoors": true,
+          "Portrait": "Portraits/{{ModId}}_{{NpcId}}_Island",
+          "Sprite": "Characters/{{ModId}}_{{NpcId}}_Island",
+          "IsIslandAttire": true,
+          "Precedence": 0,
+          "Weight": 1
+        }
+      },
+      "When": {
+        "HasFile:assets/img/oikawa-sprite-island.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/PortraitsHD_Island",
+      "FromFile": "assets/img/portraits-island-hd.png",
+      "When": {
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/oikawa-sprite-island.png": "true",
+        "HasFile:assets/img/portraits-island-hd.png": "true"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Mods/HDPortraits",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Island": {
+          // portraits-island-hd.png is 1024 x 3072 (512 px cells).
+          "Size": 512,
+          "Portrait": "Mods/{{ModId}}/PortraitsHD_Island"
+        }
+      },
+      "When": {
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/oikawa-sprite-island.png": "true",
+        "HasFile:assets/img/portraits-island-hd.png": "true"
+      }
+    },
     // Test only: winter outfit and portraits in any season. Appearance is picked at day start, so reload the save after changing it.
     {
       "LogName": "Test winter appearance",

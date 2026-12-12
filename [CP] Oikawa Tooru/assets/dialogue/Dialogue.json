@@ -275,11 +275,52 @@
         "{{ModId}}_{{NpcId}}": {
           "Id": "{{ModId}}_{{NpcId}}",
           "NPCName": "{{ModId}}_{{NpcId}}",
+          // First matching tag wins, so genres go before the "*" fallback.
           "Reactions": [
+            {
+              "Id": "oikawa_scifi",
+              "Tag": "sci-fi",
+              "Response": "love",
+              "Whitelist": [],
+              "SpecialResponses": {
+                "BeforeMovie": {
+                  "Text": "Aliens? Aliens! Okay, sit down, this is important. I need you to scream with me at the right moments.$0"
+                },
+                "AfterMovie": {
+                  "Text": "They're out there. I'm not saying the movie proves it. I'm saying the movie agrees with me.$8"
+                }
+              }
+            },
+            {
+              "Id": "oikawa_action",
+              "Tag": "action",
+              "Response": "like",
+              "Whitelist": [],
+              "SpecialResponses": {
+                "AfterMovie": {
+                  "Text": "That final jump? Terrible approach. Great hang time, though. Ten out of ten for drama.$4"
+                }
+              }
+            },
+            {
+              "Id": "oikawa_horror",
+              "Tag": "horror",
+              "Response": "dislike",
+              "Whitelist": [],
+              "SpecialResponses": {
+                "BeforeMovie": {
+                  "Text": "I'm not scared. I'm just going to hold your sleeve. For your sake.$10"
+                },
+                "AfterMovie": {
+                  "Text": "I'm sleeping with the light on and you can't stop me.$11"
+                }
+              }
+            },
             {
               "Id": "oikawa_general",
               "Tag": "*",
               "Response": "like",
+              "Whitelist": [],
               "SpecialResponses": {
                 "BeforeMovie": {
                   "Text": "Can you see all right from there? I don't mind switching. Just tell me if you're the kind of person who reaches for popcorn without looking.$2"
@@ -291,6 +332,52 @@
             }
           ]
         }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/ConcessionTastes",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": {
+          "Name": "{{ModId}}_{{NpcId}}",
+          "LovedTags": [ "Ice Cream Sandwich", "Chocolate Popcorn" ],
+          "LikedTags": [ "Sweet", "Drink" ],
+          "DislikedTags": [ "Sour", "Joja" ]
+        }
+      }
+    },
+    // Rejections, movie tickets and gift lines the game looks up by key before its generic strings.
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "RejectBouquet_VeryLowHearts": "Flowers? For me? You're sweet, but we've talked, what, twice? Ask me again when you know my serve.$4",
+        "RejectBouquet_LowHearts": "I like you. I do. I just want to get it right, not fast. Give it a little longer?$6",
+        "RejectBouquet_NotDatable": "I can't take those. It wouldn't be fair to either of us.$7",
+        "RejectBouquet_Divorced": "Don't. Please. I'm still learning how to say hi to you normally.$7",
+        "RejectBouquet": "I can't accept that. Sorry, @.$3",
+        "RejectMermaidPendant_Under10Hearts": "That's... a big question. I want to answer it properly. Not yet.$6",
+        "RejectMermaidPendant_Under10Hearts_AskedAgain": "Still not yet. But I'm not saying no. Remember that part.$5",
+        "RejectMermaidPendant_NeedHouseUpgrade": "Where would I put my kneepads? Where would I put me? We need a bigger house first.$4",
+        "RejectMermaidPendant": "I can't take this, @.$3",
+        "RejectMovieTicket_AlreadyWatchedThisWeek": "I already went this week! My back can't take those seats twice.$4",
+        "RejectMovieTicket_DontWantToSeeThatMovie": "That one? Hard pass. Ask me when there's aliens.$3",
+        "RejectMovieTicket_Divorced": "I don't think that's a good idea.$7",
+        "RejectMovieTicket": "Not this time. Rain check?$2",
+        "AcceptGift_(O)216": "Bread! You know the way to my heart is carbs. That's not a secret. It's a strategy.$0",
+        "AcceptGift_(O)184": "Milk. Very fresh. You're basically my nutritionist now.$1",
+        "AcceptGift_(O)395": "Coffee before practice? You're a lifesaver.$1",
+        "AcceptGift_(O)614": "Green tea. Iwa-chan would say it suits me because it's bitter. He's wrong. It suits me because it's elegant.$8"
+      }
+    },
+    // Night Market (Winter 15-17): NPCs don't walk onto the swapped Beach map, so they talk about it instead.
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "winter_15": "Did you see the boats at the beach? There's a submarine! I need to know if there are aliens down there. For science.$0",
+        "winter_16": "I bought a painting at the market. I don't know why. It's a fish. It's looking at me.$4",
+        "winter_17": "Last night of the market. If you go, get me one of those warm drinks. I'll pay you back in setting lessons.$1"
       }
     }
   ]

@@ -4,7 +4,7 @@
       "Action": "EditData",
       "Target": "Data/NPCGiftTastes",
       "Entries": {
-        "{{ModId}}_{{NpcId}}": "Oh, @. How did you know? ... Don't answer yet. Give me a second to look a little less pleased about it.$1/216/Hey, good choice. If you want to share, you'll have to tell me before I take it home.$4/395 614 636/Oh. I've never really liked this stuff. Did I tell you I did? If I said it to be polite, that one's on me.$8/152/Ah, I can't do that one. Sorry, @. You're welcome to take it back if you actually like it. I promise I won't take that personally.$9/168/Thanks, @. Did you pick this up on your way here? You can sit for a minute if you've been on your feet all day.$0/390/"
+        "{{ModId}}_{{NpcId}}": "Oh, @. How did you know? ... Don't answer yet. Give me a second to look a little less pleased about it.$1/216 {{ModId}}_MilkBread/Hey, good choice. If you want to share, you'll have to tell me before I take it home.$4/395 614 636/Oh. I've never really liked this stuff. Did I tell you I did? If I said it to be polite, that one's on me.$8/152/Ah, I can't do that one. Sorry, @. You're welcome to take it back if you actually like it. I promise I won't take that personally.$9/168/Thanks, @. Did you pick this up on your way here? You can sit for a minute if you've been on your feet all day.$0/390/"
       }
     }
   ]

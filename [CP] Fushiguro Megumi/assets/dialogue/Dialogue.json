@@ -275,11 +275,52 @@
         "{{ModId}}_{{NpcId}}": {
           "Id": "{{ModId}}_{{NpcId}}",
           "NPCName": "{{ModId}}_{{NpcId}}",
+          // First matching tag wins, so genres go before the "*" fallback.
           "Reactions": [
+            {
+              "Id": "megumi_classic",
+              "Tag": "classic",
+              "Response": "love",
+              "Whitelist": [],
+              "SpecialResponses": {
+                "BeforeMovie": {
+                  "Text": "An old one. Good. Old films don't try to shout at you.$4"
+                },
+                "AfterMovie": {
+                  "Text": "...I liked that a lot. The ending stayed quiet. Most people don't trust quiet endings.$5"
+                }
+              }
+            },
+            {
+              "Id": "megumi_documentary",
+              "Tag": "documentary",
+              "Response": "like",
+              "Whitelist": [],
+              "SpecialResponses": {
+                "AfterMovie": {
+                  "Text": "I learned three things. I'll forget two. The one about the sprouts was useful.$0"
+                }
+              }
+            },
+            {
+              "Id": "megumi_horror",
+              "Tag": "horror",
+              "Response": "dislike",
+              "Whitelist": [],
+              "SpecialResponses": {
+                "BeforeMovie": {
+                  "Text": "Horror. ...This is what I do on a Tuesday. Fine.$1"
+                },
+                "AfterMovie": {
+                  "Text": "That curse would've been exorcised in the first ten minutes. The whole plot was a staffing problem.$1"
+                }
+              }
+            },
             {
               "Id": "megumi_general",
               "Tag": "*",
               "Response": "like",
+              "Whitelist": [],
               "SpecialResponses": {
                 "BeforeMovie": {
                   "Text": "Sit wherever you want. I'll take the aisle.$0"
@@ -291,6 +332,52 @@
             }
           ]
         }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/ConcessionTastes",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": {
+          "Name": "{{ModId}}_{{NpcId}}",
+          "LovedTags": [ "Jasmine Tea" ],
+          "LikedTags": [ "Salty", "Healthy" ],
+          "DislikedTags": [ "Sweet", "Candy" ]
+        }
+      }
+    },
+    // Rejections, movie tickets and gift lines the game looks up by key before its generic strings.
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "RejectBouquet_VeryLowHearts": "...We barely know each other. Keep the flowers. Give them to someone who'll know what to say.$2",
+        "RejectBouquet_LowHearts": "I'm not saying no forever. I'm saying not yet. ...Don't look at me like that.$6",
+        "RejectBouquet_NotDatable": "I can't take that. It wouldn't be fair to you.$6",
+        "RejectBouquet_Divorced": "Don't. ...It's too soon. Maybe it's always going to be too soon.$6",
+        "RejectBouquet": "I can't accept that. Sorry.$2",
+        "RejectMermaidPendant_Under10Hearts": "I'm not ready for that. I want to be. Give me a little more time.$6",
+        "RejectMermaidPendant_Under10Hearts_AskedAgain": "You asked already. My answer hasn't changed yet. ...Yet.$5",
+        "RejectMermaidPendant_NeedHouseUpgrade": "Where would we even live? Your house barely fits you. Fix that first.$1",
+        "RejectMermaidPendant": "I can't take this.$2",
+        "RejectMovieTicket_AlreadyWatchedThisWeek": "I already went this week. Once is enough sitting still in the dark.$0",
+        "RejectMovieTicket_DontWantToSeeThatMovie": "Not that one. Pick something quieter and ask me again.$1",
+        "RejectMovieTicket_Divorced": "No.$2",
+        "RejectMovieTicket": "I'll pass this time.$0",
+        "AcceptGift_(O)829": "Fresh ginger. ...You actually listen when I talk. That's rare.$5",
+        "AcceptGift_(O)903": "Ginger ale. Cold, too. ...I owe you one.$4",
+        "AcceptGift_(O)768": "Solar essence? ...It's warm. Like holding a small sun. I don't know what to do with it, but thanks.$7",
+        "AcceptGift_(O)769": "Void essence. It feels like home in a way I can't explain. I'll keep it near the dogs.$3"
+      }
+    },
+    // Night Market (Winter 15-17): NPCs don't walk onto the swapped Beach map, so they talk about it instead.
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}",
+      "Entries": {
+        "winter_15": "There's a market on boats tonight. Lanterns on black water. ...I'll walk past it on my way home.$4",
+        "winter_16": "Did you go to the submarine? I don't trust anything that goes that deep on purpose.$1",
+        "winter_17": "Last night of the market. If you see a painted mermaid, don't stare too long. Just a feeling.$3"
       }
     }
   ]

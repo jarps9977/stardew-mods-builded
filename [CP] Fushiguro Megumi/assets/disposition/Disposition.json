@@ -46,6 +46,79 @@
         }
       }
     },
+    // Ginger Island outfit. Named _Island (not _Beach) so only this appearance entry applies it; skipped until the sprite exists.
+    {
+      "Action": "Load",
+      "Target": "Characters/{{ModId}}_{{NpcId}}_Island",
+      "FromFile": "assets/img/megumi-sprite-island.png",
+      "When": {
+        "HasFile:assets/img/megumi-sprite-island.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Island",
+      "FromFile": "assets/img/portraits-island.png",
+      "When": {
+        "HasFile:assets/img/megumi-sprite-island.png": "true",
+        "HasFile:assets/img/portraits-island.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Portraits/{{ModId}}_{{NpcId}}_Island",
+      "FromFile": "{{PortraitFile}}",
+      "When": {
+        "HasFile:assets/img/megumi-sprite-island.png": "true",
+        "HasFile:assets/img/portraits-island.png": "false"
+      }
+    },
+    {
+      "LogName": "Megumi island appearance",
+      "Action": "EditData",
+      "Target": "Data/Characters",
+      "TargetField": [ "{{ModId}}_{{NpcId}}", "Appearance" ],
+      "Entries": {
+        "Island": {
+          "Id": "Island",
+          "Indoors": true,
+          "Outdoors": true,
+          "Portrait": "Portraits/{{ModId}}_{{NpcId}}_Island",
+          "Sprite": "Characters/{{ModId}}_{{NpcId}}_Island",
+          "IsIslandAttire": true,
+          "Precedence": 0,
+          "Weight": 1
+        }
+      },
+      "When": {
+        "HasFile:assets/img/megumi-sprite-island.png": "true"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/PortraitsHD_Island",
+      "FromFile": "assets/img/portraits-island-hd.png",
+      "When": {
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/megumi-sprite-island.png": "true",
+        "HasFile:assets/img/portraits-island-hd.png": "true"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Mods/HDPortraits",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Island": {
+          "Size": 256,
+          "Portrait": "Mods/{{ModId}}/PortraitsHD_Island"
+        }
+      },
+      "When": {
+        "HasMod": "tlitookilakin.HDPortraits, Platonymous.Portraiture",
+        "HasFile:assets/img/megumi-sprite-island.png": "true",
+        "HasFile:assets/img/portraits-island-hd.png": "true"
+      }
+    },
     // Test only: winter outfit and portraits in any season. Appearance is picked at day start, so reload the save after changing it.
     {
       "LogName": "Test winter appearance",

@@ -1,0 +1,92 @@
+{
+  "Changes": [
+    // Conversation topics: each villager below says its line once per player while the topic is active.
+    {
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "{{ModId}}_TopicNewInTown": {
+          "Id": "{{ModId}}_TopicNewInTown",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_HAS_MET Current {{ModId}}_{{NpcId}}",
+          "Actions": [ "AddConversationTopic {{ModId}}_{{NpcId}}_NewInTown 14" ]
+        },
+        "{{ModId}}_TopicClose": {
+          "Id": "{{ModId}}_TopicClose",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_HEARTS Current {{ModId}}_{{NpcId}} 8",
+          "Actions": [ "AddConversationTopic {{ModId}}_{{NpcId}}_Close 7" ]
+        },
+        "{{ModId}}_TopicMarried": {
+          "Id": "{{ModId}}_TopicMarried",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_NPC_RELATIONSHIP Current {{ModId}}_{{NpcId}} Married",
+          "Actions": [ "AddConversationTopic {{ModId}}_{{NpcId}}_Married 7" ]
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Alex",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "Grandma gave my spare bed to some pro volleyball guy. He's actually cool. He woke me up at five to do drills. ...Not cool.",
+        "{{ModId}}_{{NpcId}}_Close": "Tooru talks about you during morning stretches. Like, a lot. I'm just saying. I've heard the story about you and the fish four times.",
+        "{{ModId}}_{{NpcId}}_Married": "My room's back to just me. It's weirdly quiet. Tell Tooru he still owes me a rematch."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Evelyn",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "Tooru is such a polite young man. He eats everything I bake and washes his own plate. Alex could learn a thing or two."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/George",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "That volleyball fellow bounces a ball against my fence every morning. Thump, thump, thump. ...He did fix the loose board, though."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Haley",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "The new guy asked me to take a photo of his serve. Then he asked for twelve more. Honestly? Good angles. Annoyingly good angles."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Emily",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Close": "Your aura and Tooru's aura are really in sync lately. Teal and gold. I'm just telling you what I see, @!"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Lewis",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "Tooru Oikawa asked if the town would sponsor a volleyball net at the beach. I said I'd think about it. He's asked every day since.",
+        "{{ModId}}_{{NpcId}}_Married": "Congratulations, @. Tooru asked if the wedding counted as a team event. I'm still not sure what he meant."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Gus",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Married": "Tooru came by to order milk bread for two. Then he asked if I could cut it into heart shapes. I said no. I did it anyway."
+      }
+    },
+    // Fushiguro Megumi pack: his line about Oikawa, keyed on this pack's topic so it plays once. The shared Saloon scene lives in the Megumi pack.
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Gego.FushiguroMegumi_Megumi",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "The loud one from Alex's house asked me to toss him a ball. I did. He said my form was gloomy. ...How can form be gloomy.$1"
+      },
+      "When": {
+        "HasMod": "Gego.FushiguroMegumi"
+      }
+    }
+  ]
+}

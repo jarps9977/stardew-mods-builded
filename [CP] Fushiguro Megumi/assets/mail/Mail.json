@@ -1,0 +1,112 @@
+{
+  "Changes": [
+    // Ginger Pork Bowl: vanilla Bean Hotpot sprite until assets/img/food.png exists.
+    {
+      "LogName": "Megumi dish (vanilla sprite)",
+      "Action": "EditData",
+      "Target": "Data/Objects",
+      "Entries": {
+        "{{ModId}}_GingerPork": {
+          "Name": "{{ModId}}_GingerPork",
+          "DisplayName": "Ginger Pork Bowl",
+          "Description": "Thin pork glazed in ginger sauce over rice. Megumi's favorite, simple and warm.",
+          "Type": "Cooking",
+          "Category": -7,
+          "Price": 280,
+          "Texture": "Maps/springobjects",
+          "SpriteIndex": 207,
+          "Edibility": 60,
+          "ContextTags": [ "color_brown" ]
+        }
+      },
+      "When": {
+        "HasFile:assets/img/food.png": "false"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/{{ModId}}/Food",
+      "FromFile": "assets/img/food.png",
+      "When": {
+        "HasFile:assets/img/food.png": "true"
+      }
+    },
+    {
+      "LogName": "Megumi dish (pack sprite)",
+      "Action": "EditData",
+      "Target": "Data/Objects",
+      "Entries": {
+        "{{ModId}}_GingerPork": {
+          "Name": "{{ModId}}_GingerPork",
+          "DisplayName": "Ginger Pork Bowl",
+          "Description": "Thin pork glazed in ginger sauce over rice. Megumi's favorite, simple and warm.",
+          "Type": "Cooking",
+          "Category": -7,
+          "Price": 280,
+          "Texture": "Mods/{{ModId}}/Food",
+          "SpriteIndex": 0,
+          "Edibility": 60,
+          "ContextTags": [ "color_brown" ]
+        }
+      },
+      "When": {
+        "HasFile:assets/img/food.png": "true"
+      }
+    },
+    // Ginger, Rice, Garlic. "none" = learned only from the letter below.
+    {
+      "Action": "EditData",
+      "Target": "Data/CookingRecipes",
+      "Entries": {
+        "{{ModId}}_GingerPork": "829 1 423 1 248 1/1 10/{{ModId}}_GingerPork/none/"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Shops",
+      "TargetField": [ "Saloon", "Items" ],
+      "Entries": {
+        "{{ModId}}_GingerPork": {
+          "Id": "{{ModId}}_GingerPork",
+          "ItemId": "(O){{ModId}}_GingerPork",
+          "Price": 450,
+          "Condition": "PLAYER_HEARTS Current {{ModId}}_{{NpcId}} 6"
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Quests",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Flowers": "ItemDelivery/Flowers for Tsumiki/Megumi wants to send a pressed flower to his sister. He asked for a sweet pea, the kind she used to like./Bring Megumi a Sweet Pea./{{ModId}}_{{NpcId}} (O)402/-1/500/-1/true/...It's the right color. She'd like this one. I'll press it tonight and send it with my next letter.#$b#Thanks, @. I mean it.$5"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/mail",
+      "Entries": {
+        "{{ModId}}_RecipeMail": "@,^You keep skipping lunch. I noticed.^This is the only thing I cook well. Ginger, rice, garlic. Don't burn the garlic.^^   -Megumi%item cookingRecipe {{ModId}}_GingerPork %%[#]Megumi's Recipe",
+        "{{ModId}}_QuestMail": "@,^Can I ask you something? Tsumiki liked sweet peas. I want to press one and send it to her.^They don't grow near the tower. If you find one, bring it to me.^^   -Megumi%item quest {{ModId}}_{{NpcId}}_Flowers true %%[#]A Favor from Megumi"
+      }
+    },
+    // Each player gets each letter once, the morning after reaching the heart level.
+    {
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "{{ModId}}_SendRecipeMail": {
+          "Id": "{{ModId}}_SendRecipeMail",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_HEARTS Current {{ModId}}_{{NpcId}} 4",
+          "Actions": [ "AddMail Current {{ModId}}_RecipeMail Now" ]
+        },
+        "{{ModId}}_SendQuestMail": {
+          "Id": "{{ModId}}_SendQuestMail",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_HEARTS Current {{ModId}}_{{NpcId}} 5",
+          "Actions": [ "AddMail Current {{ModId}}_QuestMail Now" ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "Changes": [
+    // Conversation topics: each villager below says its line once per player while the topic is active.
+    {
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "{{ModId}}_TopicNewInTown": {
+          "Id": "{{ModId}}_TopicNewInTown",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_HAS_MET Current {{ModId}}_{{NpcId}}",
+          "Actions": [ "AddConversationTopic {{ModId}}_{{NpcId}}_NewInTown 14" ]
+        },
+        "{{ModId}}_TopicClose": {
+          "Id": "{{ModId}}_TopicClose",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_HEARTS Current {{ModId}}_{{NpcId}} 8",
+          "Actions": [ "AddConversationTopic {{ModId}}_{{NpcId}}_Close 7" ]
+        },
+        "{{ModId}}_TopicMarried": {
+          "Id": "{{ModId}}_TopicMarried",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_NPC_RELATIONSHIP Current {{ModId}}_{{NpcId}} Married",
+          "Actions": [ "AddConversationTopic {{ModId}}_{{NpcId}}_Married 7" ]
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Wizard",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "The boy upstairs carries an old shadow technique. Older than this tower. He thinks I can't hear him practicing at night.",
+        "{{ModId}}_{{NpcId}}_Close": "Young Fushiguro has stopped sealing his door. Whatever you said to him, it worked better than my wards.",
+        "{{ModId}}_{{NpcId}}_Married": "My guest found a home on your farm. The tower is quieter. ...I find I miss the dogs."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Lewis",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "Have you met the young man staying with Rasmodius? Polite enough. Just keep him away from Marnie's dog, they had a... staring contest.",
+        "{{ModId}}_{{NpcId}}_Married": "Congratulations, @. Megumi signed the town register without a word. Then he asked if the forest counted as town property. I said yes. He looked relieved."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Linus",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "A boy with two dogs walks the forest at dawn. The dogs don't leave tracks. I don't ask. He doesn't ask about my tent. We get along."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Sebastian",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "The new guy doesn't talk much. Respect. We stood by the lake for ten minutes and neither of us said anything. Best conversation I've had all week."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Abigail",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Close": "So you and Megumi, huh? He showed me a shadow trick once. Then he made me promise not to tell anyone. ...I'm telling you because you obviously already know."
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Gus",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Married": "Megumi came in and ordered two ginger ales. Then he said one was for you and asked me to put it on ice until you got home. That's love, @."
+      }
+    },
+    // Oikawa Tooru pack: his line about Megumi, keyed on this pack's topic so it plays once.
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Gego.OikawaTooru_Oikawa",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "Have you met the gloomy kid at the wizard's tower? He looked at my serve like it was a cursed object. I'm taking that as a compliment.$8"
+      },
+      "When": {
+        "HasMod": "Gego.OikawaTooru"
+      }
+    },
+    // Saloon evening with both packs installed: one scene, needs 4 hearts with each.
+    {
+      "Action": "EditData",
+      "Target": "Data/Events/Saloon",
+      "Entries": {
+        "{{ModId}}_WithOikawa/f {{ModId}}_{{NpcId}} 1000/f Gego.OikawaTooru_Oikawa 1000/t 1900 2300": "none/14 20/farmer 14 24 0 {{ModId}}_{{NpcId}} 12 21 1 Gego.OikawaTooru_Oikawa 16 21 3/skippable/move farmer 0 -3 0/pause 400/speak Gego.OikawaTooru_Oikawa \"@! Perfect timing. I'm trying to convince this guy that volleyball is basically a domain expansion.$1\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"It isn't.$1\"/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"You read the court, you control the space, nobody gets out alive. Domain.$8\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"...That's not how it works. And you can't call a block a barrier technique.$3\"/emote Gego.OikawaTooru_Oikawa 16/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"I can and I will. @, tell him. Whose side are you on?$4\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"Don't answer that. He gets louder when he wins.$2\"/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"Hey! ...Okay, true. Sit with us. Gus is bringing fries and Megumi pretends he doesn't eat them.$0\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"...I eat them.$5\"/pause 500/globalFade/viewport -1000 -1000/message \"You spent the evening between them, listening to an argument nobody won.\"/friendship {{ModId}}_{{NpcId}} 30/friendship Gego.OikawaTooru_Oikawa 30/end"
+      },
+      "When": {
+        "HasMod": "Gego.OikawaTooru",
+        "EnableHeartEvents": "true"
+      }
+    }
+  ]
+}

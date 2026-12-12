@@ -13,7 +13,7 @@
             "Entries",
             "Set-Up_additionalCharacters"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 28 55 2",
+          "Value": "{{ModId}}_{{NpcId}} 27 55 2",
           "Delimiter": "/"
         },
         {
@@ -22,7 +22,7 @@
             "Entries",
             "Set-Up_additionalCharacters_y2"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 28 55 2",
+          "Value": "{{ModId}}_{{NpcId}} 27 55 2",
           "Delimiter": "/"
         }
       ]
@@ -40,7 +40,7 @@
             "Entries",
             "Set-Up_additionalCharacters"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 20 22 2",
+          "Value": "{{ModId}}_{{NpcId}} 21 22 2",
           "Delimiter": "/"
         },
         {
@@ -49,7 +49,7 @@
             "Entries",
             "Set-Up_additionalCharacters_y2"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 20 22 2",
+          "Value": "{{ModId}}_{{NpcId}} 21 22 2",
           "Delimiter": "/"
         }
       ]
@@ -67,7 +67,7 @@
             "Entries",
             "Set-Up_additionalCharacters"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 16 8 2",
+          "Value": "{{ModId}}_{{NpcId}} 15 8 2",
           "Delimiter": "/"
         },
         {
@@ -76,7 +76,7 @@
             "Entries",
             "Set-Up_additionalCharacters_y2"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 16 8 2",
+          "Value": "{{ModId}}_{{NpcId}} 15 8 2",
           "Delimiter": "/"
         }
       ]
@@ -94,7 +94,7 @@
             "Entries",
             "Set-Up_additionalCharacters"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 9 7 2",
+          "Value": "{{ModId}}_{{NpcId}} 10 7 2",
           "Delimiter": "/"
         },
         {
@@ -103,7 +103,7 @@
             "Entries",
             "Set-Up_additionalCharacters_y2"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 9 7 2",
+          "Value": "{{ModId}}_{{NpcId}} 10 7 2",
           "Delimiter": "/"
         }
       ]
@@ -121,7 +121,7 @@
             "Entries",
             "Set-Up_additionalCharacters"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 25 35 2",
+          "Value": "{{ModId}}_{{NpcId}} 26 35 2",
           "Delimiter": "/"
         },
         {
@@ -130,7 +130,7 @@
             "Entries",
             "Set-Up_additionalCharacters_y2"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 25 35 2",
+          "Value": "{{ModId}}_{{NpcId}} 26 35 2",
           "Delimiter": "/"
         }
       ]
@@ -148,7 +148,7 @@
             "Entries",
             "Set-Up_additionalCharacters"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 35 21 2",
+          "Value": "{{ModId}}_{{NpcId}} 34 21 2",
           "Delimiter": "/"
         },
         {
@@ -157,7 +157,7 @@
             "Entries",
             "Set-Up_additionalCharacters_y2"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 35 21 2",
+          "Value": "{{ModId}}_{{NpcId}} 34 21 2",
           "Delimiter": "/"
         }
       ]
@@ -175,7 +175,7 @@
             "Entries",
             "Set-Up_additionalCharacters"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 69 15 2",
+          "Value": "{{ModId}}_{{NpcId}} 70 15 2",
           "Delimiter": "/"
         },
         {
@@ -184,7 +184,7 @@
             "Entries",
             "Set-Up_additionalCharacters_y2"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 69 15 2",
+          "Value": "{{ModId}}_{{NpcId}} 70 15 2",
           "Delimiter": "/"
         }
       ]
@@ -202,7 +202,7 @@
             "Entries",
             "Set-Up_additionalCharacters"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 30 57 2",
+          "Value": "{{ModId}}_{{NpcId}} 31 57 2",
           "Delimiter": "/"
         },
         {
@@ -211,7 +211,7 @@
             "Entries",
             "Set-Up_additionalCharacters_y2"
           ],
-          "Value": "{{ModId}}_{{NpcId}} 30 57 2",
+          "Value": "{{ModId}}_{{NpcId}} 31 57 2",
           "Delimiter": "/"
         }
       ]

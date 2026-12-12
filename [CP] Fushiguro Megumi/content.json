@@ -354,6 +354,20 @@
         "Enabled": "true"
       }
     },
+    {
+      "Action": "Include",
+      "FromFile": "assets/mail/Mail.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/npcs/Npcs.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
     // Test only: adds the chosen board order on the next day start, skipping its friendship or event condition. Applies once per order per save.
     {
       "LogName": "Test special order",
@@ -384,6 +398,14 @@
     {
       "Action": "Include",
       "FromFile": "assets/dialogue/MarriageDialogue.json",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/marriage/Spouse.json",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true"

@@ -13,7 +13,11 @@
         "Sun": "700 JoshHouse 14 20 2/800 Town 74 75 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:river.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
         "spring": "700 JoshHouse 14 20 2/800 Town 47 34 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:town.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
         "rain": "700 JoshHouse 14 20 2/800 ArchaeologyHouse 12 9 0/1200 Saloon 21 19 2/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
-        "GreenRain": "700 JoshHouse 14 20 2/800 ArchaeologyHouse 12 9 0/1200 Saloon 21 19 2/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep"
+        "GreenRain": "700 JoshHouse 14 20 2/800 ArchaeologyHouse 12 9 0/1200 Saloon 21 19 2/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        // Passive festivals (checked before day keys). Night Market swaps the Beach map, so it only gets dialogue.
+        "DesertFestival": "700 JoshHouse 14 20 2/900 Desert 31 46 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:desert.000\"/2400 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "TroutDerby": "700 JoshHouse 14 20 2/900 Forest 89 39 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:derby.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep",
+        "SquidFest": "700 JoshHouse 14 20 2/1000 Beach 28 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:squid.000\"/1900 JoshHouse 14 20 2 \"Strings\\schedules\\{{ModId}}_{{NpcId}}:home.000\"/2200 JoshHouse 13 4 2 {{ModId}}_{{NpcId}}_sleep"
       }
     },
     {

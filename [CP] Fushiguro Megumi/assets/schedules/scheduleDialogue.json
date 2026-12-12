@@ -9,7 +9,10 @@
         "beach.000": "Sand doesn't hold a shadow well. Everything shifts. I'm practicing anyway. If I can open the domain here, I can open it anywhere.$3",
         "forest.000": "Stay behind me for a second. ...Okay. The ground's normal again. That was just the last of my practice fading.$3",
         "saloon.000": "Gus finally stopped asking if I want dessert. It only took a month.$1",
-        "home.000": "Evening, @. The walk to the tower is long, but the forest is quiet at night. ...Rasmodius left me soup. I think it's soup.$1"
+        "home.000": "Evening, @. The walk to the tower is long, but the forest is quiet at night. ...Rasmodius left me soup. I think it's soup.$1",
+        "desert.000": "Too much sun. Not a single decent shadow for a mile. I came because Sandy asked the whole valley. ...The eggs are interesting.$2",
+        "derby.000": "I'm not competing. The dogs wanted to watch the river. I'm supervising them.$0",
+        "squid.000": "Big catch this morning. I'm keeping the dogs away from the bucket. They think it's theirs.$1"
       }
     }
   ]
