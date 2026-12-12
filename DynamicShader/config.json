@@ -10,7 +10,7 @@
   "CloudShadowSpeed": 0.8,
   "CloudShadowOpacity": 0.2,
   "EnablePlantWind": true,
-  "EnableSpriteLighting": true,
+  "EnableSpriteLighting": false,
   "PlantWindIntensity": 1.75,
   "EnableGodRay": true,
   "GodRayIntensity": 0.35,
