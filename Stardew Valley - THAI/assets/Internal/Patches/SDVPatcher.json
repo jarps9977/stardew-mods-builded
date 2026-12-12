@@ -1,0 +1,81 @@
+{
+    "Changes": [
+        // the text is shown in Junimo language
+        {
+            "Action": "EditData",
+            "Target": "Strings/Locations",
+            "Priority": "Early",
+            "Entries": {
+                "CommunityCenter_AreaName_BoilerRoom": "Boiler Room",
+                "CommunityCenter_AreaName_BulletinBoard": "Bulletin Board",
+                "CommunityCenter_AreaName_CraftsRoom": "Crafts Room",
+                "CommunityCenter_AreaName_FishTank": "Fish Tank",
+                "CommunityCenter_AreaName_Pantry": "Pantry",
+                "CommunityCenter_AreaName_Vault": "Vault",
+                "CommunityCenter_AreaName_AbandonedJojaMart": "Abandoned JojaMart"
+            },
+            "When": {
+                "Language": "th",
+                "HasFlag |contains=canReadJunimoText": false
+            }
+        },
+        {
+            "Action": "EditData",
+            "Target": "Strings/StringsFromCSFiles",
+            "Priority": "Early",
+            "Entries": {
+                "JunimoNoteMenu.cs.10786": "We    the  Junimo are    happy to    aid  you.  In     return we     ask for gifts   of      the valley.    If you   are one     with    forest   magic    then you    will   see    the true    nature   of  this scroll."
+            },
+            "When": {
+                "Language": "th",
+                "HasFlag |contains=canReadJunimoText": false
+            }
+        },
+
+        // SDV Android
+        {
+            "Action": "EditData",
+            "Target": "Strings/UI",
+            "Priority": "Early",
+            "Entries": {
+                "Character_Farm": "ชื่อฟาร์ม",
+                "Character_FavoriteThing": "ของที่โปรดปราน",
+                "Character_Animal": "สัตว์ที่โปรดปราน",
+                "LevelUp_ProfessionName_Rancher": "คนเลี้ยงสัตว์",
+                "LevelUp_ProfessionName_Tiller": "ชาวไร่",
+                "LevelUp_ProfessionName_Coopmaster": "คนดูแลเล้า",
+                "LevelUp_ProfessionName_Shepherd": "คนเลี้ยงแกะ",
+                "LevelUp_ProfessionName_Artisan": "ช่างฝีมือ",
+                "LevelUp_ProfessionName_Agriculturist": "เกษตรกร",
+                "LevelUp_ProfessionName_Fisher": "ชาวประมง",
+                "LevelUp_ProfessionName_Trapper": "นักวางกับดัก",
+                "LevelUp_ProfessionName_Angler": "นักตกปลา",
+                "LevelUp_ProfessionName_Pirate": "โจรสลัด",
+                "LevelUp_ProfessionName_Mariner": "กะลาสี",
+                "LevelUp_ProfessionName_Luremaster": "นักล่อมือฉมัง",
+                "LevelUp_ProfessionName_Forester": "ชาวป่า",
+                "LevelUp_ProfessionName_Gatherer": "นักเก็บของป่า",
+                "LevelUp_ProfessionName_Lumberjack": "นักตัดไม้",
+                "LevelUp_ProfessionName_Tapper": "คนกรีดยาง",
+                "LevelUp_ProfessionName_Botanist": "นักพฤกษศาสตร์",
+                "LevelUp_ProfessionName_Tracker": "นักแกะรอย",
+                "LevelUp_ProfessionName_Miner": "นักขุดแร่",
+                "LevelUp_ProfessionName_Geologist": "นักธรณีวิทยา",
+                "LevelUp_ProfessionName_Blacksmith": "ช่างตีเหล็ก",
+                "LevelUp_ProfessionName_Prospector": "นักสำรวจแร่",
+                "LevelUp_ProfessionName_Excavator": "นักสกัดแร่",
+                "LevelUp_ProfessionName_Gemologist": "นักอัญมณีศาสตร์",
+                "LevelUp_ProfessionName_Fighter": "นักสู้",
+                "LevelUp_ProfessionName_Scout": "นักสอดแนม",
+                "LevelUp_ProfessionName_Brute": "นักเลง",
+                "LevelUp_ProfessionName_Defender": "ผู้พิทักษ์",
+                "LevelUp_ProfessionName_Acrobat": "นักกายกรรม",
+                "LevelUp_ProfessionName_Desperado": "อาชญากร"
+            },
+            "When": {
+                "Language": "th",
+                "SupportedSystems |contains=Android": true
+            }
+        }
+    ]
+}

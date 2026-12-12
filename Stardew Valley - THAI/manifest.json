@@ -1,0 +1,20 @@
+﻿{
+    "Name": "Stardew Valley - THAI",
+    "Author": "Translator Army x 'ELL",
+    "Version": "2.5.3",
+    "MinimumApiVersion": "4.1.0",
+    "MinimumGameVersion": "1.6.9",
+    "Description": "Immerse yourself in the world of farming, relationships, and community, all while enjoying seamless communication in Thai.",
+    "UniqueID": "ELL.StardewValleyTHAI",
+    "ContentPackFor": {
+        "UniqueID": "Pathoschild.ContentPatcher",
+        "MinimumVersion": "2.4.0"
+    },
+    "Dependencies": [
+        {
+            "UniqueID": "ELL.ThaiFontAdjuster",
+            "IsRequired": false
+        }
+    ],
+    "UpdateKeys": [ "Nexus:7052" ]
+}
