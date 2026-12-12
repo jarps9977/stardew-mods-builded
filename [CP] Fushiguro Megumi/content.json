@@ -419,6 +419,50 @@
         "EnableFestivals": "true"
       }
     },
+    // Thai text (Stardew Valley - THAI sets language th): overlays the English entries above with the same keys.
+    {
+      "Action": "Include",
+      "FromFile": "assets/th/dialogue/Dialogue.json, assets/th/schedules/scheduleDialogue.json, assets/th/specialorders/SpecialOrders.json, assets/th/mail/Mail.json, assets/th/npcs/Npcs.json",
+      "When": {
+        "Enabled": "true",
+        "Language": "th"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/th/events/events.json",
+      "When": {
+        "Enabled": "true",
+        "EnableHeartEvents": "true",
+        "Language": "th"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/th/dialogue/MarriageDialogue.json, assets/th/marriage/Spouse.json",
+      "When": {
+        "Enabled": "true",
+        "EnableRomance": "true",
+        "Language": "th"
+      }
+    },
+    {
+      "Action": "Include",
+      "FromFile": "assets/th/Festivals/festivals.json",
+      "When": {
+        "Enabled": "true",
+        "EnableFestivals": "true",
+        "Language": "th"
+      }
+    },
+    // Sibling banter with the other pack; must stay after the Thai includes.
+    {
+      "Action": "Include",
+      "FromFile": "assets/npcs/Siblings.json",
+      "When": {
+        "Enabled": "true"
+      }
+    },
     {
       "Action": "Load",
       "Target": "Characters/{{ModId}}_{{NpcId}}",

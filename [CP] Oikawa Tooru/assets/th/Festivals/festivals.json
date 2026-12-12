@@ -1,0 +1,61 @@
+{
+  // Thai overlay for assets/Festivals/festivals.json. Entries only; the English file adds the festival setup positions.
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/spring13",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "จะลงแข่งด้วยไหม? ผมต้องรู้ตอนนี้เลย ว่าเราแชร์เคล็ดลับกันได้ หรือผมต้องแกล้งทำเป็นว่าไม่ได้แอบดูหลังถังไม้มาแล้ว$8"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/spring24",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "รู้ไหมว่าใครเป็นคนนำ? ผมนั่งดูเท้าทุกคนไปสิบนาที แล้วค่อนข้างแน่ใจว่าครึ่งหนึ่งหัดเต้นกันมาคนละท่า$6"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/summer11",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "เธอเอาอะไรมาใส่ซุปน่ะ? ไม่ต้องบอกก็ได้ ผมว่าจะขอเดาอยู่แล้ว เดาได้ไหม?$4"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/summer28",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "ตรงนั้นมองเห็นไหม? เอาที่ผมไปสิ ...นั่นไง ตรงปลายท่าเรือ เห็นมันขยับไหม?$10"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/fall16",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "นั่นบูธของเธอเหรอ @? อวดชิ้นที่ภูมิใจที่สุดให้ผมดูหน่อย ผมอยากฟังว่าเธอทุ่มเทอะไรไปบ้าง ก่อนผมจะไปผลาญเหรียญที่เกมหนังสติ๊ก$1"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/fall27",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "จะเข้าเขาวงกตไหม? ถ้าหลงทาง เราก็ต่างคนต่างยืนยันได้ว่าเป็นตาอีกคนเลือกทาง$8"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/winter8",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "เคยทำมาก่อนไหม? สายเบ็ดผมติดขอบหลุมตลอดเลย ให้ผมดูหน่อยว่าเธอยืนตรงไหน สัญญาว่าจะลอกแค่ส่วนที่มีประโยชน์$2"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/winter25",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "ได้ของดี ๆ ไหม? ผมไม่ถามหรอกว่าใครให้ แต่อยากเห็นหน้าเธอตอนเล่านะ$1"
+      }
+    }
+  ]
+}
