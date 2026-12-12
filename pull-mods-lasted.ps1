@@ -90,8 +90,8 @@ $ListFileName = '.pull-mods-list'
 $ScriptName = 'pull-mods-lasted.ps1'
 $SteamAppId = '413150'
 $RootFiles = @('README.md', 'pull-mods-lasted.ps1', 'pull-mods-lasted.bat', '.gitignore', '.gitattributes')
-# Installed by SMAPI itself; never move these.
-$ProtectedMods = @('ConsoleCommands', 'SaveBackup')
+# Installed by SMAPI itself, or user-installed after leaving the repo (old .pull-mods-list may still name it); never delete these.
+$ProtectedMods = @('ConsoleCommands', 'SaveBackup', 'Stardew Valley Expanded')
 # Runtime data folders inside a mod; not treated as stale files.
 $KeepSubdirs = @('cache', 'data', 'saves', 'logs')
 
