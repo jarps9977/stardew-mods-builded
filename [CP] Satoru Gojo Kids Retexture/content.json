@@ -4,52 +4,34 @@
   "Changes": [
       {
           "Action": "Load",
-          "Target": "Characters/Baby",
-          "FromFile": "assets/Baby.png",
-      "When": {
-       "Spouse:HostPlayer": "Satoru"
-      }
+          "Target": "Characters/Kids/Satoru/Baby",
+          "FromFile": "assets/Baby.png"
       },
 	  {
 	      "Action": "Load",
-		  "Target": "Characters/Baby_dark",
-		  "FromFile": "assets/Baby_dark.png",
-      "When": {
-       "Spouse:HostPlayer": "Satoru"
-     }
+		  "Target": "Characters/Kids/Satoru/Baby_dark",
+		  "FromFile": "assets/Baby_dark.png"
 	 },
 	 {
 	      "Action": "Load",
-		  "Target": "Characters/Toddler",
-		  "FromFile": "assets/Toddler.png",
-      "When": {
-       "Spouse:HostPlayer": "Satoru"
-     }
+		  "Target": "Characters/Kids/Satoru/Toddler",
+		  "FromFile": "assets/Toddler.png"
 	 },
 
 	 {
 	      "Action": "Load",
-		  "Target": "Characters/Toddler_dark",
-		  "FromFile": "assets/Toddler_dark.png",
-      "When": {
-       "Spouse:HostPlayer": "Satoru"
-     }
+		  "Target": "Characters/Kids/Satoru/Toddler_dark",
+		  "FromFile": "assets/Toddler_dark.png"
 	 },
 	 {
 	      "Action": "Load",
-		  "Target": "Characters/Toddler_girl",
-		  "FromFile": "assets/Toddler_girl.png",
-      "When": {
-       "Spouse:HostPlayer": "Satoru"
-     }
+		  "Target": "Characters/Kids/Satoru/Toddler_girl",
+		  "FromFile": "assets/Toddler_girl.png"
 	 },
 	 {
 	      "Action": "Load",
-		  "Target": "Characters/Toddler_girl_dark",
-		  "FromFile": "assets/Toddler_girl_dark.png",
-      "When": {
-       "Spouse:HostPlayer": "Satoru"
-     }
+		  "Target": "Characters/Kids/Satoru/Toddler_girl_dark",
+		  "FromFile": "assets/Toddler_girl_dark.png"
 	   }
     ]
 }

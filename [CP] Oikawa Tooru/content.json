@@ -646,56 +646,52 @@
         "HasFile:assets/img/beach-props.png": "false"
       }
     },
-    // Child sheets are shared by every child in the world, so the look follows the local player's spouse; skipped until the PNG exists.
+    // Per-parent sheets read by Life Partner Better, so only this NPC's children use them; skipped until the PNG exists.
     {
       "LogName": "Oikawa kid look: Toddler",
-      "Action": "EditImage",
-      "Target": "Characters/Toddler",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler",
       "FromFile": "assets/img/oikawa-kid-toddler.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/oikawa-kid-toddler.png": "true"
       }
     },
     {
       "LogName": "Oikawa kid look: Toddler_dark",
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_dark",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_dark",
       "FromFile": "assets/img/oikawa-kid-toddler-dark.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/oikawa-kid-toddler-dark.png": "true"
       }
     },
     {
       "LogName": "Oikawa kid look: Toddler_girl",
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_girl",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_girl",
       "FromFile": "assets/img/oikawa-kid-toddler-girl.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/oikawa-kid-toddler-girl.png": "true"
       }
     },
     {
       "LogName": "Oikawa kid look: Toddler_girl_dark",
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_girl_dark",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_girl_dark",
       "FromFile": "assets/img/oikawa-kid-toddler-girl-dark.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/oikawa-kid-toddler-girl-dark.png": "true"
       }
     },

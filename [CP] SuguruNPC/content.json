@@ -322,52 +322,34 @@
       }
     },
     {
-      "Action": "EditImage",
-      "Target": "Characters/Baby",
-      "FromFile": "assets/img/Baby.png",
-      "When": {
-        "Relationship:GetoSuguru": "Married"
-          }
+      "Action": "Load",
+      "Target": "Characters/Kids/GetoSuguru/Baby",
+      "FromFile": "assets/img/Baby.png"
     },
     {
-      "Action": "EditImage",
-      "Target": "Characters/Baby_dark",
-      "FromFile": "assets/img/Baby_dark.png",
-      "When": {
-        "Relationship:GetoSuguru": "Married"
-      }
+      "Action": "Load",
+      "Target": "Characters/Kids/GetoSuguru/Baby_dark",
+      "FromFile": "assets/img/Baby_dark.png"
     },
     {
-      "Action": "EditImage",
-      "Target": "Characters/Toddler",
-      "FromFile": "assets/img/Toddler.png",
-      "When": {
-        "Relationship:GetoSuguru": "Married"
-      }
+      "Action": "Load",
+      "Target": "Characters/Kids/GetoSuguru/Toddler",
+      "FromFile": "assets/img/Toddler.png"
     },
     {
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_dark",
-      "FromFile": "assets/img/Toddler_dark.png",
-      "When": {
-        "Relationship:GetoSuguru": "Married"
-      }
+      "Action": "Load",
+      "Target": "Characters/Kids/GetoSuguru/Toddler_dark",
+      "FromFile": "assets/img/Toddler_dark.png"
     },
     {
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_girl",
-      "FromFile": "assets/img/Toddler_girl.png",
-      "When": {
-        "Relationship:GetoSuguru": "Married"
-      }
+      "Action": "Load",
+      "Target": "Characters/Kids/GetoSuguru/Toddler_girl",
+      "FromFile": "assets/img/Toddler_girl.png"
     },
     {
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_girl_dark",
-      "FromFile": "assets/img/Toddler_girl_dark.png",
-      "When": {
-        "Relationship:GetoSuguru": "Married"
-      }
+      "Action": "Load",
+      "Target": "Characters/Kids/GetoSuguru/Toddler_girl_dark",
+      "FromFile": "assets/img/Toddler_girl_dark.png"
     },
     {
 			"LogName": "Include Objects Data",

@@ -744,82 +744,76 @@
         "HasFile:assets/img/nue.png": "true"
       }
     },
-    // Child sheets are shared by every child in the world, so the look follows the local player's spouse; skipped until the PNG exists.
+    // Per-parent sheets read by Life Partner Better, so only this NPC's children use them; skipped until the PNG exists.
     {
       "LogName": "Megumi kid look: Baby",
-      "Action": "EditImage",
-      "Target": "Characters/Baby",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Baby",
       "FromFile": "assets/img/megumi-kid-baby.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/megumi-kid-baby.png": "true"
       }
     },
     {
       "LogName": "Megumi kid look: Baby_dark",
-      "Action": "EditImage",
-      "Target": "Characters/Baby_dark",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Baby_dark",
       "FromFile": "assets/img/megumi-kid-baby-dark.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/megumi-kid-baby-dark.png": "true"
       }
     },
     {
       "LogName": "Megumi kid look: Toddler",
-      "Action": "EditImage",
-      "Target": "Characters/Toddler",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler",
       "FromFile": "assets/img/megumi-kid-toddler.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/megumi-kid-toddler.png": "true"
       }
     },
     {
       "LogName": "Megumi kid look: Toddler_dark",
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_dark",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_dark",
       "FromFile": "assets/img/megumi-kid-toddler-dark.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/megumi-kid-toddler-dark.png": "true"
       }
     },
     {
       "LogName": "Megumi kid look: Toddler_girl",
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_girl",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_girl",
       "FromFile": "assets/img/megumi-kid-toddler-girl.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/megumi-kid-toddler-girl.png": "true"
       }
     },
     {
       "LogName": "Megumi kid look: Toddler_girl_dark",
-      "Action": "EditImage",
-      "Target": "Characters/Toddler_girl_dark",
+      "Action": "Load",
+      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_girl_dark",
       "FromFile": "assets/img/megumi-kid-toddler-girl-dark.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
-        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/megumi-kid-toddler-girl-dark.png": "true"
       }
     },
