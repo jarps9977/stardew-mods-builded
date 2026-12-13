@@ -21,6 +21,7 @@
   "MoneyChancePercent": 60,
   "MoneyMin": 200,
   "MoneyMax": 1000,
+  "KidLookByParent": true,
   "DebugLog": false,
   "TestMode": false,
   "TestSpouse": "Abigail"
