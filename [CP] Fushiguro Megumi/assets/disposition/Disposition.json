@@ -46,10 +46,10 @@
         }
       }
     },
-    // Ginger Island outfit. Named _Island (not _Beach) so only this appearance entry applies it; skipped until the sprite exists.
+    // Ginger Island outfit. The game only sends an NPC to the resort changing room when Characters/<name>_Beach exists, so load it under both names; skipped until the sprite exists.
     {
       "Action": "Load",
-      "Target": "Characters/{{ModId}}_{{NpcId}}_Island",
+      "Target": "Characters/{{ModId}}_{{NpcId}}_Island, Characters/{{ModId}}_{{NpcId}}_Beach",
       "FromFile": "assets/img/megumi-sprite-island.png",
       "When": {
         "HasFile:assets/img/megumi-sprite-island.png": "true"
