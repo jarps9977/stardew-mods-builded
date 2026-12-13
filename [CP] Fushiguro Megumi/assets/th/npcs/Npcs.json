@@ -15,21 +15,21 @@
       "Target": "Characters/Dialogue/Lewis",
       "Entries": {
         "{{ModId}}_{{NpcId}}_NewInTown": "เจอชายหนุ่มที่พักกับราสโมเดียสหรือยัง? สุภาพดีนะ แค่อย่าให้เขาเข้าใกล้หมาของมานี พวกนั้นเคย... แข่งจ้องตากัน",
-        "{{ModId}}_{{NpcId}}_Married": "ยินดีด้วยนะ @ เมงุมิเซ็นทะเบียนเมืองโดยไม่พูดสักคำ แล้วถามว่าป่านับเป็นทรัพย์สินของเมืองไหม ฉันบอกว่าใช่ เขาดูโล่งใจ"
+        "{{ModId}}_{{NpcId}}_Married": "ยินดีด้วยนะ @ เมงุมิเซ็นทะเบียนเมืองโดยไม่พูดสักคำ แล้วถาม ว่าป่านับเป็นทรัพย์สินของเมืองไหม ฉันบอกว่าใช่ เขาดูโล่งใจ"
       }
     },
     {
       "Action": "EditData",
       "Target": "Characters/Dialogue/Linus",
       "Entries": {
-        "{{ModId}}_{{NpcId}}_NewInTown": "เด็กหนุ่มกับหมาสองตัวเดินในป่าตอนรุ่งสาง หมาไม่ทิ้งรอยเท้า ฉันไม่ถาม เขาก็ไม่ถามเรื่องเต็นท์ของฉัน เราเข้ากันได้ดี"
+        "{{ModId}}_{{NpcId}}_NewInTown": "เด็กหนุ่มกับหมาสองตัวเดินในป่า ตอนรุ่งสาง หมาไม่ทิ้งรอยเท้า ฉันไม่ถาม เขาก็ไม่ถามเรื่องเต็นท์ของฉัน เราเข้ากันได้ดี"
       }
     },
     {
       "Action": "EditData",
       "Target": "Characters/Dialogue/Sebastian",
       "Entries": {
-        "{{ModId}}_{{NpcId}}_NewInTown": "คนใหม่ไม่ค่อยพูด นับถือ เรายืนริมทะเลสาบด้วยกันสิบนาทีโดยไม่มีใครพูดอะไรเลย บทสนทนาที่ดีที่สุดของอาทิตย์นี้"
+        "{{ModId}}_{{NpcId}}_NewInTown": "คนใหม่ไม่ค่อยพูด นับถือ เรายืนริมทะเลสาบด้วยกันสิบนาที โดยไม่มีใครพูดอะไรเลย บทสนทนาที่ดีที่สุดของอาทิตย์นี้"
       }
     },
     {
@@ -50,7 +50,7 @@
       "Action": "EditData",
       "Target": "Characters/Dialogue/Gego.OikawaTooru_Oikawa",
       "Entries": {
-        "{{ModId}}_{{NpcId}}_NewInTown": "เจอเด็กหน้าหม่นที่หอคอยพ่อมดหรือยัง? เขามองลูกเสิร์ฟผมเหมือนมันเป็นวัตถุต้องสาป ผมถือว่าเป็นคำชมนะ$8"
+        "{{ModId}}_{{NpcId}}_NewInTown": "เจอเด็กหน้าหม่นที่หอคอยพ่อมดหรือยัง? เขามองลูกเสิร์ฟผม เหมือนมันเป็นวัตถุต้องสาป ผมถือว่าเป็นคำชมนะ$8"
       },
       "When": {
         "HasMod": "Gego.OikawaTooru"
@@ -60,7 +60,7 @@
       "Action": "EditData",
       "Target": "Data/Events/Saloon",
       "Entries": {
-        "{{ModId}}_WithOikawa/f {{ModId}}_{{NpcId}} 1000/f Gego.OikawaTooru_Oikawa 1000/t 1900 2300": "none/14 20/farmer 14 24 0 {{ModId}}_{{NpcId}} 12 21 1 Gego.OikawaTooru_Oikawa 16 21 3/skippable/move farmer 0 -3 0/pause 400/speak Gego.OikawaTooru_Oikawa \"@! จังหวะพอดีเลย ผมกำลังพยายามโน้มน้าวหมอนี่ว่าวอลเลย์บอลก็คือการกางอาณาเขตดี ๆ นี่เอง$1\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"ไม่ใช่$1\"/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"อ่านเกม คุมพื้นที่ ไม่มีใครรอดออกไปได้ อาณาเขตชัด ๆ$8\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"...มันไม่ได้ทำงานแบบนั้น แล้วจะเรียกการบล็อกว่าวิชาม่านก็ไม่ได้ด้วย$3\"/emote Gego.OikawaTooru_Oikawa 16/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"เรียกได้ และจะเรียกด้วย @ บอกเขาสิ เธออยู่ฝั่งไหน?$4\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"อย่าตอบ ถ้าเขาชนะจะเสียงดังกว่าเดิม$2\"/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"เฮ้! ...โอเค จริง มานั่งด้วยกันสิ กัสกำลังเอาเฟรนช์ฟรายส์มา แล้วเมงุมิก็แกล้งทำเป็นไม่กิน$0\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"...ฉันกิน$5\"/pause 500/globalFade/viewport -1000 -1000/message \"เธอใช้เวลาตอนเย็นนั่งอยู่ระหว่างสองคนนั้น ฟังการเถียงที่ไม่มีใครชนะ\"/friendship {{ModId}}_{{NpcId}} 30/friendship Gego.OikawaTooru_Oikawa 30/end"
+        "{{ModId}}_WithOikawa/f {{ModId}}_{{NpcId}} 1000/f Gego.OikawaTooru_Oikawa 1000/t 1900 2300": "none/14 20/farmer 14 24 0 {{ModId}}_{{NpcId}} 12 21 1 Gego.OikawaTooru_Oikawa 16 21 3/skippable/move farmer 0 -3 0/pause 400/speak Gego.OikawaTooru_Oikawa \"@! จังหวะพอดีเลย ผมกำลังพยายามโน้มน้าวหมอนี่ ว่าวอลเลย์บอลก็คือการกางอาณาเขตดี ๆ นี่เอง$1\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"ไม่ใช่$1\"/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"อ่านเกม คุมพื้นที่ ไม่มีใครรอดออกไปได้ อาณาเขตชัด ๆ$8\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"...มันไม่ได้ทำงานแบบนั้น แล้วจะเรียกการบล็อก ว่าวิชาม่านก็ไม่ได้ด้วย$3\"/emote Gego.OikawaTooru_Oikawa 16/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"เรียกได้ และจะเรียกด้วย @ บอกเขาสิ เธออยู่ฝั่งไหน?$4\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"อย่าตอบ ถ้าเขาชนะจะเสียงดังกว่าเดิม$2\"/faceDirection farmer 1/speak Gego.OikawaTooru_Oikawa \"เฮ้! ...โอเค จริง มานั่งด้วยกันสิ กัสกำลังเอาเฟรนช์ฟรายส์มา แล้วเมงุมิก็แกล้งทำเป็นไม่กิน$0\"/faceDirection farmer 3/speak {{ModId}}_{{NpcId}} \"...ฉันกิน$5\"/pause 500/globalFade/viewport -1000 -1000/message \"เธอใช้เวลาตอนเย็น นั่งอยู่ระหว่างสองคนนั้น ฟังการเถียงที่ไม่มีใครชนะ\"/friendship {{ModId}}_{{NpcId}} 30/friendship Gego.OikawaTooru_Oikawa 30/end"
       },
       "When": {
         "HasMod": "Gego.OikawaTooru",
