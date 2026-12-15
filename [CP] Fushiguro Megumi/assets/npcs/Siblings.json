@@ -1,0 +1,586 @@
+{
+  // Sibling banter with the other pack installed: appends one extra box to existing lines, English first, then Thai.
+  // Included after the Thai overlay so the appended text survives the Thai entry replacement.
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}",
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Wed4"
+          ],
+          "Value": "#$b#Oikawa-san called me 'Megumi-chan' in front of Gus, then ordered me the kids' meal. One Gojo-sensei is already enough.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Wed4"
+          ],
+          "Value": "#$b#Oikawa-san called me 'Megumi-chan' in front of Gus, then ordered me the kids' meal. One Gojo-sensei is already enough.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Wed4"
+          ],
+          "Value": "#$b#Oikawa-san called me 'Megumi-chan' in front of Gus, then ordered me the kids' meal. One Gojo-sensei is already enough.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Wed4"
+          ],
+          "Value": "#$b#Oikawa-san called me 'Megumi-chan' in front of Gus, then ordered me the kids' meal. One Gojo-sensei is already enough.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Wed4"
+          ],
+          "Value": "#$b#Oikawa-san called me 'Megumi-chan' in front of Gus, then ordered me the kids' meal. One Gojo-sensei is already enough.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Thu4"
+          ],
+          "Value": "#$b#Oikawa-san never says it's easy. He just practices until it is. ...He's a good senior. Don't tell him. He'll make me call him 'senpai' all day.$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Thu4"
+          ],
+          "Value": "#$b#Oikawa-san never says it's easy. He just practices until it is. ...He's a good senior. Don't tell him. He'll make me call him 'senpai' all day.$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Thu4"
+          ],
+          "Value": "#$b#Oikawa-san never says it's easy. He just practices until it is. ...He's a good senior. Don't tell him. He'll make me call him 'senpai' all day.$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Thu4"
+          ],
+          "Value": "#$b#Oikawa-san never says it's easy. He just practices until it is. ...He's a good senior. Don't tell him. He'll make me call him 'senpai' all day.$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Thu4"
+          ],
+          "Value": "#$b#Oikawa-san never says it's easy. He just practices until it is. ...He's a good senior. Don't tell him. He'll make me call him 'senpai' all day.$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Sat2"
+          ],
+          "Value": "#$b#Oikawa-san already said he'd drag me. He also promised cotton candy. ...I'm not going for the cotton candy.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Sat2"
+          ],
+          "Value": "#$b#Oikawa-san already said he'd drag me. He also promised cotton candy. ...I'm not going for the cotton candy.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Sat2"
+          ],
+          "Value": "#$b#Oikawa-san already said he'd drag me. He also promised cotton candy. ...I'm not going for the cotton candy.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Sat2"
+          ],
+          "Value": "#$b#Oikawa-san already said he'd drag me. He also promised cotton candy. ...I'm not going for the cotton candy.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Sat2"
+          ],
+          "Value": "#$b#Oikawa-san already said he'd drag me. He also promised cotton candy. ...I'm not going for the cotton candy.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Sat6"
+          ],
+          "Value": "#$b#Oikawa-san's a good person too. Annoying in the way older siblings are. I'd know. I have a sister.$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Sat6"
+          ],
+          "Value": "#$b#Oikawa-san's a good person too. Annoying in the way older siblings are. I'd know. I have a sister.$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Sat6"
+          ],
+          "Value": "#$b#Oikawa-san's a good person too. Annoying in the way older siblings are. I'd know. I have a sister.$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Sat6"
+          ],
+          "Value": "#$b#Oikawa-san's a good person too. Annoying in the way older siblings are. I'd know. I have a sister.$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Sat6"
+          ],
+          "Value": "#$b#Oikawa-san's a good person too. Annoying in the way older siblings are. I'd know. I have a sister.$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Sun6"
+          ],
+          "Value": "#$b#She'd treat Oikawa-san like another little brother. He'd hate it. I'd enjoy it.$5",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Sun6"
+          ],
+          "Value": "#$b#She'd treat Oikawa-san like another little brother. He'd hate it. I'd enjoy it.$5",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Sun6"
+          ],
+          "Value": "#$b#She'd treat Oikawa-san like another little brother. He'd hate it. I'd enjoy it.$5",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Sun6"
+          ],
+          "Value": "#$b#She'd treat Oikawa-san like another little brother. He'd hate it. I'd enjoy it.$5",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Sun6"
+          ],
+          "Value": "#$b#She'd treat Oikawa-san like another little brother. He'd hate it. I'd enjoy it.$5",
+          "Delimiter": ""
+        }
+      ],
+      "When": {
+        "HasMod": "Gego.OikawaTooru",
+        "Language|contains=th": "false"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Strings/schedules/{{ModId}}_{{NpcId}}",
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "town.000"
+          ],
+          "Value": "#$b#Oikawa-san said 'keep up, kid' and walked off. So I'm here. I wasn't following him. We're going the same way.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "river.000"
+          ],
+          "Value": "#$b#Oikawa-san got lost again, so I sent a dog. He patted my head like I'd done something cute. I'm not a kid.$9",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "beach.000"
+          ],
+          "Value": "#$b#My job today is picking up Oikawa-san's balls. He calls it 'training.' The dogs do most of it. I'm supervising.$0",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "forest.000"
+          ],
+          "Value": "#$b#Oikawa-san gave me half his milk bread and said I'm a growing boy. ...I ate it. That doesn't mean he's right.$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "squid.000"
+          ],
+          "Value": "#$b#Oikawa-san bet me a juice I couldn't out-fish him. I won. He bought the juice and messed up my hair. Neither was necessary.$1",
+          "Delimiter": ""
+        }
+      ],
+      "When": {
+        "HasMod": "Gego.OikawaTooru",
+        "Language|contains=th": "false"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/{{ModId}}_{{NpcId}}",
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Wed4"
+          ],
+          "Value": "#$b#โออิคาวะซังเรียกฉันว่า 'เมงุมิจัง' ต่อหน้ากัส แล้วยังสั่งชุดเด็กให้ฉันอีก แค่โกโจเซนเซย์คนเดียวก็พอแล้ว$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Wed4"
+          ],
+          "Value": "#$b#โออิคาวะซังเรียกฉันว่า 'เมงุมิจัง' ต่อหน้ากัส แล้วยังสั่งชุดเด็กให้ฉันอีก แค่โกโจเซนเซย์คนเดียวก็พอแล้ว$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Wed4"
+          ],
+          "Value": "#$b#โออิคาวะซังเรียกฉันว่า 'เมงุมิจัง' ต่อหน้ากัส แล้วยังสั่งชุดเด็กให้ฉันอีก แค่โกโจเซนเซย์คนเดียวก็พอแล้ว$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Wed4"
+          ],
+          "Value": "#$b#โออิคาวะซังเรียกฉันว่า 'เมงุมิจัง' ต่อหน้ากัส แล้วยังสั่งชุดเด็กให้ฉันอีก แค่โกโจเซนเซย์คนเดียวก็พอแล้ว$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Wed4"
+          ],
+          "Value": "#$b#โออิคาวะซังเรียกฉันว่า 'เมงุมิจัง' ต่อหน้ากัส แล้วยังสั่งชุดเด็กให้ฉันอีก แค่โกโจเซนเซย์คนเดียวก็พอแล้ว$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Thu4"
+          ],
+          "Value": "#$b#โออิคาวะซังไม่เคยบอกว่ามันง่าย เขาแค่ซ้อมจนมันง่าย ...เขาเป็นรุ่นพี่ที่ดี แต่อย่าบอกเขา เดี๋ยวเขาบังคับให้ฉันเรียกรุ่นพี่ทั้งวัน$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Thu4"
+          ],
+          "Value": "#$b#โออิคาวะซังไม่เคยบอกว่ามันง่าย เขาแค่ซ้อมจนมันง่าย ...เขาเป็นรุ่นพี่ที่ดี แต่อย่าบอกเขา เดี๋ยวเขาบังคับให้ฉันเรียกรุ่นพี่ทั้งวัน$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Thu4"
+          ],
+          "Value": "#$b#โออิคาวะซังไม่เคยบอกว่ามันง่าย เขาแค่ซ้อมจนมันง่าย ...เขาเป็นรุ่นพี่ที่ดี แต่อย่าบอกเขา เดี๋ยวเขาบังคับให้ฉันเรียกรุ่นพี่ทั้งวัน$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Thu4"
+          ],
+          "Value": "#$b#โออิคาวะซังไม่เคยบอกว่ามันง่าย เขาแค่ซ้อมจนมันง่าย ...เขาเป็นรุ่นพี่ที่ดี แต่อย่าบอกเขา เดี๋ยวเขาบังคับให้ฉันเรียกรุ่นพี่ทั้งวัน$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Thu4"
+          ],
+          "Value": "#$b#โออิคาวะซังไม่เคยบอกว่ามันง่าย เขาแค่ซ้อมจนมันง่าย ...เขาเป็นรุ่นพี่ที่ดี แต่อย่าบอกเขา เดี๋ยวเขาบังคับให้ฉันเรียกรุ่นพี่ทั้งวัน$3",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Sat2"
+          ],
+          "Value": "#$b#โออิคาวะซังบอกไว้แล้วว่าจะลากฉันไป แล้วก็สัญญาว่าจะซื้อสายไหมให้ ...ฉันไม่ได้ไปเพราะสายไหม$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Sat2"
+          ],
+          "Value": "#$b#โออิคาวะซังบอกไว้แล้วว่าจะลากฉันไป แล้วก็สัญญาว่าจะซื้อสายไหมให้ ...ฉันไม่ได้ไปเพราะสายไหม$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Sat2"
+          ],
+          "Value": "#$b#โออิคาวะซังบอกไว้แล้วว่าจะลากฉันไป แล้วก็สัญญาว่าจะซื้อสายไหมให้ ...ฉันไม่ได้ไปเพราะสายไหม$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Sat2"
+          ],
+          "Value": "#$b#โออิคาวะซังบอกไว้แล้วว่าจะลากฉันไป แล้วก็สัญญาว่าจะซื้อสายไหมให้ ...ฉันไม่ได้ไปเพราะสายไหม$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Sat2"
+          ],
+          "Value": "#$b#โออิคาวะซังบอกไว้แล้วว่าจะลากฉันไป แล้วก็สัญญาว่าจะซื้อสายไหมให้ ...ฉันไม่ได้ไปเพราะสายไหม$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Sat6"
+          ],
+          "Value": "#$b#โออิคาวะซังก็เป็นคนดี น่ารำคาญแบบพี่ชาย ฉันรู้ดี ฉันมีพี่สาว$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Sat6"
+          ],
+          "Value": "#$b#โออิคาวะซังก็เป็นคนดี น่ารำคาญแบบพี่ชาย ฉันรู้ดี ฉันมีพี่สาว$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Sat6"
+          ],
+          "Value": "#$b#โออิคาวะซังก็เป็นคนดี น่ารำคาญแบบพี่ชาย ฉันรู้ดี ฉันมีพี่สาว$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Sat6"
+          ],
+          "Value": "#$b#โออิคาวะซังก็เป็นคนดี น่ารำคาญแบบพี่ชาย ฉันรู้ดี ฉันมีพี่สาว$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Sat6"
+          ],
+          "Value": "#$b#โออิคาวะซังก็เป็นคนดี น่ารำคาญแบบพี่ชาย ฉันรู้ดี ฉันมีพี่สาว$4",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "Sun6"
+          ],
+          "Value": "#$b#พี่คงทำกับโออิคาวะซัง เหมือนน้องชายอีกคน เขาคงไม่ชอบ แต่ฉันคงสะใจ$5",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "spring_Sun6"
+          ],
+          "Value": "#$b#พี่คงทำกับโออิคาวะซัง เหมือนน้องชายอีกคน เขาคงไม่ชอบ แต่ฉันคงสะใจ$5",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "summer_Sun6"
+          ],
+          "Value": "#$b#พี่คงทำกับโออิคาวะซัง เหมือนน้องชายอีกคน เขาคงไม่ชอบ แต่ฉันคงสะใจ$5",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "fall_Sun6"
+          ],
+          "Value": "#$b#พี่คงทำกับโออิคาวะซัง เหมือนน้องชายอีกคน เขาคงไม่ชอบ แต่ฉันคงสะใจ$5",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "winter_Sun6"
+          ],
+          "Value": "#$b#พี่คงทำกับโออิคาวะซัง เหมือนน้องชายอีกคน เขาคงไม่ชอบ แต่ฉันคงสะใจ$5",
+          "Delimiter": ""
+        }
+      ],
+      "When": {
+        "HasMod": "Gego.OikawaTooru",
+        "Language": "th"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Strings/schedules/{{ModId}}_{{NpcId}}",
+      "TextOperations": [
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "town.000"
+          ],
+          "Value": "#$b#โออิคาวะซังบอกว่า 'ตามมาให้ทันนะเจ้าเด็ก' แล้วก็เดินนำไปเลย ฉันเลยมาอยู่นี่ ไม่ได้ตามเขานะ แค่ไปทางเดียวกัน$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "river.000"
+          ],
+          "Value": "#$b#โออิคาวะซังหลงอีกแล้ว ฉันส่งหมาไปตาม เขาก็มาลูบหัวฉัน เหมือนฉันทำอะไรน่าเอ็นดู ฉันไม่ใช่เด็กนะ$9",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "beach.000"
+          ],
+          "Value": "#$b#งานของฉันวันนี้คือเก็บลูกให้โออิคาวะซัง เขาเรียกว่า 'การฝึก' หมาทำไปเกือบหมด ฉันแค่คุมงาน$0",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "forest.000"
+          ],
+          "Value": "#$b#โออิคาวะซังแบ่งขนมปังนมให้ครึ่งนึง บอกว่าเด็กกำลังโต ...ฉันกินแล้ว แต่ไม่ได้แปลว่าเขาพูดถูก$1",
+          "Delimiter": ""
+        },
+        {
+          "Operation": "Append",
+          "Target": [
+            "Entries",
+            "squid.000"
+          ],
+          "Value": "#$b#โออิคาวะซังพนันน้ำผลไม้หนึ่งกล่อง ว่าฉันตกปลาได้ไม่เยอะเท่าเขา ฉันชนะ เขาซื้อน้ำให้แล้วยีผมฉันด้วย ไม่จำเป็นทั้งสองอย่าง$1",
+          "Delimiter": ""
+        }
+      ],
+      "When": {
+        "HasMod": "Gego.OikawaTooru",
+        "Language": "th"
+      }
+    }
+  ]
+}

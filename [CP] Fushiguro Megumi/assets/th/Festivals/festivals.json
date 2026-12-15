@@ -1,0 +1,61 @@
+{
+  // Thai overlay for assets/Festivals/festivals.json. Entries only; the English file adds the festival setup positions.
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/spring13",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "ล่าไข่ ...ฉันให้หมาดมหาได้ในนาทีเดียว แต่นั่นคือโกง ฉันแค่มาดู$0"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/spring24",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "ฉันไม่เต้น โกโจเซนเซย์ยอมจ่ายเงินเพื่อดูฉันลอง แค่นั้นก็เป็นเหตุผลพอที่จะไม่เต้นแล้ว$9"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/summer11",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "ฉันใส่ขิงลงในซุป เยอะมาก ถ้าท่านผู้ว่าทำหน้าแปลก ๆ เธอไม่เห็นฉันนะ$9"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/summer28",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "พวกมันเรืองแสงได้โดย ไม่มีพลังคำสาปเลยสักนิด ...ดีนะ ได้เห็นอะไรแบบนั้นเป็นแค่สิ่งที่มันเป็น$4"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/fall16",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "นั่นบูธของเธอเหรอ @? ดีนะ ...ฉันพูดจริง ฉันไม่พูดสิ่งที่ไม่ได้คิด$4"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/fall27",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "ผีปลอมกับโครงกระดูกกระดาษ หลังจากที่ฉันเห็นมา นี่แทบจะผ่อนคลายเลย$4"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/winter8",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "ตกปลาน้ำแข็งก็แค่นั่งรอในความหนาว ฉันรอเก่ง ความหนาวนี่ไม่ค่อย$9"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Festivals/winter25",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}": "อาจารย์ส่งของขวัญมา เป็นแก้วมัคที่มีหน้าเขา ...ฉันจะเก็บไว้ อย่าถามว่าทำไม$5"
+      }
+    }
+  ]
+}

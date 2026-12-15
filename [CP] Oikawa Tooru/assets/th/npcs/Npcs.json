@@ -1,0 +1,67 @@
+{
+  // Thai overlay for assets/npcs/Npcs.json. Villager topic lines only; trigger actions stay in the English file.
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Alex",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "ยายเอาเตียงสำรองของฉัน ให้นักวอลเลย์บอลอาชีพคนนึงนอน เขาเท่ดีนะ ปลุกฉันตอนตีห้าไปซ้อมด้วย ...อันนี้ไม่เท่",
+        "{{ModId}}_{{NpcId}}_Close": "โทรุพูดถึง${นาย^เธอ}$ตอนยืดเส้นตอนเช้า แบบ เยอะมาก ฉันแค่บอกเฉย ๆ นะ เรื่อง${นาย^เธอ}$กับปลานั่นฉันฟังมาสี่รอบแล้ว",
+        "{{ModId}}_{{NpcId}}_Married": "ห้องฉันกลับมาอยู่คนเดียวแล้ว เงียบแปลก ๆ ฝากบอกโทรุด้วยว่ายังติดแมตช์แก้มือฉันอยู่"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Evelyn",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "โทรุเป็นเด็กหนุ่มที่สุภาพมากจ้ะ ยายอบอะไรก็กินหมด แล้วยังล้างจานเองด้วย อเล็กซ์น่าจะเรียนรู้จากเขาบ้าง"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/George",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "เจ้าหนุ่มวอลเลย์บอลนั่น เด้งลูกบอลใส่รั้วฉันทุกเช้า ตุบ ตุบ ตุบ ...แต่เขาก็ซ่อมไม้กระดาน ที่หลวมให้แล้วล่ะนะ"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Haley",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "หนุ่มคนใหม่ขอให้ฉันถ่ายรูปตอนเขาเสิร์ฟ แล้วก็ขออีกสิบสองรูป บอกตรง ๆ นะ? มุมดี มุมดีจนน่ารำคาญเลย"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Emily",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Close": "ช่วงนี้ออร่าของเธอ กับของโทรุเข้ากันมากเลยนะ สีเขียวอมฟ้ากับสีทอง ฉันแค่บอกสิ่งที่ฉันเห็นนะ @!"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Lewis",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "โทรุ โออิคาวะถาม ว่าเมืองจะสนับสนุนเน็ตวอลเลย์บอล ที่ชายหาดได้ไหม ฉันบอกว่าจะลองคิดดู เขาก็มาถามทุกวันตั้งแต่นั้น",
+        "{{ModId}}_{{NpcId}}_Married": "ยินดีด้วยนะ @ โทรุถามว่างานแต่งนับเป็นกิจกรรมทีมไหม ฉันยังไม่แน่ใจเลยว่าเขาหมายถึงอะไร"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Gus",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Married": "โทรุแวะมาสั่งขนมปังนมสำหรับสองคน แล้วถามว่าตัดเป็นรูปหัวใจได้ไหม ผมบอกว่าไม่ แต่ก็ทำให้อยู่ดี"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Characters/Dialogue/Gego.FushiguroMegumi_Megumi",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_NewInTown": "ไอ้คนเสียงดังจากบ้านอเล็กซ์ ขอให้ฉันโยนบอลให้ ฉันก็โยน เขาบอกว่าท่าฉันดูหม่น ...ท่าโยนมันจะหม่นได้ยังไง$1"
+      },
+      "When": {
+        "HasMod": "Gego.FushiguroMegumi"
+      }
+    }
+  ]
+}

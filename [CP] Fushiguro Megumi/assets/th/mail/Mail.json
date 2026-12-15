@@ -1,0 +1,30 @@
+{
+  // Thai overlay for assets/mail/Mail.json. Object text uses Fields so the sprite patches stay untouched.
+  "Changes": [
+    {
+      "Action": "EditData",
+      "Target": "Data/Objects",
+      "Fields": {
+        "{{ModId}}_GingerPork": {
+          "DisplayName": "ข้าวหน้าหมูผัดขิง",
+          "Description": "หมูสไลซ์บางเคลือบซอสขิงราดบนข้าว เมนูโปรดของเมงุมิ เรียบง่ายและอบอุ่น"
+        }
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Quests",
+      "Entries": {
+        "{{ModId}}_{{NpcId}}_Flowers": "ItemDelivery/ดอกไม้สำหรับสึมิกิ/เมงุมิอยากส่งดอกไม้ทับแห้งไปให้พี่สาว เขาขอดอกถั่วหวาน ชนิดที่พี่สาวเคยชอบ/นำดอกถั่วหวานไปให้เมงุมิ/{{ModId}}_{{NpcId}} (O)402/-1/500/-1/true/...สีถูกต้อง พี่ต้องชอบดอกนี้แน่ คืนนี้ฉันจะทับมันแล้ว ส่งไปพร้อมจดหมายฉบับหน้า#$b#ขอบคุณนะ @ ฉันพูดจริง$5"
+      }
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/mail",
+      "Entries": {
+        "{{ModId}}_RecipeMail": "@^เธอข้ามมื้อกลางวันบ่อย ฉันสังเกตเห็น^นี่คืออย่างเดียวที่ฉันทำอร่อย ขิง ข้าว กระเทียม อย่าเจียวกระเทียมจนไหม้^^   -เมงุมิ%item cookingRecipe {{ModId}}_GingerPork %%[#]สูตรอาหารของเมงุมิ",
+        "{{ModId}}_QuestMail": "@^ขอถามอะไรหน่อยได้ไหม? สึมิกิชอบดอกถั่วหวาน ฉันอยากทับแห้งสักดอกแล้วส่งไปให้พี่^แถวหอคอยไม่มีขึ้น ถ้าเธอเจอ เอามาให้ฉันที^^   -เมงุมิ%item quest {{ModId}}_{{NpcId}}_Flowers true %%[#]คำขอจากเมงุมิ"
+      }
+    }
+  ]
+}
