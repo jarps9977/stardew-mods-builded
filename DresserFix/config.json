@@ -1,4 +1,5 @@
 {
   "Enabled": true,
-  "RemoveBrokenItems": true
+  "RemoveBrokenItems": true,
+  "CleanRemovedMods": true
 }
