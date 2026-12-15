@@ -1,6 +1,15 @@
 {
   "Changes": [
-    // Lewis board orders. Deliver objectives finish by giving the items to Megumi, so no map drop box is needed.
+    // Drop box for the board orders: the woodpile by the fireplace. Same tiles on vanilla and SVE maps; Late so SVE map patches do not overwrite it.
+    {
+      "Action": "EditMap",
+      "Target": "Maps/WizardHouse",
+      "Priority": "Late",
+      "MapTiles": [
+        { "Position": { "X": 9, "Y": 12 }, "Layer": "Buildings", "SetProperties": { "Action": "DropBox {{ModId}}_DropBox" } }
+      ]
+    },
+    // Lewis board orders. Donate objectives use the drop box so mixed qualities and stacks count; Deliver needs one full stack.
     {
       "Action": "EditData",
       "Target": "Data/SpecialOrders",
@@ -20,23 +29,25 @@
           "RandomizedElements": null,
           "Objectives": [
             {
-              "Type": "Deliver",
+              "Type": "Donate",
               "Text": "[{{ModId}}_Order1_Objective_0_Text]",
               "RequiredCount": "10",
               "Data": {
-                "AcceptedContextTags": "item_rice",
-                "TargetName": "{{ModId}}_{{NpcId}}",
-                "Message": "[{{ModId}}_Order1_Objective_0_Message]"
+                "DropBox": "{{ModId}}_DropBox",
+                "DropBoxGameLocation": "WizardHouse",
+                "DropBoxIndicatorLocation": "9 12",
+                "AcceptedContextTags": "item_rice"
               }
             },
             {
-              "Type": "Deliver",
+              "Type": "Donate",
               "Text": "[{{ModId}}_Order1_Objective_1_Text]",
               "RequiredCount": "5",
               "Data": {
-                "AcceptedContextTags": "fish_river",
-                "TargetName": "{{ModId}}_{{NpcId}}",
-                "Message": "[{{ModId}}_Order1_Objective_1_Message]"
+                "DropBox": "{{ModId}}_DropBox",
+                "DropBoxGameLocation": "WizardHouse",
+                "DropBoxIndicatorLocation": "9 12",
+                "AcceptedContextTags": "fish_river"
               }
             }
           ],
@@ -78,13 +89,14 @@
               }
             },
             {
-              "Type": "Deliver",
+              "Type": "Donate",
               "Text": "[{{ModId}}_Order2_Objective_1_Text]",
               "RequiredCount": "5",
               "Data": {
-                "AcceptedContextTags": "item_void_essence",
-                "TargetName": "{{ModId}}_{{NpcId}}",
-                "Message": "[{{ModId}}_Order2_Objective_1_Message]"
+                "DropBox": "{{ModId}}_DropBox",
+                "DropBoxGameLocation": "WizardHouse",
+                "DropBoxIndicatorLocation": "9 12",
+                "AcceptedContextTags": "item_void_essence"
               }
             }
           ],
@@ -117,23 +129,25 @@
           "RandomizedElements": null,
           "Objectives": [
             {
-              "Type": "Deliver",
+              "Type": "Donate",
               "Text": "[{{ModId}}_Order3_Objective_0_Text]",
               "RequiredCount": "5",
               "Data": {
-                "AcceptedContextTags": "item_obsidian",
-                "TargetName": "{{ModId}}_{{NpcId}}",
-                "Message": "[{{ModId}}_Order3_Objective_0_Message]"
+                "DropBox": "{{ModId}}_DropBox",
+                "DropBoxGameLocation": "WizardHouse",
+                "DropBoxIndicatorLocation": "9 12",
+                "AcceptedContextTags": "item_obsidian"
               }
             },
             {
-              "Type": "Deliver",
+              "Type": "Donate",
               "Text": "[{{ModId}}_Order3_Objective_1_Text]",
               "RequiredCount": "1",
               "Data": {
-                "AcceptedContextTags": "item_salmon_dinner",
-                "TargetName": "{{ModId}}_{{NpcId}}",
-                "Message": "[{{ModId}}_Order3_Objective_1_Message]"
+                "DropBox": "{{ModId}}_DropBox",
+                "DropBoxGameLocation": "WizardHouse",
+                "DropBoxIndicatorLocation": "9 12",
+                "AcceptedContextTags": "item_salmon_dinner"
               }
             }
           ],
@@ -159,22 +173,17 @@
       "Target": "Strings/SpecialOrderStrings",
       "Entries": {
         "{{ModId}}_Order1_Name": "Rations for the Tower",
-        "{{ModId}}_Order1_Text": "Rasmodius doesn't keep food in the tower. Only things that bubble. I need rice and some river fish for the week. Bring them to me directly. I'm usually in the forest or upstairs in the tower.      -Fushiguro",
-        "{{ModId}}_Order1_Objective_0_Text": "Give 10 Rice to Megumi",
-        "{{ModId}}_Order1_Objective_0_Message": "That's enough rice for a week. Maybe two, if the dogs stop stealing it. ...Thanks, @.$4",
-        "{{ModId}}_Order1_Objective_1_Text": "Give 5 river fish to Megumi",
-        "{{ModId}}_Order1_Objective_1_Message": "Fresh. I'll grill them with ginger. ...You can stay for dinner. If you want.$5",
+        "{{ModId}}_Order1_Text": "Rasmodius doesn't keep food in the tower. Only things that bubble. I need rice and some river fish for the week. Leave them by the woodpile next to the fireplace in the tower. The dogs won't touch it.      -Fushiguro",
+        "{{ModId}}_Order1_Objective_0_Text": "Leave 10 Rice at Megumi's woodpile",
+        "{{ModId}}_Order1_Objective_1_Text": "Leave 5 river fish at Megumi's woodpile",
         "{{ModId}}_Order2_Name": "Shadows in the Mines",
-        "{{ModId}}_Order2_Text": "Something down past the frozen floors of the mine is feeding on the dark. Shadow-shaped things. They're not curses, but they move like them. Thin them out. Bring me what's left of them so I can check.      -Fushiguro",
+        "{{ModId}}_Order2_Text": "Something down past the frozen floors of the mine is feeding on the dark. Shadow-shaped things. They're not curses, but they move like them. Thin them out. Leave what's left of them by the woodpile in the tower so I can check.      -Fushiguro",
         "{{ModId}}_Order2_Objective_0_Text": "Slay 30 Shadow monsters",
-        "{{ModId}}_Order2_Objective_1_Text": "Give 5 Void Essence to Megumi",
-        "{{ModId}}_Order2_Objective_1_Message": "This is what they leave behind? ...It's not cursed energy. Close, though. Too close to leave alone. Good work.$3",
+        "{{ModId}}_Order2_Objective_1_Text": "Leave 5 Void Essence at Megumi's woodpile",
         "{{ModId}}_Order3_Name": "Anchor Stones",
         "{{ModId}}_Order3_Text": "My domain closes now, but it needs something solid to hold onto. Black volcanic stone works best. And... I'd like one proper meal after I finish. Salmon. I'll owe you.      -Fushiguro",
-        "{{ModId}}_Order3_Objective_0_Text": "Give 5 Obsidian to Megumi",
-        "{{ModId}}_Order3_Objective_0_Message": "These will do. Heavy, cold, and they don't sink into the shadows. Perfect anchors.$8",
-        "{{ModId}}_Order3_Objective_1_Text": "Give 1 Salmon Dinner to Megumi",
-        "{{ModId}}_Order3_Objective_1_Message": "You made this? ...Sit down. We're eating it together. I'm not taking no for an answer.$5"
+        "{{ModId}}_Order3_Objective_0_Text": "Leave 5 Obsidian at Megumi's woodpile",
+        "{{ModId}}_Order3_Objective_1_Text": "Leave 1 Salmon Dinner at Megumi's woodpile"
       }
     }
   ]

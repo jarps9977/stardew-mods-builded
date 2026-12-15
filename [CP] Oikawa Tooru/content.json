@@ -321,50 +321,6 @@
         "EnableFestivals": "true"
       }
     },
-    // Thai text (Stardew Valley - THAI sets language th): overlays the English entries above with the same keys.
-    {
-      "Action": "Include",
-      "FromFile": "assets/th/dialogue/Dialogue.json, assets/th/schedules/scheduleDialogue.json, assets/th/specialorders/SpecialOrders.json, assets/th/mail/Mail.json, assets/th/npcs/Npcs.json",
-      "When": {
-        "Enabled": "true",
-        "Language": "th"
-      }
-    },
-    {
-      "Action": "Include",
-      "FromFile": "assets/th/events/events.json",
-      "When": {
-        "Enabled": "true",
-        "EnableHeartEvents": "true",
-        "Language": "th"
-      }
-    },
-    {
-      "Action": "Include",
-      "FromFile": "assets/th/dialogue/MarriageDialogue.json, assets/th/marriage/Spouse.json",
-      "When": {
-        "Enabled": "true",
-        "EnableRomance": "true",
-        "Language": "th"
-      }
-    },
-    {
-      "Action": "Include",
-      "FromFile": "assets/th/Festivals/festivals.json",
-      "When": {
-        "Enabled": "true",
-        "EnableFestivals": "true",
-        "Language": "th"
-      }
-    },
-    // Sibling banter with the other pack; must stay after the Thai includes.
-    {
-      "Action": "Include",
-      "FromFile": "assets/npcs/Siblings.json",
-      "When": {
-        "Enabled": "true"
-      }
-    },
     {
       "Action": "Load",
       "Target": "Characters/{{ModId}}_{{NpcId}}",
@@ -646,52 +602,56 @@
         "HasFile:assets/img/beach-props.png": "false"
       }
     },
-    // Per-parent sheets read by Life Partner Better, so only this NPC's children use them; skipped until the PNG exists.
+    // Child sheets are shared by every child in the world, so the look follows the local player's spouse; skipped until the PNG exists.
     {
       "LogName": "Oikawa kid look: Toddler",
-      "Action": "Load",
-      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler",
       "FromFile": "assets/img/oikawa-kid-toddler.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/oikawa-kid-toddler.png": "true"
       }
     },
     {
       "LogName": "Oikawa kid look: Toddler_dark",
-      "Action": "Load",
-      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_dark",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_dark",
       "FromFile": "assets/img/oikawa-kid-toddler-dark.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/oikawa-kid-toddler-dark.png": "true"
       }
     },
     {
       "LogName": "Oikawa kid look: Toddler_girl",
-      "Action": "Load",
-      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_girl",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_girl",
       "FromFile": "assets/img/oikawa-kid-toddler-girl.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/oikawa-kid-toddler-girl.png": "true"
       }
     },
     {
       "LogName": "Oikawa kid look: Toddler_girl_dark",
-      "Action": "Load",
-      "Target": "Characters/Kids/{{ModId}}_{{NpcId}}/Toddler_girl_dark",
+      "Action": "EditImage",
+      "Target": "Characters/Toddler_girl_dark",
       "FromFile": "assets/img/oikawa-kid-toddler-girl-dark.png",
       "When": {
         "Enabled": "true",
         "EnableRomance": "true",
         "EnableKidLook": "true",
+        "Spouse": "{{ModId}}_{{NpcId}}",
         "HasFile:assets/img/oikawa-kid-toddler-girl-dark.png": "true"
       }
     },
