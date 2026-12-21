@@ -24,7 +24,8 @@
       "Action": "EditData",
       "Target": "Data/animationDescriptions",
       "Entries": {
-        "{{ModId}}_{{NpcId}}_sleep": "51/51/51"
+        "{{ModId}}_{{NpcId}}_sleep": "51/51/51",
+        "{{Lowercase: {{ModId}}_{{NpcId}}}}_sleep": "51/51/51"
       }
     }
   ]
