@@ -1,0 +1,21 @@
+{
+  "Name": "Hollow Purple",
+  "Author": "Gego",
+  "Version": "1.0.0",
+  "Description": "Hollow Purple: charge to 100 by hitting monsters, then press P. Red and Blue gather behind you, merge into Purple and fire a huge beam across the screen in the aimed direction (8 directions), carving a trench and killing every monster on the floor.",
+  "UniqueID": "Gego.HollowPurple",
+  "EntryDll": "HollowPurple.dll",
+  "MinimumApiVersion": "4.0.0",
+  "MinimumGameVersion": "1.6.0",
+  "Dependencies": [
+    {
+      "UniqueID": "Gego.Murasaki",
+      "IsRequired": false
+    },
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ],
+  "UpdateKeys": []
+}
